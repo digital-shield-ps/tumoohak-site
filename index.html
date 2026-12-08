@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>طموحك مش طُعم | مبادرة طلابية من جامعة النجاح الوطنية</title>
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="طموحك مش طُعم" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -66,7 +71,6 @@
       margin: 0 auto;
     }
 
-    /* Header & Nav */
     header.site-header {
       position: sticky;
       top: 0;
@@ -139,7 +143,6 @@
       text-decoration: none;
     }
 
-    /* Hero Section */
     .hero {
       padding: 52px 0 36px;
     }
@@ -250,7 +253,6 @@
       text-decoration: none;
     }
 
-    /* Section Headings */
     section.block {
       padding: 34px 0;
     }
@@ -263,8 +265,6 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
       display: block;
       margin-bottom: 4px;
     }
@@ -281,7 +281,6 @@
       margin-top: 4px;
     }
 
-    /* Cards & Grids */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -308,7 +307,6 @@
       }
     }
 
-    /* Form Controls */
     label {
       display: block;
       font-size: 0.9rem;
@@ -350,7 +348,6 @@
       margin-bottom: 14px;
     }
 
-    /* Risk Meter */
     .meter-wrap {
       background: var(--bg-card-soft);
       border: 1px solid var(--border);
@@ -396,7 +393,6 @@
     .b-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
     .b-high { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
 
-    /* Interactive Flip / Trap Cards */
     .trap-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -404,7 +400,6 @@
       padding: 20px;
       cursor: pointer;
       transition: 0.22s ease;
-      position: relative;
     }
 
     .trap-card:hover {
@@ -437,7 +432,6 @@
       font-weight: 700;
     }
 
-    /* Simulation Options */
     .sim-option {
       width: 100%;
       text-align: right;
@@ -459,7 +453,6 @@
       background: rgba(56, 189, 248, 0.1);
     }
 
-    /* FAQ & Steps */
     details.faq-item {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -512,7 +505,6 @@
       place-items: center;
     }
 
-    /* QR Box (Preserved intact) */
     .qr-box {
       display: flex;
       flex-direction: column;
@@ -562,7 +554,6 @@
   </header>
 
   <main class="container">
-    <!-- Hero & Initiative Introduction -->
     <section id="about" class="hero">
       <div class="hero-card">
         <div class="pill-row">
@@ -583,12 +574,11 @@
         <div class="hero-actions">
           <a href="#verify-center" class="btn btn-primary">ابدأ الفحص والتحقق الآن</a>
           <a href="#interactive-lab" class="btn btn-secondary">جرّب المحاكاة التفاعلية</a>
-          <a href="#traps" class="btn btn-secondary">اكتشف فخاخ الاحتيال</a>
+          <button type="button" id="installAppBtn" class="btn btn-secondary" style="display:none;" onclick="installPWA()">تثبيت التطبيق على الجهاز</button>
         </div>
       </div>
     </section>
 
-    <!-- Smart Verification Center -->
     <section id="verify-center" class="block">
       <div class="sec-head">
         <span class="sec-tag">أدوات التحقق الذكية</span>
@@ -597,7 +587,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Text, Org, Email & URL Analyzer with Live Risk Meter -->
         <div class="card">
           <h3 style="color:#fff; margin-bottom:12px;">1. فحص نص الإعلان أو العرض والجهة</h3>
 
@@ -627,7 +616,6 @@
             <button type="button" class="btn btn-secondary" onclick="openOfficialCareersSearch()">بحث عن صفحة التوظيف الرسمية</button>
           </div>
 
-          <!-- Live Risk Meter -->
           <div class="meter-wrap">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="color:#fff; font-size:0.92rem;">مقياس الخطورة الحيّ</strong>
@@ -644,7 +632,6 @@
           <div id="analysisOutput" class="result-box" style="display:none;"></div>
         </div>
 
-        <!-- File, Image OCR, PDF, DOCX & QR Reader -->
         <div class="card">
           <h3 style="color:#fff; margin-bottom:12px;">2. قراءة الملفات والصور ورموز QR</h3>
           <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">
@@ -672,7 +659,6 @@
         </div>
       </div>
 
-      <!-- Chat Handle Risk & Side-by-Side Comparison -->
       <div class="grid-2" style="margin-top:18px;">
         <div class="card">
           <h3 style="color:#fff; margin-bottom:10px;">3. فحص حسابات ومحادثات التواصل</h3>
@@ -706,7 +692,6 @@
       </div>
     </section>
 
-    <!-- Interactive Lab: Simulation & Trap Cards -->
     <section id="interactive-lab" class="block">
       <div class="sec-head">
         <span class="sec-tag">تفاعل عملي بدون ملل</span>
@@ -728,7 +713,6 @@
       </div>
     </section>
 
-    <!-- 6 Fraud Types Interactive Cards -->
     <section id="traps" class="block">
       <div class="sec-head">
         <span class="sec-tag">الوعي بالأنماط الشائعة</span>
@@ -793,7 +777,6 @@
       </div>
     </section>
 
-    <!-- Step-by-Step Guide, Legal Grounding & FAQ -->
     <section id="legal" class="block">
       <div class="sec-head">
         <span class="sec-tag">الحماية والمرجعية القانونية</span>
@@ -827,7 +810,6 @@
         </div>
       </div>
 
-      <!-- FAQ -->
       <div style="margin-top:22px;">
         <h3 style="color:#fff; margin-bottom:12px;">الأسئلة الشائعة</h3>
         <details class="faq-item">
@@ -845,7 +827,6 @@
       </div>
     </section>
 
-    <!-- QR Code Section (Preserved without changing QR) -->
     <section id="qr-section" class="block">
       <div class="card qr-box">
         <span class="sec-tag">وصول سريع</span>
@@ -873,6 +854,48 @@
   </footer>
 
   <script>
+    // Dynamic PWA Manifest so no extra manifest file is needed
+    (function setupDynamicPWA() {
+      const manifestData = {
+        name: "طموحك مش طُعم",
+        short_name: "طموحك مش طُعم",
+        description: "مبادرة طلابية من جامعة النجاح الوطنية للحد من الاحتيال في الوظائف والمنح الوهمية",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#090d16",
+        theme_color: "#090d16",
+        dir: "rtl",
+        lang: "ar",
+        icons: [
+          { src: "qr.png", sizes: "192x192", type: "image/png" },
+          { src: "qr.png", sizes: "512x512", type: "image/png" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+      const manifestURL = URL.createObjectURL(blob);
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = manifestURL;
+      document.head.appendChild(link);
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "none";
+    }
+
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
