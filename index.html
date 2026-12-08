@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="طموحك مش طُعم" />
-  <link rel="apple-touch-icon" href="qr.png" />
+  <link rel="apple-touch-icon" href="qr.png?v=2" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,7 +75,6 @@
       margin: 0 auto;
     }
 
-    /* App Top Bar */
     header.site-header {
       position: sticky;
       top: 0;
@@ -148,7 +147,6 @@
       text-decoration: none;
     }
 
-    /* Install Banner for Mobile App Feel */
     .install-banner {
       margin-top: 16px;
       background: linear-gradient(135deg, rgba(2, 132, 199, 0.16), rgba(22, 163, 74, 0.14));
@@ -173,7 +171,6 @@
       font-size: 0.98rem;
     }
 
-    /* Hero Section */
     .hero {
       padding: 36px 0 28px;
     }
@@ -545,8 +542,8 @@
     }
 
     .qr-box img {
-      width: 170px;
-      height: 170px;
+      width: 175px;
+      height: 175px;
       object-fit: contain;
       background: #fff;
       padding: 8px;
@@ -585,19 +582,13 @@
   </header>
 
   <main class="container">
-    <!-- Phone App Install Guide / Button -->
     <div class="install-banner" id="appInstallCard">
       <div class="install-banner-text">
-        <strong>تطبيق «طموحك مش طُعم» على الهاتف</strong>
-        ثبّته على الشاشة الرئيسية لتفتحه كأيقونة تطبيق مباشرة دون الحاجة لفتح المتصفح وكتابة الرابط كل مرة.
+        <strong>تطبيق «طموحك مش طُعم»</strong>
+        اضغط على الزر لتنزيل ملف التطبيق مباشرة إلى جهازك.
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" id="installAppBtn" class="btn btn-primary" style="display:none;" onclick="installPWA()">تثبيت التطبيق الآن</button>
-        <button type="button" class="btn btn-secondary" onclick="toggleInstallInstructions()">طريقة التثبيت على الهاتف</button>
-      </div>
-      <div id="installInstructions" style="display:none; width:100%; font-size:0.86rem; color:#cbd5e1; padding-top:8px; border-top:1px dashed var(--border);">
-        • <strong>أندرويد (Chrome):</strong> اضغط على القائمة (⋮) بالأعلى ثم اختر <strong>Add to Home screen</strong> أو <strong>Install app</strong>.<br/>
-        • <strong>آيفون (Safari):</strong> اضغط على زر المشاركة بالأسفل ثم اختر <strong>Add to Home Screen</strong> ثم <strong>Add</strong>.
+      <div>
+        <button type="button" id="instantDownloadBtn" class="btn btn-primary" onclick="downloadAppNow()">تحميل التطبيق</button>
       </div>
     </div>
 
@@ -874,7 +865,6 @@
       </div>
     </section>
 
-    <!-- QR Code Section (Preserved intact) -->
     <section id="qr-section" class="block">
       <div class="card qr-box">
         <span class="sec-tag">وصول سريع</span>
@@ -882,9 +872,10 @@
         <p style="color:var(--text-muted); font-size:0.9rem; max-width:540px;">
           امسح الرمز للوصول السريع إلى مبادرة <strong>«طموحك مش طُعم»</strong>.
         </p>
-        <img src="qr.png" alt="رمز QR لمبادرة طموحك مش طُعم" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='block';" />
+        <img id="qrDisplayImg" src="qr.png?v=2" alt="رمز QR لمبادرة طموحك مش طُعم" onerror="handleQRError()" />
         <div id="qrFallback" style="display:none; font-size:0.86rem; color:var(--text-muted);">
-          (تأكد من وجود ملف <code>qr.png</code> في نفس مجلد <code>index.html</code> لعرض صورة الرمز).
+          <p style="margin-bottom:8px;">لم يتم العثور على <code>qr.png</code> في مجلد الموقع. يمكنك اختيار صورة الرمز من جهازك لعرضها فوراً:</p>
+          <input type="file" id="manualQrInput" accept="image/*" style="max-width:280px; margin:0 auto;" onchange="loadManualQR(event)" />
         </div>
       </div>
     </section>
@@ -902,50 +893,38 @@
   </footer>
 
   <script>
-    // PWA Manifest injection so users can install as an app on mobile
-    (function setupPWA() {
-      const manifestData = {
-        name: "طموحك مش طُعم",
-        short_name: "طموحك مش طُعم",
-        description: "مبادرة طلابية من جامعة النجاح الوطنية للحد من الاحتيال في الوظائف والمنح الوهمية",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#090d16",
-        theme_color: "#090d16",
-        dir: "rtl",
-        lang: "ar",
-        icons: [
-          { src: "qr.png", sizes: "192x192", type: "image/png" },
-          { src: "qr.png", sizes: "512x512", type: "image/png" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
-    })();
-
-    let deferredPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const btn = document.getElementById("installAppBtn");
-      if (btn) btn.style.display = "inline-flex";
-    });
-
-    async function installPWA() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      const btn = document.getElementById("installAppBtn");
-      if (btn) btn.style.display = "none";
+    function downloadAppNow() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const tempLink = document.createElement("a");
+      tempLink.href = url;
+      tempLink.download = "tumoohak-app.html";
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
-    function toggleInstallInstructions() {
-      const box = document.getElementById("installInstructions");
-      box.style.display = box.style.display === "none" ? "block" : "none";
+    function handleQRError() {
+      const img = document.getElementById("qrDisplayImg");
+      const fb = document.getElementById("qrFallback");
+      if (img) img.style.display = "none";
+      if (fb) fb.style.display = "block";
+    }
+
+    function loadManualQR(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById("qrDisplayImg");
+        const fb = document.getElementById("qrFallback");
+        img.src = e.target.result;
+        img.style.display = "block";
+        if (fb) fb.style.display = "none";
+      };
+      reader.readAsDataURL(file);
     }
 
     if (window.pdfjsLib) {
