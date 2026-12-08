@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>طموحك مش طُعم | مبادرة طلابية من جامعة النجاح الوطنية</title>
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#0f294a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -23,20 +23,20 @@
 
   <style>
     :root {
-      --bg-main: #090d16;
-      --bg-card: #111827;
-      --bg-card-soft: #172033;
-      --bg-input: #0c1220;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.35);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
+      --bg-main: #0e223d;
+      --bg-card: #163256;
+      --bg-card-soft: #1e416d;
+      --bg-input: #0b1a2e;
+      --border: rgba(125, 211, 252, 0.24);
+      --border-strong: rgba(45, 212, 191, 0.58);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #2dd4bf;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #fb7185;
       --radius: 16px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow: 0 14px 34px rgba(6, 17, 34, 0.42);
     }
 
     * {
@@ -52,9 +52,9 @@
 
     body {
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 40%),
-                  radial-gradient(circle at bottom left, rgba(34, 197, 94, 0.06), transparent 40%),
-                  var(--bg-main);
+      background: radial-gradient(circle at top right, rgba(45, 212, 191, 0.18), transparent 42%),
+                  radial-gradient(circle at 15% 75%, rgba(56, 189, 248, 0.22), transparent 45%),
+                  linear-gradient(180deg, #112b4d 0%, #0c1d34 100%);
       color: var(--text-main);
       line-height: 1.75;
       min-height: 100vh;
@@ -80,7 +80,7 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(14px);
-      background: rgba(9, 13, 22, 0.88);
+      background: rgba(14, 34, 61, 0.9);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top);
     }
@@ -104,13 +104,13 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #0284c7, #16a34a);
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 1.15rem;
       color: #fff;
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
     }
 
     .brand-title {
@@ -134,22 +134,22 @@
 
     nav.top-nav a {
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
       transition: 0.2s ease;
     }
 
     nav.top-nav a:hover {
       color: #fff;
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(45, 212, 191, 0.16);
       text-decoration: none;
     }
 
     .install-banner {
       margin-top: 16px;
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.16), rgba(22, 163, 74, 0.14));
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(16, 185, 129, 0.24));
       border: 1px solid var(--border-strong);
       border-radius: 16px;
       padding: 14px 18px;
@@ -162,7 +162,7 @@
 
     .install-banner-text {
       font-size: 0.9rem;
-      color: #e2e8f0;
+      color: #f1f5f9;
     }
 
     .install-banner-text strong {
@@ -176,7 +176,7 @@
     }
 
     .hero-card {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.9));
+      background: linear-gradient(145deg, rgba(22, 50, 86, 0.96), rgba(17, 40, 70, 0.94));
       border: 1px solid var(--border-strong);
       border-radius: 22px;
       padding: 30px;
@@ -198,15 +198,15 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(45, 212, 191, 0.16);
+      color: #99f6e4;
+      border: 1px solid rgba(45, 212, 191, 0.36);
     }
 
     .pill.green {
-      background: rgba(34, 197, 94, 0.12);
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.28);
+      background: rgba(52, 211, 153, 0.16);
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.36);
     }
 
     h1.hero-title {
@@ -223,7 +223,7 @@
 
     .hero-lead {
       font-size: 1.02rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       max-width: 920px;
       margin-bottom: 18px;
     }
@@ -234,7 +234,7 @@
       border-radius: 12px;
       padding: 16px 18px;
       margin-bottom: 22px;
-      color: #e2e8f0;
+      color: #f1f5f9;
       font-size: 0.95rem;
     }
 
@@ -260,8 +260,9 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
       color: #fff;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
     }
 
     .btn-primary:hover {
@@ -271,7 +272,7 @@
 
     .btn-secondary {
       background: var(--bg-card-soft);
-      color: #e2e8f0;
+      color: #f8fafc;
       border-color: var(--border);
     }
 
@@ -339,7 +340,7 @@
       display: block;
       font-size: 0.9rem;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #f1f5f9;
       margin-bottom: 6px;
     }
 
@@ -364,7 +365,7 @@
     textarea:focus,
     select:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
     }
 
     textarea {
@@ -386,7 +387,7 @@
 
     .meter-bar-bg {
       height: 12px;
-      background: #090d16;
+      background: #0b1a2e;
       border-radius: 999px;
       overflow: hidden;
       margin: 10px 0;
@@ -417,9 +418,9 @@
       margin-left: 6px;
     }
 
-    .b-safe { background: rgba(34, 197, 94, 0.16); color: #86efac; }
-    .b-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-    .b-high { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .b-safe { background: rgba(52, 211, 153, 0.2); color: #a7f3d0; }
+    .b-warn { background: rgba(251, 191, 36, 0.22); color: #fde68a; }
+    .b-high { background: rgba(251, 113, 133, 0.22); color: #fecdd3; }
 
     .trap-card {
       background: var(--bg-card);
@@ -446,7 +447,7 @@
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px dashed var(--border);
-      color: #cbd5e1;
+      color: #e2e8f0;
       font-size: 0.9rem;
     }
 
@@ -465,7 +466,7 @@
       text-align: right;
       background: var(--bg-card-soft);
       border: 1px solid var(--border);
-      color: #f1f5f9;
+      color: #f8fafc;
       padding: 12px 15px;
       border-radius: 12px;
       font-family: inherit;
@@ -478,28 +479,25 @@
 
     .sim-option:hover {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.1);
+      background: rgba(45, 212, 191, 0.14);
     }
 
-    details.faq-item {
-      background: var(--bg-card);
+    .quick-opt-btn {
+      background: var(--bg-card-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 10px;
-    }
-
-    details.faq-item summary {
-      font-weight: 700;
       color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
-      list-style: none;
+      transition: 0.2s ease;
     }
 
-    details.faq-item p {
-      margin-top: 10px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
+    .quick-opt-btn:hover {
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.16);
     }
 
     .step-list {
@@ -512,7 +510,7 @@
       position: relative;
       padding-right: 44px;
       margin-bottom: 14px;
-      color: #cbd5e1;
+      color: #e2e8f0;
       font-size: 0.94rem;
     }
 
@@ -524,13 +522,21 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(45, 212, 191, 0.18);
       border: 1px solid var(--accent);
       color: var(--accent);
       font-weight: 800;
       font-size: 0.85rem;
       display: grid;
       place-items: center;
+    }
+
+    .closing-message-box {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.16), rgba(14, 165, 233, 0.16));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 24px;
+      color: #f8fafc;
     }
 
     .qr-box {
@@ -573,10 +579,11 @@
       <nav class="top-nav">
         <a href="#about">عن المبادرة</a>
         <a href="#verify-center">مركز التحقق</a>
-        <a href="#interactive-lab">المختبر التفاعلي</a>
-        <a href="#traps">أنواع الاحتيال</a>
-        <a href="#legal">الإطار القانوني</a>
-        <a href="#qr-section">رمز QR</a>
+        <a href="#interactive-lab">المختبر (10 سيناريوهات)</a>
+        <a href="#quick-30">30 ثانية</a>
+        <a href="#account-check">فحص الحسابات</a>
+        <a href="#legal">الحقوق والتواصل</a>
+        <a href="#challenge-box">تحدي الزملاء</a>
       </nav>
     </div>
   </header>
@@ -602,17 +609,18 @@
         <h1 class="hero-title">مبادرة <span>«طموحك مش طُعم»</span> لحماية الشباب من فخاخ التوظيف والمنح الوهمية</h1>
 
         <p class="hero-lead">
-          هي مبادرة طلابية أطلقها طلبة من <strong>جامعة النجاح الوطنية</strong> بهدف حماية الخريجين والباحثين عن عمل وفرص التدريب والمنح من الوقوع ضحيةً لعمليات النصب والاحتيال الرقمي والمهني، وتعزيز الوعي القانوني والحقوقي لدى الشباب قبل مشاركة بياناتهم الشخصية أو دفع أي مبالغ مالية.
+          مبادرة طلابية أطلقها طلبة من <strong>جامعة النجاح الوطنية</strong> لحماية الطلبة والخريجين والباحثين عن عمل وفرص التدريب والمنح من الوقوع في فخاخ النصب والاحتيال الرقمي والمهني، وتقريب الحقوق والحماية القانونية لكل طالب بلغة واضحة وبسيطة بعيداً عن التعقيد.
         </p>
 
         <div class="phenomenon-box">
-          <strong>لماذا نشأت المبادرة؟</strong> مع توسّع الاعتماد على المنصات الرقمية ومواقع التواصل الاجتماعي في البحث عن وظائف وفرص عمل عن بُعد أو منح تدريبية، انتشرت بشكل ملحوظ إعلانات ورسائل توظيف وهمية تستغل حاجة الشباب للعمل وطموحهم المهني؛ فتبدأ بوعود وظيفية مغرية أو مقابلات سريعة عبر تطبيقات المراسلة، وتنتهي بطلب «رسوم معالجة أو تأشيرة أو تدريب» أو سرقة بيانات وهوية المتقدم. جاءت مبادرة <strong>«طموحك مش طُعم»</strong> لتكون خط دفاع عملي وتوعوي يحد من انتشار هذه الظاهرة عبر أدوات تحقق فورية وتبسيط للحقوق القانونية.
+          <strong>لماذا نشأت المبادرة؟</strong> مع انتشار إعلانات التوظيف عن بُعد والمنح والدورات عبر منصات التواصل وتطبيقات المراسلة، زادت الرسائل المغرية التي تستغل حماس الطالب وطموحه؛ فتبدأ بوعود سهلة أو مقابلات سريعة وتنتهي بطلب «رسوم معالجة أو تأمين أو تدريب» أو سحب بيانات وصور شخصية حساسة. وجاءت <strong>«طموحك مش طُعم»</strong> لتكون خطوة وقاية عملية وتوعوية قبل أن تقع في الفخ.
         </div>
 
         <div class="hero-actions">
           <a href="#verify-center" class="btn btn-primary">ابدأ الفحص والتحقق الآن</a>
-          <a href="#interactive-lab" class="btn btn-secondary">جرّب المحاكاة التفاعلية</a>
-          <a href="#traps" class="btn btn-secondary">اكتشف فخاخ الاحتيال</a>
+          <a href="#interactive-lab" class="btn btn-secondary">المختبر التفاعلي (10 سيناريوهات)</a>
+          <a href="#quick-30" class="btn btn-secondary">اختبر نفسك في 30 ثانية</a>
+          <a href="#challenge-box" class="btn btn-secondary">تحدّى أصدقاءك</a>
         </div>
       </div>
     </section>
@@ -732,22 +740,92 @@
 
     <section id="interactive-lab" class="block">
       <div class="sec-head">
-        <span class="sec-tag">تفاعل عملي بدون ملل</span>
+        <span class="sec-tag">10 مواقف عملية متنوعة</span>
         <h2 class="sec-title">مختبر «طموحك مش طُعم» التفاعلي</h2>
-        <p class="sec-desc">اختبر تصرفك أمام سيناريو واقعي وتعرّف على النتيجة الحقوقية والعملية لكل قرار.</p>
+        <p class="sec-desc">تنقّل بين 10 سيناريوهات واقعية وشاهد كيف يتصرف الواعي قبل أن يقع في الفخ.</p>
       </div>
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <span class="pill">محاكاة موقف توظيف</span>
-          <button type="button" class="btn btn-secondary" onclick="nextScenario()">تغيير السيناريو</button>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="pill" id="simCounter">السيناريو 1 من 10</span>
+            <span class="pill green" id="simScoreBadge">نقاطك السليمة: 0</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="prevScenario()">السابق</button>
+            <button type="button" class="btn btn-primary" onclick="nextScenario()">السيناريو التالي</button>
+          </div>
         </div>
 
         <h3 id="simTitle" style="color:#fff; font-size:1.15rem; margin-bottom:8px;"></h3>
-        <p id="simMessage" style="background:var(--bg-card-soft); padding:14px 16px; border-radius:12px; border:1px solid var(--border); color:#e2e8f0; margin-bottom:14px;"></p>
+        <p id="simMessage" style="background:var(--bg-card-soft); padding:14px 16px; border-radius:12px; border:1px solid var(--border); color:#f8fafc; margin-bottom:14px;"></p>
 
         <div id="simOptions"></div>
         <div id="simFeedback" class="result-box" style="display:none;"></div>
+      </div>
+    </section>
+
+    <section id="quick-30" class="block">
+      <div class="sec-head">
+        <span class="sec-tag">سريع بين المحاضرات</span>
+        <h2 class="sec-title">«اختبر نفسك في 30 ثانية» بمواقف سريعة</h2>
+        <p class="sec-desc">أسئلة قصيرة جداً تعطيك نتيجة فورية ونصيحة مركزة بدون إطالة.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <span class="pill" id="quickCounter">موقف سريع 1 من 5</span>
+          <button type="button" class="btn btn-secondary" onclick="nextQuickQuestion()">موقف آخر</button>
+        </div>
+
+        <h3 id="quickStatement" style="color:#fff; font-size:1.08rem; margin-bottom:14px;"></h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="quick-opt-btn" onclick="answerQuick(true)">صح — تصرف سليم</button>
+          <button type="button" class="quick-opt-btn" onclick="answerQuick(false)">خطأ — فخ أو مخاطرة</button>
+        </div>
+        <div id="quickFeedback" class="result-box" style="display:none;"></div>
+      </div>
+    </section>
+
+    <section id="account-check" class="block">
+      <div class="sec-head">
+        <span class="sec-tag">فحص ذاتي سريع</span>
+        <h2 class="sec-title">بطاقة «كيف تتحقق من الحساب أو الصفحة بنفسك»</h2>
+        <p class="sec-desc">خطوات بسيطة يلاحظها الطالب بنفسه قبل الثقة بأي حساب أو صفحة تعرض وظيفة أو منحة.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>1. تاريخ إنشاء الحساب ونشاطه</h3>
+          <span class="trap-toggle-hint">اضغط لمعرفة كيف تلاحظها</span>
+          <div class="trap-detail">
+            الحسابات الوهمية أو المنتحِلة غالباً تكون حديثة جداً، أو تغيّر اسمها باستمرار، أو لا تملك تاريخاً مهنياً واضحاً يتناسب مع ادعاء أنها جهة توظيف أو مؤسسة معتمدة.
+          </div>
+        </div>
+
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>2. التفاعل الحقيقي وطبيعة المتابعين</h3>
+          <span class="trap-toggle-hint">اضغط لمعرفة كيف تلاحظها</span>
+          <div class="trap-detail">
+            انتبه إذا كانت المنشورات تحصد أرقاماً كبيرة بشكل مفاجئ مع تعليقات متكررة أو غريبة، أو إذا كان الحساب يعتمد على رسائل خاصة سريعة دون حضور مهني حقيقي.
+          </div>
+        </div>
+
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>3. تضارب المعلومات وتفاصيل العرض</h3>
+          <span class="trap-toggle-hint">اضغط لمعرفة كيف تلاحظها</span>
+          <div class="trap-detail">
+            إذا كان اسم الجهة في الإعلان مختلفاً عن البريد المرسل أو عن العنوان أو المسمى الوظيفي، أو كانت التفاصيل غامضة وتتغير كلما سألت، فهذا مؤشر يستدعي التوقف والتدقيق.
+          </div>
+        </div>
+
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>4. مطابقة الرابط للنطاق الرسمي للجهة</h3>
+          <span class="trap-toggle-hint">اضغط لمعرفة كيف تلاحظها</span>
+          <div class="trap-detail">
+            قارن الرابط المرسل بالموقع الرسمي المعروف للجهة حرفاً بحرف؛ فالأحرف الإضافية أو النطاقات القريبة أو الروابط المختصرة المجهولة قد تقود إلى صفحات مزيفة أو استدراج للبيانات.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -799,7 +877,7 @@
           <h3>5. فخ «المهام البسيطة» و«العمولات»</h3>
           <span class="trap-toggle-hint">اضغط لكشف التفاصيل</span>
           <div class="trap-detail">
-            <strong>كيف يحدث:</strong> إغراؤك بمهام سهلة (مثل التقييم أو التحويل أو إعادة الإرسال) ثم مطالبتك بإيداع رصيد لفتح مستويات أعلى.<br/>
+            <strong>كيف يحدث:</strong> إغراؤك بمهام سهلة ثم مطالبتك بإيداع رصيد لفتح مستويات أعلى.<br/>
             <strong>القاعدة:</strong> أي نظام يربط أرباحك بإيداع مبالغ متزايدة هو مؤشر خطر عالٍ.
           </div>
         </div>
@@ -817,51 +895,79 @@
 
     <section id="legal" class="block">
       <div class="sec-head">
-        <span class="sec-tag">الحماية والمرجعية القانونية</span>
-        <h2 class="sec-title">دليل التحقق خطوة بخطوة والإطار القانوني</h2>
+        <span class="sec-tag">من طالب قانون إلى كل طالب</span>
+        <h2 class="sec-title">حقوقك باختصار ودليل «مع مين نتواصل؟»</h2>
+        <p class="sec-desc">إطار مبسّط وواضح لكل طالب في أي تخصص، مع خطوات عملية إذا تعرضت لموقف مريب أو احتيال.</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:12px;">خطوات التحقق قبل التفاعل مع أي عرض</h3>
-          <ol class="step-list">
-            <li>تأكد من وجود موقع إلكتروني رسمي واضح للجهة وبريد مؤسسي مطابق لنطاقها الرسمي.</li>
-            <li>ابحث عن اسم الجهة والإعلان عبر محركات البحث وقنواتها الرسمية للتأكد من وجود الشاغر فعلاً.</li>
-            <li>ارفض أي طلب لدفع رسوم مالية أو تحويلات تحت أي مسمى قبل التثبت القانوني والعملي.</li>
-            <li>احفظ لقطات الشاشة والرسائل والروابط كأدلة في حال وجود شبهة احتيال أو انتحال.</li>
-          </ol>
+          <h3 style="color:#fff; margin-bottom:12px;">حقوقك وحمايتك القانونية بلغة بسيطة</h3>
+          <ul style="padding-right:18px; color:#e2e8f0; font-size:0.93rem;">
+            <li style="margin-bottom:10px;">
+              <strong>خصوصيتك وبياناتك خط أحمر:</strong> القانون الأساسي المعدّل يحمي حريتك الشخصية وحرمة حياتك الخاصة؛ والاعتداء عليها لا يُعد تفصيلاً عابراً، بل له مسار قانوني وحق في المطالبة بالتعويض.
+            </li>
+            <li style="margin-bottom:10px;">
+              <strong>النصب والاحتيال وانتحال الصفة جرائم:</strong> قانون العقوبات يجرّم أخذ مال الناس بالاحتيال أو ادعاء صفة كاذبة، كما يجرّم قرار بقانون الجرائم الإلكترونية الاحتيال والوصول أو الحصول غير المشروع على البيانات عبر الوسائل الإلكترونية.
+            </li>
+            <li style="margin-bottom:10px;">
+              <strong>حتى لو كان الحساب أو العرض عابراً للحدود:</strong> الاحتيال الرقمي لا يسقط قيمته القانونية لمجرد أنه جاء عبر الإنترنت أو من خارج الحدود، بل يظل محل ملاحقة وتعاون قانوني دولي لحماية الحقوق والأدلة الرقمية.
+            </li>
+          </ul>
+          <div class="result-box" style="margin-top:10px; font-size:0.86rem; color:var(--text-muted);">
+            <strong>تنويه:</strong> هذا الشرح مبسّط لأغراض التوعية الطلابية ولا يُعد استشارة قانونية ملزمة لحالة فردية خاصة.
+          </div>
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:12px;">التأصيل الحقوقي والقانوني</h3>
-          <p style="color:#cbd5e1; font-size:0.93rem; margin-bottom:12px;">
-            تستند مبادرة <strong>«طموحك مش طُعم»</strong> في توعية الشباب إلى حماية الحق في العمل الكريم وحرمة الحياة الخاصة والبيانات الشخصية في الفضاء الرقمي:
-          </p>
-          <ul style="padding-right:18px; color:#cbd5e1; font-size:0.92rem;">
-            <li style="margin-bottom:8px;">
-              <strong>القانون الأساسي الفلسطيني المعدّل (المادة 32):</strong> يكرّس اعتبار أي اعتداء على أي من الحريات الشخصية أو حرمة الحياة الخاصة أو غيرها من الحقوق والحريات العامة التي يكفلها القانون الأساسي أو القانون جريمة لا تسقط الدعوى المدنية أو الجنائية الناشئة عنها بالتقادم، وتضمن الدولة تعويضاً عادلاً لمن وقع عليه الضرر.
+          <h3 style="color:#fff; margin-bottom:12px;">مع مين نتواصل لو تعرضنا لهيك موقف؟</h3>
+          <ol class="step-list">
+            <li>
+              <strong>احفظ كل الأدلة فوراً ولا تحذف شيئاً:</strong> خذ لقطات شاشة واضحة للمحادثة، واسم الحساب ورابطه، ورقم الهاتف أو البريد، وأي إيصال أو إشعار تحويل أو رابط مرسل.
             </li>
             <li>
-              <strong>قانون القرار بقانون الجرائم الإلكترونية:</strong> يجرّم الأفعال المرتبطة بالاحتيال عبر الوسائل الإلكترونية، والوصول أو الحصول غير المشروع على البيانات والمعلومات، وانتحال الصفة أو البيانات بقصد الإضرار أو الاحتيال، ويوفّر إطاراً للمساءلة القانونية وحماية الضحايا.
+              <strong>دائرة الجرائم الإلكترونية في الشرطة الفلسطينية / المباحث العامة:</strong> توجه لتقديم بلاغ رسمي بالواقعة الرقمية أو محاولة الاحتيال أو الابتزاز عبر فروع المباحث في المحافظات أو القنوات الرسمية للشرطة.
             </li>
-          </ul>
+            <li>
+              <strong>النيابة العامة (نيابة مكافحة الجرائم الإلكترونية):</strong> الجهة المختصة بالتحقيق الجزائي ومتابعة الإجراءات القانونية في الجرائم الإلكترونية والاحتيال المرتبط بها.
+            </li>
+            <li>
+              <strong>الجهات الحقوقية أو الإرشاد القانوني:</strong> يمكن الاستئناس بها لتوضيح المسارات الحقوقية إذا طاول الموقف خصوصيتك أو بياناتك، مع بقاء البلاغ الرسمي للجهات المختصة.
+            </li>
+          </ol>
         </div>
       </div>
+    </section>
 
-      <div style="margin-top:22px;">
-        <h3 style="color:#fff; margin-bottom:12px;">الأسئلة الشائعة</h3>
-        <details class="faq-item">
-          <summary>هل يغني هذا الموقع عن الاستشارة القانونية الرسمية؟</summary>
-          <p>لا، الموقع أداة توعية وفحص أولي لمساعدتك على رصد المؤشرات والاحتيال المحتمل، وفي حال وقوع ضرر فعلي يُنصح بمراجعة الجهات المختصة أو الاستعانة بمحامٍ.</p>
-        </details>
-        <details class="faq-item">
-          <summary>هل يتم حفظ النصوص أو الملفات التي أفحصها على خوادم خارجية؟</summary>
-          <p>تعمل أدوات التحليل والفحص داخل متصفحك مباشرة دون تخزين بياناتك الشخصية أو نصوص الفحص في قاعدة بيانات عامة للمبادرة.</p>
-        </details>
-        <details class="faq-item">
-          <summary>كيف يمكن للطلبة والمنتديات الشبابية الاستفادة من المبادرة؟</summary>
-          <p>يمكن مشاركة رابط المبادرة أو مسح رمز QR في الندوات والورشات والفعاليات الطلابية لتمكين الطلبة من فحص العروض الوظيفية والمنح قبل التقديم.</p>
-        </details>
+    <section id="challenge-box" class="block">
+      <div class="sec-head">
+        <span class="sec-tag">تفاعل ومشاركة بين الزملاء</span>
+        <h2 class="sec-title">تحدي الأصدقاء وزملاء الجامعة</h2>
+        <p class="sec-desc">شارك التحدي ونتيجتك مع زملائك في الكلية أو على واتساب وشوف مين بيصطاد الفخ أسرع.</p>
+      </div>
+
+      <div class="card">
+        <p style="color:#e2e8f0; font-size:0.95rem; margin-bottom:14px;">
+          أنهِ السيناريوهات أو اختبر نفسك في 30 ثانية ثم انسخ بطاقة التحدي وأرسلها لصديقك أو مجموعة الدفعة لتحدّيهم.
+        </p>
+        <div id="challengePreview" class="result-box" style="margin-bottom:14px;">
+          تحدي «طموحك مش طُعم»: جرّب الـ 10 سيناريوهات واختبار الـ 30 ثانية واكتشف هل تلتقط فخاخ التوظيف والمنح الوهمية قبل أن تقع فيها؟
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="copyChallengeText()">نسخ نص التحدي</button>
+          <button type="button" class="btn btn-secondary" onclick="shareChallengeNative()">مشاركة التحدي</button>
+        </div>
+        <div id="challengeStatus" style="margin-top:10px; font-size:0.88rem; color:var(--accent);"></div>
+      </div>
+    </section>
+
+    <section id="closing-message" class="block">
+      <div class="closing-message-box">
+        <span class="sec-tag">رسالة مبادرة «طموحك مش طُعم» للطلبة</span>
+        <h2 class="sec-title" style="margin-bottom:10px;">طموحك يستحق طريقاً آمناً وواضحاً</h2>
+        <p style="color:#f1f5f9; font-size:0.98rem; line-height:1.85;">
+          إلى كل طالب وطالبة يبنون أحلامهم خطوة بخطوة: حماسكم وطموحكم مصدر قوة، لكن لا تدعوا الاستعجال أو ضغط «الفرصة الأخيرة» يسبق وعيكم. تريّثوا، اسألوا، تحقّقوا من الجهة والرابط والطلب، ولا تسلّموا بياناتكم أو أموالكم أو ثقتكم لمجرد وعد برّاق. الحذر والتريّث ليسا تراجعاً؛ هما درع يحمي خطواتكم لتصلوا إلى فرصة حقيقية وموثوقة.
+        </p>
       </div>
     </section>
 
@@ -884,10 +990,10 @@
   <footer class="site-footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
       <div>
-        <strong style="color:#fff;">طموحك مش طُعم</strong> — مبادرة طلابية من جامعة النجاح الوطنية للحد من الاحتيال في الوظائف والمنح الوهمية.
+        <strong style="color:#fff;">طموحك مش طُعم</strong> — مبادرة طلابية من جامعة النجاح الوطنية.
       </div>
       <div>
-        الوعي الرقمي والحقوقي مسؤولية مشتركة.
+        تريّث، تحقّق، واحمِ طموحك.
       </div>
     </div>
   </footer>
@@ -979,15 +1085,15 @@
       bar.style.width = score + "%";
 
       if (score >= 55) {
-        bar.style.background = "#ef4444";
+        bar.style.background = "#fb7185";
         badge.className = "badge b-high";
         badge.textContent = `مرتفعة (${score}%)`;
       } else if (score >= 25) {
-        bar.style.background = "#f59e0b";
+        bar.style.background = "#fbbf24";
         badge.className = "badge b-warn";
         badge.textContent = `متوسطة (${score}%)`;
       } else {
-        bar.style.background = "#22c55e";
+        bar.style.background = "#34d399";
         badge.className = "badge b-safe";
         badge.textContent = `منخفضة (${score}%)`;
       }
@@ -1161,51 +1267,105 @@
       box.innerHTML = `
         <div><strong>العرض (أ):</strong> نسبة الخطورة المرصودة ${riskA}%</div>
         <div><strong>العرض (ب):</strong> نسبة الخطورة المرصودة ${riskB}%</div>
-        <div style="margin-top:8px; color:#cbd5e1;">
+        <div style="margin-top:8px; color:#e2e8f0;">
           <strong>الخلاصة:</strong> العرض ذو الخطورة الأقل والوضوح الأعلى في الجهة والمهام والالتزامات التعاقدية هو الأجدر بالمتابعة بعد التحقق الرسمي.
         </div>
       `;
     }
 
+    // 10 Scenarios for Interactive Lab
     const scenarios = [
       {
-        title: "رسالة عبر تطبيق مراسلة بفرصة عمل عن بُعد براتب مرتفع",
-        message: "«مرحباً، تم اختيارك مبدئياً لوظيفة منسق مشاريع عن بُعد براتب 1800$ شهرياً دون مقابلة حضورية. لتثبيت المقعد يرجى تحويل 45$ كرسوم فتح ملف وتفعيل الحساب خلال ساعتين».",
+        title: "1. عرض عمل عن بُعد براتب مرتفع مقابل رسوم فتح ملف",
+        message: "«تم قبولك مبدئياً كمنسق مشاريع عن بُعد براتب 1800$ شهرياً بدون مقابلة. لتفعيل حسابك أرسل 45$ رسوم ملف وتأمين خلال ساعتين».",
         options: [
-          {
-            text: "أحوّل المبلغ فوراً قبل أن يروح المقعد",
-            feedback: "<span class='badge b-high'>تصرف خطير</span> طلب رسوم مالية مقابل التوظيف أو فتح ملف هو من أبرز فخاخ الاحتيال المهني."
-          },
-          {
-            text: "أتحقق من الجهة عبر موقعها الرسمي وأرفض أي دفع مالي",
-            feedback: "<span class='badge b-safe'>تصرف سليم</span> التحقق من المصدر الرسمي ورفض الدفع المسبق يحميك من الاحتيال المالي وانتحال الصفة."
-          },
-          {
-            text: "أرسل صورة هويتي وجواز السفر فوراً لإثبات جديتي",
-            feedback: "<span class='badge b-warn'>تصرف غير آمن</span> لا ترسل وثائق شخصية حساسة لجهة غير موثقة أو عبر محادثات غير رسمية."
-          }
+          { text: "أحوّل المبلغ فوراً قبل أن يفوتني العرض", safe: false, feedback: "<span class='badge b-high'>فخ مالي</span> طلب رسوم مقابل التوظيف أو فتح الملف علامة خطر واضحة." },
+          { text: "أتحقق من الجهة عبر موقعها الرسمي وأرفض أي دفع مالي", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> التثبت من المصدر الرسمي ورفض الدفع المسبق يحميك." },
+          { text: "أرسل صورة هويتي مع المبلغ لإثبات جديتي", safe: false, feedback: "<span class='badge b-warn'>مخاطرة عالية</span> تجمع بين خسارة مالية محتملة وتعريض بياناتك الشخصية." }
         ]
       },
       {
-        title: "إعلان منحة تدريبية ممولة بالكامل ينتهي التسجيل فيه اليوم",
-        message: "«منحة تدريبية دولية مجانية بشهادة معتمدة! بقي مقعدان فقط، اضغط على الرابط المختصر وأدخل بياناتك البنكية أو رقم التحقق لتأكيد الهوية».",
+        title: "2. منحة تدريبية ممولة بالكامل تطلب رمز تحقق أو بيانات بنكية",
+        message: "«مبارك! ترشّحت لمنحة تدريبية دولية مجانية. أدخل بيانات بطاقتك أو رمز التحقق الذي وصلك الآن لتأكيد المقعد قبل إغلاق الباب».",
         options: [
-          {
-            text: "أدخل بياناتي البنكية أو رمز التحقق بسرعة بسبب ضيق الوقت",
-            feedback: "<span class='badge b-high'>فخ شائع</span> الاستعجال المفتعل وطلب بيانات مالية أو رموز تحقق مؤشر خطر واضح."
-          },
-          {
-            text: "أبحث عن المنحة في موقع الجهة المعلنة وأتأكد من التفاصيل والشروط",
-            feedback: "<span class='badge b-safe'>تصرف سليم</span> العودة إلى المنصات الرسمية تمنع الوقوع في الروابط الوهمية والصفحات المزيفة."
-          }
+          { text: "أدخل رمز التحقق أو بيانات البطاقة بسرعة", safe: false, feedback: "<span class='badge b-high'>احتيال رقمي</span> رموز التحقق وبيانات البطاقات لا تُمنح لتأكيد منح مجانية." },
+          { text: "أتأكد من المنحة عبر موقع الجهة المانحة الرسمي", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> العودة إلى المنصة الرسمية تمنع الوقوع في الروابط الوهمية." }
+        ]
+      },
+      {
+        title: "3. حساب منتحل لاسم شركة معروفة يراسل من بريد مجاني",
+        message: "«معك قسم التوظيف في شركة معروفة، أرسلنا لك عرض عمل سريع عبر بريد شخصي مجاني لأن البريد الرسمي تحت الصيانة».",
+        options: [
+          { text: "أتواصل وأرسل أوراقي فوراً وأصدّق عذر الصيانة", safe: false, feedback: "<span class='badge b-warn'>انتباه</span> الأعذار الجاهزة مع البريد المجاني تتطلب تحققاً مستقلاً قبل إرسال أي ملف." },
+          { text: "أتواصل عبر قناة التوظيف المعلنة في موقع الشركة الرسمي", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> التحقق من القناة الرسمية يكشف الحسابات المنتحِلة بسهولة." }
+        ]
+      },
+      {
+        title: "4. فخ «المهام السهلة» وزيادة الإيداع لسحب الأرباح",
+        message: "«نفّذ مهام تقييم بسيطة وستربح عمولات يومية؛ ولفتح المستوى الأعلى أودع 100$ وستستعيدها مع الربح فوراً».",
+        options: [
+          { text: "أودع المبلغ لفتح المستوى الأعلى وزيادة العمولات", safe: false, feedback: "<span class='badge b-high'>فخ متكرر</span> ربط الأرباح بإيداع مبالغ متزايدة هو من أشهر أساليب النصب الإلكتروني." },
+          { text: "أتوقف فوراً وأحذر زملائي من هذه الفكرة", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> التوقف المبكر يحمي أموالك ويمنع انتقال الفخ لغيرك." }
+        ]
+      },
+      {
+        title: "5. طلب صورة الهوية أو الجواز في أول رسالة تعارف",
+        message: "«قبل إخبارك بتفاصيل الوظيفة أو الدور التدريبي، نحتاج صورة واضحة لبطاقة الهوية أو الجواز من الوجهين لتسجيلك في النظام».",
+        options: [
+          { text: "أرسل صورة الهوية فوراً طالما لم يُطلب مني مال", safe: false, feedback: "<span class='badge b-warn'>غير آمن</span> وثائق الهوية بيانات حساسة ولا تُرسل لجهة غير موثقة في بداية التواصل." },
+          { text: "أطلب أولاً وصفاً واضحاً للجهة والدور والتعاقد قبل مشاركة أي وثيقة", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> حماية بياناتك الشخصية خطوة أساسية منذ البداية." }
+        ]
+      },
+      {
+        title: "6. «تأمين مسترد» على معدات عمل تُرسل إلى منزلك",
+        message: "«سنرسل لك لابتوب ومعدات للعمل عن بُعد، فقط ادفع مبلغ تأمين يُرد بالكامل مع أول راتب».",
+        options: [
+          { text: "أدفع التأمين لأن المبلغ يُرد لاحقاً بحسب كلامهم", safe: false, feedback: "<span class='badge b-high'>مؤشر احتيال</span> وعود استرداد «التأمين» شائعة في العروض الوهمية." },
+          { text: "أرفض دفع أي تأمين وأتحقق من حقيقة العرض والجهة", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> عدم دفع أي مبالغ مقدمة يحميك من الخسارة." }
+        ]
+      },
+      {
+        title: "7. ضغط زمني شديد: «الرد خلال 15 دقيقة فقط»",
+        message: "«أمامك ربع ساعة فقط لقبول العرض وتأكيد البيانات وإلا سننتقل لمرشح آخر».",
+        options: [
+          { text: "أوافق وأرسل بياناتي تحت ضغط الوقت كي لا أخسر الفرصة", safe: false, feedback: "<span class='badge b-warn'>فخ الاستعجال</span> الاستعجال المفتعل يُستخدم لتعطيل تفكيرك وتجاوز التحقق." },
+          { text: "أتريّث وأتحقق بهدوء؛ فالفرصة الحقيقية لا تُبنى على إرباكك", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> التريّث يمنحك رؤية أوضح قبل أي قرار." }
+        ]
+      },
+      {
+        title: "8. شهادة مهنية فورية دون دراسة أو اختبار حقيقي",
+        message: "«احصل على شهادة معتمدة دولياً خلال يومين برسوم رمزية وبدون حضور أو تقييم حقيقي».",
+        options: [
+          { text: "أدفع الرسوم للحصول على الشهادة بسرعة وأضعها في سيرتي", safe: false, feedback: "<span class='badge b-high'>مخاطرة مهنية وقانونية</span> الشهادات الوهمية أو غير الموثوقة تضر بمصداقيتك وتعرّضك للاحتيال." },
+          { text: "أتحقق من اعتماد الجهة والبرنامج التدريبي من مصادر موثوقة", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> التحقق يحفظ وقتك ومالك وسمعتك المهنية." }
+        ]
+      },
+      {
+        title: "9. رابط مختصر أو غريب لـ «استكمال نموذج التوظيف»",
+        message: "«اضغط على هذا الرابط المختصر فوراً وأدخل بريدك وكلمة مرور حسابك المهني أو الجامعي لمتابعة الطلب».",
+        options: [
+          { text: "أدخل بيانات الدخول عبر الرابط المختصر مباشرة", safe: false, feedback: "<span class='badge b-high'>خطر اختراق</span> إدخال كلمات المرور عبر روابط غير موثوقة قد يعرّض حساباتك للاختراق." },
+          { text: "أفحص شكل الرابط وأصل إلى الجهة من موقعها الرسمي المعروف", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> الحذر من الروابط المريبة يحمي حساباتك وبياناتك." }
+        ]
+      },
+      {
+        title: "10. تعرضت لموقف احتيال أو استدراج بالفعل: ما الخطوة الأولى؟",
+        message: "تواصل معك شخص مجهول وطلب أموالاً أو بيانات، وبدأ يضغط عليك أو يهددك بعد أن لاحظ ترددك.",
+        options: [
+          { text: "أحذف المحادثة والحساب فوراً وأنسى الموضوع دون توثيق", safe: false, feedback: "<span class='badge b-warn'>تنبيه</span> حذف الأدلة قبل توثيقها قد يصعّب إثبات الواقعة لاحقاً عند البلاغ." },
+          { text: "أحفظ لقطات الشاشة والروابط والأدلة وأتواصل مع الجهات المختصة", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> حفظ الأدلة ثم التوجه للجهات المختصة (الشرطة / الجرائم الإلكترونية والنيابة) هو المسار الصحيح." }
         ]
       }
     ];
 
     let currentScenarioIndex = 0;
+    let safeScore = 0;
+    const answeredScenarios = new Set();
 
     function renderScenario() {
       const sc = scenarios[currentScenarioIndex];
+      document.getElementById("simCounter").textContent = `السيناريو ${currentScenarioIndex + 1} من ${scenarios.length}`;
+      document.getElementById("simScoreBadge").textContent = `نقاطك السليمة: ${safeScore} / ${scenarios.length}`;
       document.getElementById("simTitle").textContent = sc.title;
       document.getElementById("simMessage").textContent = sc.message;
       const optsWrap = document.getElementById("simOptions");
@@ -1219,6 +1379,11 @@
         btn.className = "sim-option";
         btn.textContent = opt.text;
         btn.onclick = () => {
+          if (opt.safe && !answeredScenarios.has(currentScenarioIndex)) {
+            answeredScenarios.add(currentScenarioIndex);
+            safeScore++;
+            document.getElementById("simScoreBadge").textContent = `نقاطك السليمة: ${safeScore} / ${scenarios.length}`;
+          }
           fb.style.display = "block";
           fb.innerHTML = opt.feedback;
         };
@@ -1231,7 +1396,99 @@
       renderScenario();
     }
 
+    function prevScenario() {
+      currentScenarioIndex = (currentScenarioIndex - 1 + scenarios.length) % scenarios.length;
+      renderScenario();
+    }
+
     renderScenario();
+
+    // Quick 30-second test
+    const quickItems = [
+      {
+        q: "جهة تعرض وظيفة عن بُعد وتطلب «رسوم معالجة» قبل المقابلة: هل هذا تصرف طبيعي؟",
+        isSafe: false,
+        note: "خطأ — طلب رسوم مالية مقابل التوظيف مؤشر خطر بارز."
+      },
+      {
+        q: "مراجعة موقع الجهة الرسمي والتأكد من وجود الإعلان فيه قبل إرسال ملفاتك: هل هذا تصرف سليم؟",
+        isSafe: true,
+        note: "صح — التحقق من المصدر الرسمي خطوة أساسية لحماية نفسك."
+      },
+      {
+        q: "إرسال رمز التحقق (OTP) أو بيانات بطاقتك البنكية لتأكيد «منحة مجانية»: هل هو آمن؟",
+        isSafe: false,
+        note: "خطأ — لا تشارك رموز التحقق أو بيانات البطاقات مع أي جهة تطلبها عبر رسائل أو روابط غير موثوقة."
+      },
+      {
+        q: "حفظ لقطات الشاشة والروابط قبل التوجه للجهات المختصة عند وجود شبهة احتيال: هل هو مهم؟",
+        isSafe: true,
+        note: "صح — توثيق الأدلة يحفظ حقك ويسهّل المتابعة الرسمية."
+      },
+      {
+        q: "الاستعجال الفوري في إرسال بياناتك لمجرد أن المرسل يقول «ينتهي خلال 10 دقائق»: هل هو تصرف حكيم؟",
+        isSafe: false,
+        note: "خطأ — التريّث وعدم الاستعجال يحميانك من الوقوع تحت ضغط الفخ."
+      }
+    ];
+
+    let quickIndex = 0;
+
+    function renderQuick() {
+      const item = quickItems[quickIndex];
+      document.getElementById("quickCounter").textContent = `موقف سريع ${quickIndex + 1} من ${quickItems.length}`;
+      document.getElementById("quickStatement").textContent = item.q;
+      document.getElementById("quickFeedback").style.display = "none";
+    }
+
+    function answerQuick(choice) {
+      const item = quickItems[quickIndex];
+      const fb = document.getElementById("quickFeedback");
+      fb.style.display = "block";
+      if (choice === item.isSafe) {
+        fb.innerHTML = `<span class="badge b-safe">إجابة موفقة</span> ${item.note}`;
+      } else {
+        fb.innerHTML = `<span class="badge b-warn">انتبه</span> ${item.note}`;
+      }
+    }
+
+    function nextQuickQuestion() {
+      quickIndex = (quickIndex + 1) % quickItems.length;
+      renderQuick();
+    }
+
+    renderQuick();
+
+    // Peer challenge sharing
+    function getChallengePayload() {
+      return `تحدي «طموحك مش طُعم»: حققت ${safeScore} من ${scenarios.length} في سيناريوهات الحماية من فخاخ التوظيف والمنح الوهمية! جرّب واختبر وعيك الآن: ${window.location.href}`;
+    }
+
+    async function copyChallengeText() {
+      const text = getChallengePayload();
+      const status = document.getElementById("challengeStatus");
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "تم نسخ نص التحدي؛ يمكنك لصقه الآن وإرساله لزملائك.";
+      } catch (e) {
+        status.textContent = "انسخ النص التالي يدوياً: " + text;
+      }
+    }
+
+    async function shareChallengeNative() {
+      const text = getChallengePayload();
+      const status = document.getElementById("challengeStatus");
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "تحدي طموحك مش طُعم", text, url: window.location.href });
+          status.textContent = "تمت مشاركة التحدي بنجاح.";
+        } catch (e) {
+          status.textContent = "تم إلغاء المشاركة أو يمكنك نسخ النص مباشرة.";
+        }
+      } else {
+        copyChallengeText();
+      }
+    }
   </script>
 </body>
 </html>
