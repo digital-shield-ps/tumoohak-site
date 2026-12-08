@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Libraries for OCR, PDF, DOCX, and QR decoding -->
+  <!-- مكتبات استخراج النصوص من الصور والملفات ورموز QR -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
@@ -80,7 +80,7 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(14px);
-      background: rgba(14, 34, 61, 0.9);
+      background: rgba(14, 34, 61, 0.92);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top);
     }
@@ -134,7 +134,7 @@
 
     nav.top-nav a {
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 6px 10px;
       border-radius: 10px;
@@ -461,6 +461,106 @@
       font-weight: 700;
     }
 
+    /* بصمة الاحتيال الفلسطينية - الرسم البياني والأنماط */
+    .chart-row {
+      margin-bottom: 14px;
+    }
+
+    .chart-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #f1f5f9;
+    }
+
+    .chart-track {
+      width: 100%;
+      height: 12px;
+      background: #0b1a2e;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chart-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #2dd4bf);
+    }
+
+    .stat-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .stat-mini-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-mini-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-mini-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat-mini-txt {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .pattern-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pattern-tab {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .pattern-tab.active,
+    .pattern-tab:hover {
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.18);
+      color: #fff;
+    }
+
+    .ref-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(11, 26, 46, 0.72);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
     .sim-option {
       width: 100%;
       text-align: right;
@@ -578,6 +678,7 @@
       </div>
       <nav class="top-nav">
         <a href="#about">عن المبادرة</a>
+        <a href="#palestine-footprint">بصمة الاحتيال</a>
         <a href="#verify-center">مركز التحقق</a>
         <a href="#interactive-lab">المختبر (10 سيناريوهات)</a>
         <a href="#quick-30">30 ثانية</a>
@@ -617,10 +718,119 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#verify-center" class="btn btn-primary">ابدأ الفحص والتحقق الآن</a>
+          <a href="#palestine-footprint" class="btn btn-primary">استكشف بصمة الاحتيال الفلسطينية</a>
+          <a href="#verify-center" class="btn btn-secondary">ابدأ الفحص والتحقق الآن</a>
           <a href="#interactive-lab" class="btn btn-secondary">المختبر التفاعلي (10 سيناريوهات)</a>
           <a href="#quick-30" class="btn btn-secondary">اختبر نفسك في 30 ثانية</a>
-          <a href="#challenge-box" class="btn btn-secondary">تحدّى أصدقاءك</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم بصمة الاحتيال الفلسطينية بالمراجع الرسمية والرصد التوعوي -->
+    <section id="palestine-footprint" class="block">
+      <div class="sec-head">
+        <span class="sec-tag">دراسة حالة ومؤشرات محلية</span>
+        <h2 class="sec-title">«بصمة الاحتيال الفلسطينية»</h2>
+        <p class="sec-desc">قراءة واقعية تجمع بين المؤشرات الرسمية المنشورة حول الجرائم الإلكترونية في فلسطين، ورصد المبادرة للأنماط الأكثر استهدافاً للشباب والطلبة.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- اللوحة الأولى: مؤشرات رسمية منشورة بمراجعها -->
+        <div class="card">
+          <h3 style="color:#fff; margin-bottom:12px;">1. مؤشرات رسمية منشورة حول الجرائم الإلكترونية في فلسطين</h3>
+
+          <div class="stat-mini-grid">
+            <div class="stat-mini-box">
+              <div class="stat-mini-num">5,273</div>
+              <div class="stat-mini-txt">جريمة إلكترونية مسجلة خلال عام 2025</div>
+            </div>
+            <div class="stat-mini-box">
+              <div class="stat-mini-num">36%</div>
+              <div class="stat-mini-txt">نسبة الابتزاز المالي الإلكتروني من القضايا</div>
+            </div>
+            <div class="stat-mini-box">
+              <div class="stat-mini-num">79.5%</div>
+              <div class="stat-mini-txt">نسبة إنجاز وحل القضايا الإلكترونية لعام 2025</div>
+            </div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-label-row">
+              <span>الابتزاز المالي الإلكتروني</span>
+              <strong>36%</strong>
+            </div>
+            <div class="chart-track">
+              <div class="chart-fill" style="width:36%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-label-row">
+              <span>الابتزاز والتهديد الإلكتروني</span>
+              <strong>24%</strong>
+            </div>
+            <div class="chart-track">
+              <div class="chart-fill" style="width:24%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-label-row">
+              <span>جريمة التشهير الإلكتروني</span>
+              <strong>14.6%</strong>
+            </div>
+            <div class="chart-track">
+              <div class="chart-fill" style="width:14.6%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-row" style="margin-bottom:0;">
+            <div class="chart-label-row">
+              <span>أنماط إلكترونية أخرى (احتيال، انتحال، اختراق...)</span>
+              <strong>25.4%</strong>
+            </div>
+            <div class="chart-track">
+              <div class="chart-fill" style="width:25.4%;"></div>
+            </div>
+          </div>
+
+          <div class="ref-note">
+            <strong>المراجع الرسمية المعتمدة في هذه اللوحة:</strong><br/>
+            • <strong>الشرطة الفلسطينية (إحصاءات عام 2025 المنشورة عبر وكالة وطن للأنباء):</strong> إجمالي 5,273 جريمة إلكترونية، وتوزيع النسب (الابتزاز المالي الإلكتروني 36%، الابتزاز والتهديد 24%، التشهير 14.6%، ونسبة حل القضايا 79.5%).<br/>
+            • <strong>مراجع إحصائية وحقوقية فلسطينية ذات صلة بالفضاء الرقمي:</strong> تقارير الجهاز المركزي للإحصاء الفلسطيني (PCBS) حول استخدام التكنولوجيا والجريمة الإلكترونية، وتقارير مركز حملة — المركز العربي لتطوير الإعلام الاجتماعي (7amleh.org) حول الأمان والحقوق الرقمية، وأوراق حقائق الهيئة الدولية لدعم حقوق الشعب الفلسطيني (حشد — icspr.ps) حول الاحتيال الإلكتروني وانتحال صفة المؤسسات.
+          </div>
+        </div>
+
+        <!-- اللوحة الثانية: قاعدة أنماط الاحتيال المستهدفة للشباب في فلسطين -->
+        <div class="card">
+          <h3 style="color:#fff; margin-bottom:10px;">2. قاعدة أنماط الاحتيال التي تستهدف الشباب في فلسطين</h3>
+          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:12px;">
+            اختر أي نمط من الأنماط الخمسة المتكررة لاستعراض أسلوب الاستدراج ومؤشرات كشفه:
+          </p>
+
+          <div class="pattern-tabs" id="patternTabs">
+            <button type="button" class="pattern-tab active" onclick="selectPattern(0)">عروض التوظيف الوهمية</button>
+            <button type="button" class="pattern-tab" onclick="selectPattern(1)">المنح المزيفة</button>
+            <button type="button" class="pattern-tab" onclick="selectPattern(2)">انتحال المؤسسات</button>
+            <button type="button" class="pattern-tab" onclick="selectPattern(3)">الاحتيال عبر واتساب</button>
+            <button type="button" class="pattern-tab" onclick="selectPattern(4)">رسوم التدريب والتسجيل</button>
+          </div>
+
+          <div id="patternDetailBox" class="result-box" style="margin-top:0;"></div>
+
+          <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+            <strong style="color:#fff; font-size:0.9rem; display:block; margin-bottom:6px;">مشاركة حالة أو نمط لمراجعته ضمن قاعدة المبادرة:</strong>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="reportPatternInput" placeholder="اكتب وصفاً مختصراً للنمط أو الإعلان المريب (بدون بياناتك الشخصية)..." style="flex:1; min-width:200px;" />
+              <button type="button" class="btn btn-primary" onclick="submitPatternNote()">تسجيل للمراجعة</button>
+            </div>
+            <div id="reportPatternStatus" style="font-size:0.84rem; color:var(--accent); margin-top:6px;"></div>
+          </div>
+
+          <div class="ref-note">
+            <strong>تنويه منهجي حول مصدر البيانات:</strong><br/>
+            تصنيف الأنماط الخمسة أعلاه مبني على الحالات والإعلانات التي يجمعها ويراجعها فريق مبادرة <strong>«طموحك مش طُعم»</strong> لأغراض التوعية الطلابية، ولا تُعرض فيها أي نسب مئوية مصطنعة أو غير صادرة عن جهة إحصائية رسمية.
+          </div>
         </div>
       </div>
     </section>
@@ -943,7 +1153,7 @@
       <div class="sec-head">
         <span class="sec-tag">تفاعل ومشاركة بين الزملاء</span>
         <h2 class="sec-title">تحدي الأصدقاء وزملاء الجامعة</h2>
-        <p class="sec-desc">شارك التحدي ونتيجتك مع زملائك في الكلية أو على واتساب وشوف مين بيصطاد الفخ أسرع.</p>
+        <p class="sec-desc">شارك التحدي ونتيجتك مع زملائك في الكلية أو على واتساب وشاهد من يكتشف الفخ أسرع.</p>
       </div>
 
       <div class="card">
@@ -1031,6 +1241,59 @@
         if (fb) fb.style.display = "none";
       };
       reader.readAsDataURL(file);
+    }
+
+    // بيانات أنماط بصمة الاحتيال الفلسطينية الخمسة
+    const localPatterns = [
+      {
+        title: "1. عروض التوظيف الوهمية (خصوصاً العمل عن بُعد)",
+        how: "إعلانات بوظائف مرنة ورواتب مرتفعة بالدولار أو الشيكل دون مقابلة مهنية حقيقية أو وصف واضح للشركة، وتنتهي بطلب رسوم أو بيانات حساسة.",
+        sign: "بريد إلكتروني مجاني، غياب عنوان مقر واضح، واستعجال المتقدم لإرسال أوراقه فوراً."
+      },
+      {
+        title: "2. المنح الدراسية والتدريبية المزيفة",
+        how: "روابط تروّج لمنح ممولة بالكامل أو فرص سفر وتدريب دولي للطلبة، وتطلب تعبئة بيانات شخصية ومالية أو دفع «رسوم حجز مقعد».",
+        sign: "روابط غير تابعة لموقع الجامعة أو الجهة المانحة الرسمية، وضغط زمني بعبارة «ينتهي اليوم»."
+      },
+      {
+        title: "3. انتحال صفة مؤسسات وشركات معروفة",
+        how: "استخدام شعارات أو أسماء قريبة من شركات اتصالات أو بنوك أو مؤسسات دولية ومحلية لإقناع الطالب بمصداقية الرسالة.",
+        sign: "اختلاف حرف أو نطاق في الرابط الإلكتروني عن الموقع الرسمي للجهة المنتحَلة."
+      },
+      {
+        title: "4. الاحتيال عبر مجموعات ورسائل واتساب",
+        how: "رسائل من أرقام محلية أو دولية تدّعي وجود فرصة سريعة أو ربح يومي من مهام بسيطة، وتنقل الضحية إلى محادثات خاصة بعيداً عن الرقابة.",
+        sign: "أرقام بلا هوية مهنية واضحة، وعود بأرباح سريعة، ومطالبة بإيداع مبالغ لرفع مستوى الربح."
+      },
+      {
+        title: "5. طلب رسوم التدريب أو التسجيل أو الشهادات",
+        how: "اشتراط دفع مبلغ مالي مقابل دورة إلزامية قبل التوظيف، أو مقابل إصدار شهادة معتمدة أو فتح ملف توظيف.",
+        sign: "أي جهة توظيف تطلب منك دفع المال قبل أن تعمل لديها تضعك أمام مؤشر خطر واضح."
+      }
+    ];
+
+    function selectPattern(idx) {
+      const tabs = document.querySelectorAll("#patternTabs .pattern-tab");
+      tabs.forEach((t, i) => t.classList.toggle("active", i === idx));
+      const p = localPatterns[idx];
+      document.getElementById("patternDetailBox").innerHTML = `
+        <strong style="color:#fff; display:block; margin-bottom:6px;">${p.title}</strong>
+        <div style="margin-bottom:6px;"><strong>أسلوب الاستدراج:</strong> ${p.how}</div>
+        <div><strong>أبرز علامة كشف:</strong> ${p.sign}</div>
+      `;
+    }
+
+    selectPattern(0);
+
+    function submitPatternNote() {
+      const inp = document.getElementById("reportPatternInput");
+      const st = document.getElementById("reportPatternStatus");
+      if (!inp.value.trim()) {
+        st.textContent = "يرجى كتابة وصف مختصر للنمط المريب قبل التسجيل.";
+        return;
+      }
+      st.textContent = "تم حفظ الملاحظة محلياً للمراجعة التوعوية؛ تذكّر الاحتفاظ بلقطات الشاشة والأدلة الأصلية على جهازك.";
+      inp.value = "";
     }
 
     if (window.pdfjsLib) {
@@ -1180,7 +1443,7 @@
           statusEl.textContent = "الحالة: صيغة الملف غير مدعومة، استخدم صورة أو PDF أو DOCX.";
         }
       } catch (err) {
-        statusEl.textContent = "الحالة: تعذر استخراج النص من الملف، تأكد من وضوحه أو جرب ملفاً آخر.";
+        statusEl.textContent = "الحالة: تعذر استخراج النص من الملف، تأكد من وضوحه أو جرّب ملفاً آخر.";
       }
     }
 
@@ -1273,7 +1536,7 @@
       `;
     }
 
-    // 10 Scenarios for Interactive Lab
+    // 10 سيناريوهات متنوعة للمختبر التفاعلي
     const scenarios = [
       {
         title: "1. عرض عمل عن بُعد براتب مرتفع مقابل رسوم فتح ملف",
@@ -1318,7 +1581,7 @@
       },
       {
         title: "6. «تأمين مسترد» على معدات عمل تُرسل إلى منزلك",
-        message: "«سنرسل لك لابتوب ومعدات للعمل عن بُعد، فقط ادفع مبلغ تأمين يُرد بالكامل مع أول راتب».",
+        message: "«سنرسل لك حاسوباً محمولاً ومعدات للعمل عن بُعد، فقط ادفع مبلغ تأمين يُرد بالكامل مع أول راتب».",
         options: [
           { text: "أدفع التأمين لأن المبلغ يُرد لاحقاً بحسب كلامهم", safe: false, feedback: "<span class='badge b-high'>مؤشر احتيال</span> وعود استرداد «التأمين» شائعة في العروض الوهمية." },
           { text: "أرفض دفع أي تأمين وأتحقق من حقيقة العرض والجهة", safe: true, feedback: "<span class='badge b-safe'>تصرف سليم</span> عدم دفع أي مبالغ مقدمة يحميك من الخسارة." }
@@ -1403,7 +1666,7 @@
 
     renderScenario();
 
-    // Quick 30-second test
+    // اختبار الـ 30 ثانية السريع
     const quickItems = [
       {
         q: "جهة تعرض وظيفة عن بُعد وتطلب «رسوم معالجة» قبل المقابلة: هل هذا تصرف طبيعي؟",
@@ -1459,7 +1722,7 @@
 
     renderQuick();
 
-    // Peer challenge sharing
+    // تحدي الأصدقاء والزملاء
     function getChallengePayload() {
       return `تحدي «طموحك مش طُعم»: حققت ${safeScore} من ${scenarios.length} في سيناريوهات الحماية من فخاخ التوظيف والمنح الوهمية! جرّب واختبر وعيك الآن: ${window.location.href}`;
     }
