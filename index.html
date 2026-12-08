@@ -3,491 +3,874 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>طموحك مش طُعم | مركز التحقق الذكي</title>
+  <title>طموحك مش طُعم | مبادرة طلابية من جامعة النجاح الوطنية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- مكتبات الفحص المجانية عبر المتصفح -->
+  <!-- Libraries for OCR, PDF, DOCX, and QR decoding -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 
   <style>
     :root {
-      --bg-dark: #071324;
-      --bg-card: #0e223d;
-      --bg-card-2: #122c4f;
-      --cyan: #22d3ee;
-      --teal: #14b8a6;
-      --amber: #f59e0b;
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-card-soft: #172033;
+      --bg-input: #0c1220;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
       --danger: #ef4444;
-      --safe: #10b981;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(34, 211, 238, 0.2);
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      background: radial-gradient(circle at top, #0d2544 0%, var(--bg-dark) 65%);
-      color: var(--text);
-      line-height: 1.7;
-      padding: 20px 14px 60px;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(34, 197, 94, 0.06), transparent 40%),
+                  var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
     }
 
-    .container { max-width: 1020px; margin: 0 auto; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header & Nav */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #16a34a);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    nav.top-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav.top-nav a {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      transition: 0.2s ease;
+    }
+
+    nav.top-nav a:hover,
+    nav.top-nav a.active {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.14);
+      text-decoration: none;
+    }
+
+    /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(34, 211, 238, 0.08));
+      padding: 52px 0 36px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .pill.green {
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.28);
+    }
+
+    h1.hero-title {
+      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    h1.hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 1.04rem;
+      color: #cbd5e1;
+      max-width: 920px;
+      margin-bottom: 20px;
+    }
+
+    .phenomenon-box {
+      background: var(--bg-card-soft);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-soft);
+      color: #e2e8f0;
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Section Headings */
+    section.block {
+      padding: 34px 0;
+    }
+
+    .sec-head {
+      margin-bottom: 20px;
+    }
+
+    .sec-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .sec-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 22px;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Form Controls */
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    /* Risk Meter */
+    .meter-wrap {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .meter-bar-bg {
+      height: 12px;
+      background: #090d16;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .meter-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-2);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(34, 211, 238, 0.15);
-      color: var(--cyan);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-left: 6px;
     }
 
-    h1 { font-size: 1.7rem; margin-bottom: 8px; }
-    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--cyan); }
-    h3 { font-size: 1.05rem; margin-bottom: 8px; }
-    p { color: var(--text); font-size: 0.96rem; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
+    .b-safe { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .b-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .b-high { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
 
-    .privacy-note {
-      margin-top: 14px;
-      background: rgba(245, 158, 11, 0.12);
-      border-right: 4px solid var(--amber);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      color: #fde68a;
-    }
-
-    .card {
+    /* Interactive Flip / Trap Cards */
+    .trap-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: var(--radius);
       padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      background: var(--bg-card-2);
-      color: var(--muted);
-      border: 1px solid transparent;
-      padding: 10px 14px;
-      border-radius: 12px;
       cursor: pointer;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: 0.2s;
+      transition: 0.22s ease;
+      position: relative;
     }
 
-    .tab-btn.active {
-      background: rgba(34, 211, 238, 0.16);
-      color: var(--cyan);
-      border-color: var(--cyan);
+    .trap-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+    .trap-card h3 {
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 8px;
     }
 
-    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 10px 0 6px; color: #cbd5e1; }
-
-    input[type="text"], input[type="email"], input[type="url"], textarea {
-      width: 100%;
-      background: #071528;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.95rem;
-    }
-
-    textarea { min-height: 110px; resize: vertical; }
-
-    input[type="file"] {
-      width: 100%;
-      background: #071528;
-      border: 1px dashed rgba(34, 211, 238, 0.45);
-      color: var(--muted);
-      border-radius: 12px;
-      padding: 14px;
-      cursor: pointer;
-    }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--teal), var(--cyan));
-      color: #04101f;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .btn-secondary {
-      background: var(--bg-card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.9rem;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .status-box {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #08182e;
+    .trap-detail {
       display: none;
-    }
-
-    .status-high { border-color: var(--danger); background: rgba(239, 68, 68, 0.12); }
-    .status-med  { border-color: var(--amber); background: rgba(245, 158, 11, 0.12); }
-    .status-low  { border-color: var(--safe); background: rgba(16, 185, 129, 0.12); }
-
-    .verdict { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
-    .verdict.high { color: #fca5a5; }
-    .verdict.med  { color: #fcd34d; }
-    .verdict.low  { color: #6ee7b7; }
-
-    ul.findings, ol.steps { padding-right: 20px; margin: 10px 0; }
-    ul.findings li, ol.steps li { margin-bottom: 7px; font-size: 0.94rem; }
-
-    .extracted-box {
-      background: #050f1d;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      font-size: 0.88rem;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
       color: #cbd5e1;
-      word-break: break-word;
+      font-size: 0.9rem;
     }
 
-    .emergency-box {
-      display: none;
-      margin-top: 14px;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.5);
+    .trap-card.open .trap-detail {
+      display: block;
+    }
+
+    .trap-toggle-hint {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Simulation Options */
+    .sim-option {
+      width: 100%;
+      text-align: right;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      color: #f1f5f9;
+      padding: 12px 15px;
       border-radius: 12px;
-      padding: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: 0.2s ease;
     }
 
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+    .sim-option:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
     }
 
-    .mini-card {
-      background: var(--bg-card-2);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
+    /* FAQ & Steps */
     details.faq-item {
-      background: var(--bg-card-2);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 14px 18px;
       margin-bottom: 10px;
     }
 
     details.faq-item summary {
-      cursor: pointer;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #fff;
+      cursor: pointer;
+      list-style: none;
     }
 
     details.faq-item p {
-      margin-top: 8px;
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
-    .disclaimer {
-      margin-top: 12px;
-      font-size: 0.84rem;
-      color: var(--muted);
+    .step-list {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .step-list li {
+      counter-increment: step;
+      position: relative;
+      padding-right: 44px;
+      margin-bottom: 14px;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+
+    .step-list li::before {
+      content: counter(step);
+      position: absolute;
+      right: 0;
+      top: 2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* QR Box (Preserved intact) */
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .qr-box img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      background: #fff;
+      padding: 8px;
+      border-radius: 14px;
+    }
+
+    footer.site-footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding: 26px 0 36px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- مقدمة المبادرة -->
-    <section class="hero">
-      <div class="badge">مبادرة طموحك مش طُعم • المنتدى الشبابي الثالث لحقوق الإنسان</div>
-      <h1>تحقق من فرص العمل والمنح ورموز QR قبل ما تثق</h1>
-      <p>أداة توعوية تساعدك على فحص الروابط، البريد الإلكتروني، المحادثات، نصوص الإعلانات والصور والملفات، ورموز QR للكشف عن مؤشرات الاحتيال الرقمي وحماية خصوصيتك.</p>
-      <div class="privacy-note">
-        <strong>تنبيه خصوصية:</strong> لا ترفع صوراً أو ملفات تحتوي على رقم هويتك، جواز سفرك، كلمة مرور، أو بياناتك البنكية. يُفضّل إخفاء أي معلومات شخصية قبل الفحص.
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <div class="brand-badge">ط</div>
+        <div>
+          <div class="brand-title">طموحك مش طُعم</div>
+          <div class="brand-sub">مبادرة طلابية — جامعة النجاح الوطنية</div>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a href="#about">عن المبادرة</a>
+        <a href="#verify-center">مركز التحقق</a>
+        <a href="#interactive-lab">المختبر التفاعلي</a>
+        <a href="#traps">أنواع الاحتيال</a>
+        <a href="#legal">الإطار القانوني</a>
+        <a href="#qr-section">رمز QR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Initiative Introduction -->
+    <section id="about" class="hero">
+      <div class="hero-card">
+        <div class="pill-row">
+          <span class="pill">مبادرة طلابية من جامعة النجاح الوطنية</span>
+          <span class="pill green">الوعي والحماية الرقمية والمهنية</span>
+        </div>
+
+        <h1 class="hero-title">مبادرة <span>«طموحك مش طُعم»</span> لحماية الشباب من فخاخ التوظيف والمنح الوهمية</h1>
+
+        <p class="hero-lead">
+          هي مبادرة طلابية أطلقها طلبة من <strong>جامعة النجاح الوطنية</strong> بهدف حماية الخريجين والباحثين عن عمل وفرص التدريب والمنح من الوقوع ضحيةً لعمليات النصب والاحتيال الرقمي والمهني، وتعزيز الوعي القانوني والحقوقي لدى الشباب قبل مشاركة بياناتهم الشخصية أو دفع أي مبالغ مالية.
+        </p>
+
+        <div class="phenomenon-box">
+          <strong>لماذا نشأت المبادرة؟</strong> مع توسّع الاعتماد على المنصات الرقمية ومواقع التواصل الاجتماعي في البحث عن وظائف وفرص عمل عن بُعد أو منح تدريبية، انتشرت بشكل ملحوظ إعلانات ورسائل توظيف وهمية تستغل حاجة الشباب للعمل وطموحهم المهني؛ فتبدأ بوعود وظيفية مغرية أو مقابلات سريعة عبر تطبيقات المراسلة، وتنتهي بطلب «رسوم معالجة أو تأشيرة أو تدريب» أو سرقة بيانات وهوية المتقدم. جاءت مبادرة <strong>«طموحك مش طُعم»</strong> لتكون خط دفاع عملي وتوعوي يحد من انتشار هذه الظاهرة عبر أدوات تحقق فورية وتبسيط للحقوق القانونية.
+        </div>
+
+        <div class="hero-actions">
+          <a href="#verify-center" class="btn btn-primary">ابدأ الفحص والتحقق الآن</a>
+          <a href="#interactive-lab" class="btn btn-secondary">جرّب المحاكاة التفاعلية</a>
+          <a href="#traps" class="btn btn-secondary">اكتشف فخاخ الاحتيال</a>
+        </div>
       </div>
     </section>
 
-    <!-- مركز التحقق الذكي -->
-    <section class="card">
-      <h2>مركز التحقق الذكي</h2>
-      <p class="muted">اختر نوع الفحص وأدخل المعطيات ليقوم النظام باستخراج العناصر وفحص المؤشرات وتقديم توصية واضحة.</p>
-
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" onclick="switchTab('all', this)">فحص شامل (جهة / إيميل / رابط / نص)</button>
-        <button class="tab-btn" onclick="switchTab('file', this)">إرفاق صورة أو ملف</button>
-        <button class="tab-btn" onclick="switchTab('qr', this)">فحص رمز QR</button>
-        <button class="tab-btn" onclick="switchTab('chat', this)">فحص محادثة أو رقم/حساب</button>
-        <button class="tab-btn" onclick="switchTab('compare', this)">مقارنة عرضين</button>
+    <!-- Smart Verification Center -->
+    <section id="verify-center" class="block">
+      <div class="sec-head">
+        <span class="sec-tag">أدوات التحقق الذكية</span>
+        <h2 class="sec-title">مركز التحقق الفوري من العروض والجهات</h2>
+        <p class="sec-desc">افحص اسم الجهة، البريد الإلكتروني، الروابط، نصوص الإعلانات، أو استخرج النص من الملفات والصور ورموز QR.</p>
       </div>
 
-      <!-- تبويب 1: فحص شامل -->
-      <div id="tab-all" class="tab-panel active">
-        <div class="grid-2">
-          <div>
-            <label for="org-name">اسم الجهة / المؤسسة / الشركة المعلِنة</label>
-            <input type="text" id="org-name" oninput="updateOrgHelper()" placeholder="مثال: Google أو جوجل أو مؤسسة تعليمية" />
+      <div class="grid-2">
+        <!-- Text, Org, Email & URL Analyzer with Live Risk Meter -->
+        <div class="card">
+          <h3 style="color:#fff; margin-bottom:12px;">1. فحص نص الإعلان أو العرض والجهة</h3>
+
+          <div class="field">
+            <label for="orgName">اسم الشركة أو المؤسسة المعلِنة</label>
+            <input type="text" id="orgName" placeholder="مثال: شركة النجم للتقنية أو مؤسسة دولية..." />
           </div>
-          <div>
-            <label for="sender-email">البريد الإلكتروني المرسِل (اختياري)</label>
-            <input type="email" id="sender-email" placeholder="مثال: careers@google.com أو name@gmail.com" />
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="field">
+              <label for="senderEmail">البريد الإلكتروني المرسل منه</label>
+              <input type="email" id="senderEmail" placeholder="hr@company.com أو name@gmail.com" />
+            </div>
+            <div class="field">
+              <label for="offerUrl">رابط الإعلان أو نموذج التقديم</label>
+              <input type="url" id="offerUrl" placeholder="https://..." />
+            </div>
           </div>
+
+          <div class="field">
+            <label for="offerText">نص الإعلان أو رسالة العرض (يتحدث المقياس تلقائياً أثناء الكتابة)</label>
+            <textarea id="offerText" placeholder="الصق نص رسالة التوظيف أو العرض هنا لتحليل المؤشرات والمخاطر..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="runFullAnalysis()">تحليل العرض الآن</button>
+            <button type="button" class="btn btn-secondary" onclick="openOfficialCareersSearch()">بحث عن صفحة التوظيف الرسمية</button>
+          </div>
+
+          <!-- Live Risk Meter -->
+          <div class="meter-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:#fff; font-size:0.92rem;">مقياس الخطورة الحيّ</strong>
+              <span id="liveRiskLabel" class="badge b-safe">منخفضة (0%)</span>
+            </div>
+            <div class="meter-bar-bg">
+              <div id="liveRiskBar" class="meter-bar-fill"></div>
+            </div>
+            <div id="liveRiskHints" style="font-size:0.84rem; color:var(--text-muted);">
+              اكتب نصاً أو رابطاً أو بريداً إلكترونياً لرصد المؤشرات تلقائياً.
+            </div>
+          </div>
+
+          <div id="analysisOutput" class="result-box" style="display:none;"></div>
         </div>
 
-        <div id="org-verification-helper" class="extracted-box" style="margin-top:10px;">
-          <strong>دليل التحقق من الجهة والمرسل:</strong>
-          <div id="org-expected-info" class="muted" style="margin-top:4px;">
-            اكتب اسم الجهة (مثل Google أو جوجل) ليظهر النطاق الرسمي المعتاد ورابط صفحة التوظيف الرسمية للتحقق يدوياً.
+        <!-- File, Image OCR, PDF, DOCX & QR Reader -->
+        <div class="card">
+          <h3 style="color:#fff; margin-bottom:12px;">2. قراءة الملفات والصور ورموز QR</h3>
+          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">
+            ارفع صورة إعلان أو لقطة شاشة أو ملف PDF أو Word أو صورة تحتوي رمز QR لاستخراج النص وفحصه.
+          </p>
+
+          <div class="field">
+            <label for="fileInput">اختر صورة (PNG/JPG) أو ملف (PDF / DOCX)</label>
+            <input type="file" id="fileInput" accept="image/*,.pdf,.docx" />
           </div>
-          <div class="btn-row" style="margin-top:10px;">
-            <a id="official-careers-link" href="https://careers.google.com" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:none;">
-              فتح صفحة التوظيف الرسمية
-            </a>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" class="btn btn-primary" onclick="processUploadedFile()">استخراج النص من الملف/الصورة</button>
+            <button type="button" class="btn btn-secondary" onclick="scanQRFromFile()">قراءة رمز QR من الصورة</button>
           </div>
-        </div>
 
-        <label for="target-url">رابط الفرصة أو صفحة التقديم (اختياري)</label>
-        <input type="url" id="target-url" placeholder="https://example.com/scholarship-apply" />
-
-        <label for="ad-text">نص الإعلان أو الرسالة أو تفاصيل العرض</label>
-        <textarea id="ad-text" placeholder="الصق هنا نص إعلان المنحة أو الوظيفة أو الرسالة التي وصلتك..."></textarea>
-
-        <div class="btn-row">
-          <button class="btn-primary" onclick="runComprehensiveCheck()">ابدأ التحقق الآن</button>
-          <button class="btn-secondary" onclick="fillSampleScam()">تجربة مثال مشبوه</button>
-          <button class="btn-secondary" onclick="clearAll()">مسح الحقول</button>
-        </div>
-      </div>
-
-      <!-- تبويب 2: صورة أو ملف -->
-      <div id="tab-file" class="tab-panel">
-        <label for="org-name-file">اسم الجهة المعلِنة (اختياري للمطابقة)</label>
-        <input type="text" id="org-name-file" placeholder="مثال: اسم الجامعة أو الشركة أو المنظمة" />
-
-        <label for="file-input">ارفق صورة (PNG, JPG, WEBP) أو ملفاً (PDF, DOCX, TXT)</label>
-        <input type="file" id="file-input" accept="image/*,.pdf,.docx,.txt" />
-
-        <div class="btn-row">
-          <button class="btn-primary" onclick="runFileCheck()">قراءة وفحص الملف/الصورة</button>
-        </div>
-        <p id="file-progress" class="muted" style="margin-top:10px;"></p>
-      </div>
-
-      <!-- تبويب 3: رمز QR -->
-      <div id="tab-qr" class="tab-panel">
-        <label for="qr-input">ارفق صورة تحتوي على رمز QR</label>
-        <input type="file" id="qr-input" accept="image/*" />
-
-        <div class="btn-row">
-          <button class="btn-primary" onclick="runQrCheck()">قراءة وفحص رمز QR</button>
-        </div>
-        <canvas id="qr-canvas" style="display:none;"></canvas>
-      </div>
-
-      <!-- تبويب 4: فحص محادثة أو رقم/حساب -->
-      <div id="tab-chat" class="tab-panel">
-        <div class="grid-2">
-          <div>
-            <label for="contact-handle">رقم الهاتف أو حساب واتساب / تليجرام / اسم المرسل</label>
-            <input type="text" id="contact-handle" placeholder="مثال: +970... أو @username أو اسم حساب" />
+          <div class="field">
+            <label for="extractedText">النص المستخرج</label>
+            <textarea id="extractedText" placeholder="سيظهر هنا النص المستخرج من الصورة أو الملف أو رابط رمز QR..."></textarea>
           </div>
-          <div>
-            <label for="chat-platform">المنصة أو قناة التواصل (اختياري)</label>
-            <input type="text" id="chat-platform" placeholder="مثال: واتساب، تليجرام، إنستغرام، بريد" />
-          </div>
-        </div>
 
-        <label for="chat-text">الصق نص المحادثة أو الرسالة التي وصلتك</label>
-        <textarea id="chat-text" placeholder="الصق نص المحادثة هنا لفحص أساليب الضغط أو طلب الرسوم أو البيانات الحساسة..."></textarea>
-
-        <div class="btn-row">
-          <button class="btn-primary" onclick="runChatCheck()">فحص المحادثة والتواصل</button>
+          <button type="button" class="btn btn-secondary" onclick="sendExtractedToAnalyzer()">نقل النص إلى أداة الفحص</button>
+          <div id="fileStatus" class="result-box" style="margin-top:12px;">الحالة: جاهز لاستقبال الملفات والصور.</div>
+          <canvas id="qrCanvas" style="display:none;"></canvas>
         </div>
       </div>
 
-      <!-- تبويب 5: مقارنة عرضين -->
-      <div id="tab-compare" class="tab-panel">
-        <div class="grid-2">
-          <div>
-            <label for="offer-a">العرض الأول (مثلاً: الإعلان أو الرسالة التي وصلتك)</label>
-            <textarea id="offer-a" placeholder="اكتب تفاصيل العرض الأول (الجهة، الرابط، الشروط، الرسوم، أو المواعيد)..."></textarea>
+      <!-- Chat Handle Risk & Side-by-Side Comparison -->
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card">
+          <h3 style="color:#fff; margin-bottom:10px;">3. فحص حسابات ومحادثات التواصل</h3>
+          <div class="field">
+            <label for="handleInput">اسم الحساب أو رقم التواصل أو منصة المحادثة</label>
+            <input type="text" id="handleInput" placeholder="مثال: حساب جديد بلا صور يطلب تحويل عبر محفظة أو واتساب فقط..." />
           </div>
-          <div>
-            <label for="offer-b">العرض الثاني (مثلاً: إعلان الموقع الرسمي أو عرض آخر)</label>
-            <textarea id="offer-b" placeholder="اكتب تفاصيل العرض الثاني للمقارنة بينهما..."></textarea>
+          <div class="field">
+            <label for="handleNotes">ملاحظات حول سلوك المرسل</label>
+            <input type="text" id="handleNotes" placeholder="مثال: يستعجلني للرد خلال ساعة، يطلب صورة الهوية أو رسوم..." />
           </div>
+          <button type="button" class="btn btn-primary" onclick="checkHandleRisk()">تقييم مخاطر الحساب</button>
+          <div id="handleResult" class="result-box" style="display:none;"></div>
         </div>
-        <div class="btn-row">
-          <button class="btn-primary" onclick="runCompareOffers()">قارن بين العرضين</button>
+
+        <div class="card">
+          <h3 style="color:#fff; margin-bottom:10px;">4. مقارنة عرضين جنباً إلى جنب</h3>
+          <div class="grid-2" style="gap:10px;">
+            <div class="field">
+              <label for="offerA">العرض الأول (أ)</label>
+              <textarea id="offerA" style="min-height:85px;" placeholder="مثال: بريد رسمي للشركة، مقابلة في مقر معروف، وصف واضح للمهام..."></textarea>
+            </div>
+            <div class="field">
+              <label for="offerB">العرض الثاني (ب)</label>
+              <textarea id="offerB" style="min-height:85px;" placeholder="مثال: بريد مجاني، راتب مرتفع جداً، يطلب دفعة مالية للتسجيل..."></textarea>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="compareOffers()">مقارنة العرضين</button>
+          <div id="compareResult" class="result-box" style="display:none;"></div>
         </div>
-        <div id="compare-output" class="extracted-box" style="display:none; margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Lab: Simulation & Trap Cards -->
+    <section id="interactive-lab" class="block">
+      <div class="sec-head">
+        <span class="sec-tag">تفاعل عملي بدون ملل</span>
+        <h2 class="sec-title">مختبر «طموحك مش طُعم» التفاعلي</h2>
+        <p class="sec-desc">اختبر تصرفك أمام سيناريو واقعي وتعرّف على النتيجة الحقوقية والعملية لكل قرار.</p>
       </div>
 
-      <!-- صندوق النتيجة -->
-      <div id="result-box" class="status-box">
-        <div id="result-verdict" class="verdict"></div>
-        <p id="result-summary"></p>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <span class="pill">محاكاة موقف توظيف</span>
+          <button type="button" class="btn btn-secondary" onclick="nextScenario()">تغيير السيناريو</button>
+        </div>
 
-        <h3 style="margin-top:12px;">الأدلة والملاحظات التي تم رصدها:</h3>
-        <ul id="result-findings" class="findings"></ul>
+        <h3 id="simTitle" style="color:#fff; font-size:1.15rem; margin-bottom:8px;"></h3>
+        <p id="simMessage" style="background:var(--bg-card-soft); padding:14px 16px; border-radius:12px; border:1px solid var(--border); color:#e2e8f0; margin-bottom:14px;"></p>
 
-        <div id="result-extracted" class="extracted-box" style="display:none;"></div>
+        <div id="simOptions"></div>
+        <div id="simFeedback" class="result-box" style="display:none;"></div>
+      </div>
+    </section>
 
-        <div id="emergency-box" class="emergency-box">
-          <h3>ماذا تفعل فوراً إذا ظهرت مؤشرات احتيال؟</h3>
-          <ul class="findings">
-            <li>توقف فوراً عن التواصل أو الضغط على أي روابط إضافية أو تحميل ملفات.</li>
-            <li>لا تحوّل أي رسوم أو أموال تحت مسمى «تسجيل»، «تأشيرة»، «توثيق»، أو «رسوم إدارية».</li>
-            <li>لا ترسل صور الهوية أو الجواز أو أرقام البطاقات البنكية أو رموز التحقق.</li>
-            <li>إذا أدخلت كلمة مرور في صفحة مشبوهة، غيّرها فوراً وفعّل التحقق بخطوتين.</li>
+    <!-- 6 Fraud Types Interactive Cards -->
+    <section id="traps" class="block">
+      <div class="sec-head">
+        <span class="sec-tag">الوعي بالأنماط الشائعة</span>
+        <h2 class="sec-title">أنواع الاحتيال الستة في الوظائف والمنح الوهمية</h2>
+        <p class="sec-desc">اضغط على أي بطاقة لكشف آلية الفخ وكيفية حماية نفسك منه.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>1. طلب رسوم مالية أو «تأمين»</h3>
+          <span class="trap-toggle-hint">اضغط لكشف التفاصيل</span>
+          <div class="trap-detail">
+            <strong>كيف يحدث:</strong> يُطلب منك دفع مبلغ مقابل «رسوم ملف»، «تدريب تأسيسي»، «إصدار شهادة»، أو «تأمين أجهزة».<br/>
+            <strong>القاعدة:</strong> الجهات الموثوقة لا تطلب من المتقدم للوظيفة دفع مال مقابل فرصة عمل.
+          </div>
+        </div>
+
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>2. انتحال أسماء شركات ومؤسسات</h3>
+          <span class="trap-toggle-hint">اضغط لكشف التفاصيل</span>
+          <div class="trap-detail">
+            <strong>كيف يحدث:</strong> يستخدم المحتال اسم مؤسسة معروفة أو منظمة دولية مع بريد مجاني أو رابط شبيه بالرابط الرسمي.<br/>
+            <strong>القاعدة:</strong> تحقق دائماً من الموقع الرسمي للجهة وقنوات التوظيف المعلنة فيه.
+          </div>
+        </div>
+
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>3. الرواتب الخيالية والوعود السريعة</h3>
+          <span class="trap-toggle-hint">اضغط لكشف التفاصيل</span>
+          <div class="trap-detail">
+            <strong>كيف يحدث:</strong> عرض أجر مرتفع جداً مقابل ساعات قليلة أو دون خبرة أو مقابلة مهنية حقيقية.<br/>
+            <strong>القاعدة:</strong> قارن العرض بمعايير السوق الواقعية واطلب وصفاً واضحاً للمسؤوليات والعقد.
+          </div>
+        </div>
+
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>4. استدراج البيانات والوثائق الحساسة</h3>
+          <span class="trap-toggle-hint">اضغط لكشف التفاصيل</span>
+          <div class="trap-detail">
+            <strong>كيف يحدث:</strong> طلب صورة الهوية أو الجواز أو بيانات بنكية أو رموز تحقق مبكراً جداً بحجة «فتح ملف».<br/>
+            <strong>القاعدة:</strong> لا ترسل وثائق حساسة أو بيانات مالية قبل التحقق من هوية الجهة وطبيعة التعاقد.
+          </div>
+        </div>
+
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>5. فخ «المهام البسيطة» و«العمولات»</h3>
+          <span class="trap-toggle-hint">اضغط لكشف التفاصيل</span>
+          <div class="trap-detail">
+            <strong>كيف يحدث:</strong> إغراؤك بمهام سهلة (مثل التقييم أو التحويل أو إعادة الإرسال) ثم مطالبتك بإيداع رصيد لفتح مستويات أعلى.<br/>
+            <strong>القاعدة:</strong> أي نظام يربط أرباحك بإيداع مبالغ متزايدة هو مؤشر خطر عالٍ.
+          </div>
+        </div>
+
+        <div class="trap-card" onclick="this.classList.toggle('open')">
+          <h3>6. المنح والدورات التدريبية الوهمية</h3>
+          <span class="trap-toggle-hint">اضغط لكشف التفاصيل</span>
+          <div class="trap-detail">
+            <strong>كيف يحدث:</strong> إعلانات منح ممولة بالكامل أو شهادات معتمدة تنتهي بطلب تحويل مالي أو بيانات شخصية تحت ضغط «آخر موعد اليوم».<br/>
+            <strong>القاعدة:</strong> تحقق من الجهة المانحة رسمياً ولا تنسق وراء الاستعجال المفتعل.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Guide, Legal Grounding & FAQ -->
+    <section id="legal" class="block">
+      <div class="sec-head">
+        <span class="sec-tag">الحماية والمرجعية القانونية</span>
+        <h2 class="sec-title">دليل التحقق خطوة بخطوة والإطار القانوني</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:#fff; margin-bottom:12px;">خطوات التحقق قبل التفاعل مع أي عرض</h3>
+          <ol class="step-list">
+            <li>تأكد من وجود موقع إلكتروني رسمي واضح للجهة وبريد مؤسسي مطابق لنطاقها الرسمي.</li>
+            <li>ابحث عن اسم الجهة والإعلان عبر محركات البحث وقنواتها الرسمية للتأكد من وجود الشاغر فعلاً.</li>
+            <li>ارفض أي طلب لدفع رسوم مالية أو تحويلات تحت أي مسمى قبل التثبت القانوني والعملي.</li>
+            <li>احفظ لقطات الشاشة والرسائل والروابط كأدلة في حال وجود شبهة احتيال أو انتحال.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#fff; margin-bottom:12px;">التأصيل الحقوقي والقانوني</h3>
+          <p style="color:#cbd5e1; font-size:0.93rem; margin-bottom:12px;">
+            تستند مبادرة <strong>«طموحك مش طُعم»</strong> في توعية الشباب إلى حماية الحق في العمل الكريم وحرمة الحياة الخاصة والبيانات الشخصية في الفضاء الرقمي:
+          </p>
+          <ul style="padding-right:18px; color:#cbd5e1; font-size:0.92rem;">
+            <li style="margin-bottom:8px;">
+              <strong>القانون الأساسي الفلسطيني المعدّل (المادة 32):</strong> يكرّس اعتبار أي اعتداء على أي من الحريات الشخصية أو حرمة الحياة الخاصة أو غيرها من الحقوق والحريات العامة التي يكفلها القانون الأساسي أو القانون جريمة لا تسقط الدعوى المدنية أو الجنائية الناشئة عنها بالتقادم، وتضمن الدولة تعويضاً عادلاً لمن وقع عليه الضرر.
+            </li>
+            <li>
+              <strong>قانون القرار بقانون الجرائم الإلكترونية:</strong> يجرّم الأفعال المرتبطة بالاحتيال عبر الوسائل الإلكترونية، والوصول أو الحصول غير المشروع على البيانات والمعلومات، وانتحال الصفة أو البيانات بقصد الإضرار أو الاحتيال، ويوفّر إطاراً للمساءلة القانونية وحماية الضحايا.
+            </li>
           </ul>
         </div>
+      </div>
 
-        <div class="btn-row">
-          <a id="whatsapp-share" class="btn-secondary" target="_blank" rel="noopener noreferrer">مشاركة النتيجة عبر واتساب</a>
-          <button class="btn-secondary" onclick="copyReport()">نسخ ملخص الفحص</button>
-        </div>
+      <!-- FAQ -->
+      <div style="margin-top:22px;">
+        <h3 style="color:#fff; margin-bottom:12px;">الأسئلة الشائعة</h3>
+        <details class="faq-item">
+          <summary>هل يغني هذا الموقع عن الاستشارة القانونية الرسمية؟</summary>
+          <p>لا، الموقع أداة توعية وفحص أولي لمساعدتك على رصد المؤشرات والاحتيال المحتمل، وفي حال وقوع ضرر فعلي يُنصح بمراجعة الجهات المختصة أو الاستعانة بمحامٍ.</p>
+        </details>
+        <details class="faq-item">
+          <summary>هل يتم حفظ النصوص أو الملفات التي أفحصها على خوادم خارجية؟</summary>
+          <p>تعمل أدوات التحليل والفحص داخل متصفحك مباشرة دون تخزين بياناتك الشخصية أو نصوص الفحص في قاعدة بيانات عامة للمبادرة.</p>
+        </details>
+        <details class="faq-item">
+          <summary>كيف يمكن للطلبة والمنتديات الشبابية الاستفادة من المبادرة؟</summary>
+          <p>يمكن مشاركة رابط المبادرة أو مسح رمز QR في الندوات والورشات والفعاليات الطلابية لتمكين الطلبة من فحص العروض الوظيفية والمنح قبل التقديم.</p>
+        </details>
+      </div>
+    </section>
 
-        <p class="disclaimer">
-          <strong>إخلاء مسؤولية توعوي:</strong> هذه الأداة تحلل المؤشرات النصية والروابط والبريد الإلكتروني والمحادثات والرموز لمساعدتك على الانتباه للمخاطر، ولا تُعد حكماً قانونياً أو رسمياً نهائياً. تأكد دائماً من الموقع والقنوات الرسمية للجهة المعلِنة.
+    <!-- QR Code Section (Preserved without changing QR) -->
+    <section id="qr-section" class="block">
+      <div class="card qr-box">
+        <span class="sec-tag">وصول سريع</span>
+        <h3 style="color:#fff;">رمز QR الخاص بالمبادرة</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; max-width:540px;">
+          امسح الرمز للوصول السريع إلى مبادرة <strong>«طموحك مش طُعم»</strong>.
         </p>
-      </div>
-    </section>
-
-    <!-- دليل التحقق خطوة بخطوة -->
-    <section class="card">
-      <h2>كيف تتحقق بنفسك خطوة بخطوة؟</h2>
-      <ol class="steps">
-        <li><strong>ابحث من المصدر الرسمي:</strong> افتح موقع الجهة أو الجامعة أو الشركة بنفسك وابحث عن اسم المنحة أو الوظيفة بدلاً من الاعتماد على رابط الإعلان مباشرة.</li>
-        <li><strong>طابق النطاق والبريد:</strong> تأكد أن البريد أو الرابط ينتمي فعلاً للنطاق الرسمي للجهة وليس بريداً مجانياً أو رابطاً مختصراً أو مقلّداً.</li>
-        <li><strong>انتبه لطلب المال أو الاستعجال:</strong> أي طلب رسوم مسبقة أو ضغط «خلال ساعات قليلة» أو وعود «قبول مضمون» يستدعي التوقف فوراً.</li>
-        <li><strong>احمِ بياناتك وخصوصيتك:</strong> لا ترسل صور الهوية أو الجواز أو كلمات السر أو رموز التحقق لأي جهة غير موثوقة.</li>
-      </ol>
-    </section>
-
-    <!-- أشهر 6 فخاخ -->
-    <section class="card">
-      <h2>أشهر 6 فخاخ في المنح والوظائف الوهمية</h2>
-      <div class="mini-grid">
-        <div class="mini-card">
-          <h3>1. طلب رسوم مقدماً</h3>
-          <p class="muted">طلب تحويل مال لتثبيت القبول، إصدار تأشيرة، حجز مقابلة، أو فتح ملف.</p>
-        </div>
-        <div class="mini-card">
-          <h3>2. «قبول مضمون 100%»</h3>
-          <p class="muted">وعود مبالغ فيها بقبول مؤكد أو راتب مرتفع جداً دون معايير واضحة أو إجراءات رسمية.</p>
-        </div>
-        <div class="mini-card">
-          <h3>3. بريد أو حساب غير رسمي</h3>
-          <p class="muted">تواصل من بريد مجاني أو حساب عشوائي يدّعي تمثيل مؤسسة رسمية معروفة.</p>
-        </div>
-        <div class="mini-card">
-          <h3>4. روابط مقلّدة أو مختصرة</h3>
-          <p class="muted">روابط تخفي الوجهة الفعلية أو تغيّر حرفاً في اسم موقع رسمي لسرقة البيانات.</p>
-        </div>
-        <div class="mini-card">
-          <h3>5. استعجال وضغط نفسي</h3>
-          <p class="muted">عبارات مثل «خلال ساعتين فقط» أو «آخر مقعد» لدفعك لاتخاذ قرار متسرع دون تحقق.</p>
-        </div>
-        <div class="mini-card">
-          <h3>6. طلب بيانات حساسة مبكراً</h3>
-          <p class="muted">طلب صورة هوية/جواز، بيانات بنكية، أو رمز تحقق في مرحلة مبكرة جداً.</p>
+        <img src="qr.png" alt="رمز QR لمبادرة طموحك مش طُعم" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='block';" />
+        <div id="qrFallback" style="display:none; font-size:0.86rem; color:var(--text-muted);">
+          (تأكد من وجود ملف <code>qr.png</code> في نفس مجلد <code>index.html</code> لعرض صورة الرمز).
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- سيناريوهات واقعية -->
-    <section class="card">
-      <h2>سيناريوهات واقعية للتنبيه</h2>
-      <div class="mini-grid">
-        <div class="mini-card">
-          <h3>سيناريو المنحة الممولة بالكامل</h3>
-          <p class="muted">رسالة تهنئك بقبول سريع في منحة خارجية وتطلب «رسوم معالجة ملف» قبل إصدار خطاب القبول الرسمي. الفخ: ربط القبول بدفع مسبق.</p>
-        </div>
-        <div class="mini-card">
-          <h3>سيناريو الوظيفة عن بُعد</h3>
-          <p class="muted">حساب يراسلك عبر محادثة فورية براتب مرتفع دون مقابلة واضحة ويطلب صورة جواز أو بيانات بنكية لإعداد العقد. الفخ: جمع بيانات حساسة مبكراً.</p>
-        </div>
-        <div class="mini-card">
-          <h3>سيناريو رمز QR في إعلان</h3>
-          <p class="muted">بوستر يبدو رسمياً يحوي رمز QR يفتح رابطاً مختصراً أو صفحة تسجيل تطلب بيانات حسابك. الفخ: إخفاء الوجهة الحقيقية للرابط.</p>
-        </div>
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div>
+        <strong style="color:#fff;">طموحك مش طُعم</strong> — مبادرة طلابية من جامعة النجاح الوطنية للحد من الاحتيال في الوظائف والمنح الوهمية.
       </div>
-    </section>
-
-    <!-- الأسئلة الشائعة -->
-    <section class="card">
-      <h2>الأسئلة الشائعة (FAQ)</h2>
-      <details class="faq-item">
-        <summary>هل يعني ظهور «مؤشرات طبيعية مبدئياً» أن العرض مضمون 100%؟</summary>
-        <p class="muted">لا؛ الفحص يعتمد على المؤشرات الظاهرة في النص أو الرابط أو الملف، ويجب دائماً التأكد من الموقع الرسمي للجهة المعلِنة.</p>
-      </details>
-      <details class="faq-item">
-        <summary>لماذا لا يكفي البحث عن إيميل المرسل في صفحة عامة للشركة؟</summary>
-        <p class="muted">كثير من المؤسسات الكبيرة لا تنشر قائمة عامة بكل موظفيها أو مسؤولي التوظيف، لذلك نعتمد على فحص نطاق البريد الرسمي ومطابقة الفرصة في صفحة التوظيف الرسمية.</p>
-      </details>
-      <details class="faq-item">
-        <summary>ماذا أفعل إذا أرسلت بياناتي أو دفعت مالاً عن طريق الخطأ؟</summary>
-        <p class="muted">أوقف التواصل فوراً، وتواصل مع البنك أو مزود الخدمة لإيقاف البطاقة أو تغيير كلمات المرور وتفعيل التحقق بخطوتين، واحتفظ بالأدلة والرسائل.</p>
-      </details>
-    </section>
-
-    <!-- حقوقك الرقمية والتعريف بالمبادرة -->
-    <section class="card">
-      <h2>حقوقك الرقمية ومبادرة «طموحك مش طُعم»</h2>
-      <p class="muted">
-        تأتي هذه المنصة ضمن مبادرة <strong>«طموحك مش طُعم»</strong> وفيديو التوعية <strong>«صيد من الفضاء الرقمي»</strong> لتعزيز الوعي الرقمي وحماية الشباب من الاحتيال والتصيّد وانتهاك الخصوصية. وتجد حماية الخصوصية وتجريم الاعتداءات الإلكترونية إطاراً قانونياً في القانون الأساسي الفلسطيني (المادة 32 بشأن الخصوصية) وقانون الجرائم الإلكترونية.
-      </p>
-    </section>
-  </div>
+      <div>
+        الوعي الرقمي والحقوقي مسؤولية مشتركة.
+      </div>
+    </div>
+  </footer>
 
   <script>
     if (window.pdfjsLib) {
@@ -495,504 +878,306 @@
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
 
-    const KNOWN_ORGS = [
-      {
-        keys: ["google", "جوجل"],
-        name: "Google",
-        domains: ["google.com"],
-        careersUrl: "https://careers.google.com",
-        note: "النطاق الرسمي لـ Google هو @google.com (وليس @gmail.com). لا توجد قائمة عامة بكل الموظفين، لذا يُتحقق من وجود الوظيفة والرابط عبر صفحة التوظيف الرسمية."
-      }
+    const redFlagRules = [
+      { pattern: /رسوم|دفع|تحويل|حوالة|مبلغ|تأمين|رسوم تسجيل|رسوم معالجة|deposit|fee|pay/i, score: 28, label: "طلب رسوم أو تحويل مالي" },
+      { pattern: /راتب خيالي|دخل سريع|ربح مضمون|بدون خبرة|مهام بسيطة|عمل من المنزل بأجر مرتفع/i, score: 20, label: "وعود مالية مبالغ فيها أو غير واضحة" },
+      { pattern: /عاجل|اليوم فقط|فرصة أخيرة|ينتهي خلال|سارع بالتسجيل|urgent|immediately/i, score: 15, label: "استعجال ومحاولة ضغط زمني" },
+      { pattern: /صورة الهوية|رقم البطاقة|كلمة المرور|رمز التحقق|otp|حساب بنكي|iban/i, score: 25, label: "طلب بيانات أو وثائق حساسة" },
+      { pattern: /واتساب فقط|تيليجرام|مقابلة عبر الشات|بدون مقابلة/i, score: 14, label: "اعتماد كلي على المراسلة الفورية غير الرسمية" }
     ];
 
-    let lastReportText = "";
+    function evaluateRisk(text, email, url) {
+      const combined = `${text || ""} ${email || ""} ${url || ""}`;
+      let score = 0;
+      const reasons = [];
 
-    function findKnownOrg(rawOrg) {
-      const clean = (rawOrg || "").trim().toLowerCase();
-      if (!clean) return null;
-      return KNOWN_ORGS.find(o => o.keys.some(k => clean.includes(k))) || null;
-    }
-
-    function updateOrgHelper() {
-      const rawOrg = document.getElementById("org-name").value || "";
-      const infoEl = document.getElementById("org-expected-info");
-      const linkEl = document.getElementById("official-careers-link");
-      const matched = findKnownOrg(rawOrg);
-
-      if (matched) {
-        infoEl.textContent = matched.note;
-        linkEl.href = matched.careersUrl;
-        linkEl.textContent = `فتح صفحة التوظيف الرسمية (${matched.name})`;
-        linkEl.style.display = "inline-block";
-      } else {
-        infoEl.textContent = "تحقق من أن البريد يستخدم نطاق الجهة الرسمي، وافتح موقع الجهة الرسمي بنفسك للبحث عن الفرصة بدل الاعتماد على رابط الرسالة.";
-        linkEl.style.display = "none";
-      }
-    }
-
-    function switchTab(tabName, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab-" + tabName).classList.add("active");
-    }
-
-    function fillSampleScam() {
-      document.getElementById("org-name").value = "Google";
-      updateOrgHelper();
-      document.getElementById("sender-email").value = "recruiter.google2026@gmail.com";
-      document.getElementById("target-url").value = "http://bit.ly/google-job-offer-now";
-      document.getElementById("ad-text").value =
-        "تم قبولك المبدئي براتب مرتفع جداً. المقاعد تنتهي خلال ساعتين فقط. يرجى تحويل رسوم توثيق وإرسال صورة جواز السفر فوراً.";
-      runComprehensiveCheck();
-    }
-
-    function clearAll() {
-      ["org-name", "sender-email", "target-url", "ad-text", "org-name-file", "contact-handle", "chat-platform", "chat-text", "offer-a", "offer-b"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
+      redFlagRules.forEach((rule) => {
+        if (rule.pattern.test(combined)) {
+          score += rule.score;
+          reasons.push(rule.label);
+        }
       });
-      updateOrgHelper();
-      document.getElementById("result-box").style.display = "none";
-      const cmp = document.getElementById("compare-output");
-      if (cmp) cmp.style.display = "none";
-    }
 
-    function extractUrls(text) {
-      const matches = text.match(/https?:\/\/[^\s<>()"']+|www\.[^\s<>()"']+/gi) || [];
-      return [...new Set(matches.map(u => u.startsWith("http") ? u : "https://" + u))];
-    }
-
-    function extractEmails(text) {
-      const matches = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
-      return [...new Set(matches)];
-    }
-
-    function analyzeUrl(rawUrl, claimedOrg) {
-      const findings = [];
-      let score = 0;
-      const shorteners = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "cutt.ly", "rb.gy", "is.gd"];
-      const freeForms = ["docs.google.com/forms", "forms.gle", "typeform.com", "jotform.com"];
-      const knownOrg = findKnownOrg(claimedOrg);
-
-      try {
-        const parsed = new URL(rawUrl);
-        const host = parsed.hostname.toLowerCase();
-
-        if (parsed.protocol !== "https:") {
-          score += 20;
-          findings.push(`الرابط (${host}) لا يستخدم بروتوكول HTTPS الآمن.`);
-        }
-
-        if (shorteners.some(s => host === s || host.endsWith("." + s))) {
-          score += 25;
-          findings.push(`الرابط يستخدم خدمة اختصار (${host}) تخفي الوجهة النهائية الفعلية.`);
-        }
-
-        const fullLower = rawUrl.toLowerCase();
-        if (freeForms.some(f => fullLower.includes(f))) {
-          score += 15;
-          findings.push(`الرابط يوجّه إلى نموذج خارجي (${host})؛ تأكد من أنه تابع فعلاً للجهة الرسمية.`);
-        }
-
-        if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
-          score += 30;
-          findings.push(`الرابط يستخدم عنوان IP مباشر (${host}) بدلاً من اسم نطاق واضح.`);
-        }
-
-        const hyphenCount = (host.match(/-/g) || []).length;
-        if (hyphenCount >= 2 || host.length > 35) {
-          score += 12;
-          findings.push(`اسم النطاق (${host}) طويل أو يحتوي على شرطات متعددة قد تُستخدم لتقليد مواقع رسمية.`);
-        }
-
-        if (knownOrg) {
-          const matchesKnown = knownOrg.domains.some(d => host === d || host.endsWith("." + d));
-          if (!matchesKnown) {
-            score += 25;
-            findings.push(`الرابط (${host}) لا ينتمي للنطاق الرسمي لـ ${knownOrg.name} (${knownOrg.domains.join(", ")})؛ يُنصح بالتحقق من صفحة التوظيف الرسمية مباشرة.`);
-          }
-        } else if (claimedOrg && claimedOrg.trim().length >= 3) {
-          const latinOrg = claimedOrg.toLowerCase().replace(/[^a-z0-9]/g, "");
-          if (latinOrg.length >= 3 && !host.replace(/[^a-z0-9]/g, "").includes(latinOrg)) {
-            score += 18;
-            findings.push(`نطاق الرابط (${host}) لا يطابق بوضوح اسم الجهة المذكورة (${claimedOrg}).`);
-          }
-        }
-      } catch {
-        score += 20;
-        findings.push(`صيغة الرابط (${rawUrl}) غير قياسية أو غير مكتملة.`);
+      if (email && /@(gmail|yahoo|hotmail|outlook)\.com$/i.test(email.trim())) {
+        score += 15;
+        reasons.push("استخدام بريد إلكتروني مجاني عام بدل بريد مؤسسي");
       }
 
-      return { score, findings };
-    }
-
-    function analyzeEmail(email, claimedOrg) {
-      const findings = [];
-      let score = 0;
-      const freeProviders = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "mail.ru", "yandex.com"];
-      const knownOrg = findKnownOrg(claimedOrg);
-
-      const parts = email.trim().toLowerCase().split("@");
-      if (parts.length !== 2) {
-        return { score: 15, findings: [`صيغة البريد الإلكتروني (${email}) تبدو غير صحيحة.`] };
-      }
-
-      const [userPart, domain] = parts;
-
-      if (knownOrg) {
-        const matchesKnown = knownOrg.domains.some(d => domain === d || domain.endsWith("." + d));
-        if (!matchesKnown) {
-          score += 25;
-          findings.push(`البريد المرسِل (${email}) لا يستخدم النطاق الرسمي لـ ${knownOrg.name} (${knownOrg.domains.join(", ")})، ولا توجد قائمة عامة بكل الموظفين؛ تحقق من الفرصة عبر الصفحة الرسمية.`);
-        }
-      } else if (freeProviders.includes(domain)) {
-        score += 20;
-        findings.push(`البريد المرسِل (${email}) يستخدم خدمة بريد مجانية عامة (${domain}) وليس نطاقاً مؤسسياً خاصاً.`);
-      }
-
-      if (/\d{4,}/.test(userPart)) {
+      if (url && /^http:\/\//i.test(url.trim())) {
         score += 10;
-        findings.push(`اسم المستخدم في البريد (${userPart}) يحتوي على سلسلة أرقام طويلة شائعة في الحسابات العشوائية.`);
+        reasons.push("الرابط لا يستخدم بروتوكول HTTPS الآمن");
       }
 
-      if (!knownOrg && claimedOrg && claimedOrg.trim().length >= 3) {
-        const latinOrg = claimedOrg.toLowerCase().replace(/[^a-z0-9]/g, "");
-        const cleanDomain = domain.replace(/[^a-z0-9]/g, "");
-        if (latinOrg.length >= 3 && !cleanDomain.includes(latinOrg)) {
-          score += 18;
-          findings.push(`نطاق البريد (${domain}) لا يطابق اسم الجهة المعلِنة (${claimedOrg}).`);
-        }
-      }
-
-      return { score, findings };
+      score = Math.min(100, score);
+      return { score, reasons };
     }
 
-    function analyzeContent(text, claimedOrg) {
-      const findings = [];
-      let score = 0;
+    function updateLiveMeter() {
+      const text = document.getElementById("offerText").value;
+      const email = document.getElementById("senderEmail").value;
+      const url = document.getElementById("offerUrl").value;
 
-      const rules = [
-        {
-          pts: 30,
-          re: /(رسوم|تحويل|حوالة|دفع|مبلغ|دولار|شيكل|دينار|يورو|fee|payment|wire|western union|moneygram|deposit)/i,
-          msg: "تم رصد إشارات لطلب مال أو رسوم أو تحويلات؛ المنح والوظائف الحقيقية نادراً ما تطلب دفعات مالية مسبقة."
-        },
-        {
-          pts: 25,
-          re: /(جواز سفر|الهوية|رقم الهوية|بطاقة ائتمان|حساب بنكي|كلمة السر|رمز التحقق|otp|passport|iban|cvv|password)/i,
-          msg: "تم رصد طلب أو إشارة لبيانات شخصية أو مالية أو أمنية حساسة في مرحلة مبكرة."
-        },
-        {
-          pts: 18,
-          re: /(قبول مضمون|مضمون 100|فرصة مضمونة|guaranteed|100% approval|no interview)/i,
-          msg: "وجود وعود بقبول أو نتيجة مضمونة دون معايير أو إجراءات واضحة يُعد مؤشراً تحذيرياً."
-        },
-        {
-          pts: 15,
-          re: /(خلال ساعات|ينتهي اليوم|آخر فرصة|عاجل جداً|مقاعد محدودة جداً|urgent|hurry|limited seats|expires today)/i,
-          msg: "استخدام أسلوب الاستعجال والضغط الزمني لدفعك لاتخاذ قرار سريع دون تحقق."
-        },
-        {
-          pts: 15,
-          re: /(راتب خيالي|دخل يومي كبير|عمل من المنزل بدون خبرة|easy money|high salary)/i,
-          msg: "وجود وعود بعائد مالي مرتفع جداً مقابل جهد أو متطلبات قليلة جداً."
-        }
-      ];
+      const { score, reasons } = evaluateRisk(text, email, url);
+      const bar = document.getElementById("liveRiskBar");
+      const badge = document.getElementById("liveRiskLabel");
+      const hints = document.getElementById("liveRiskHints");
 
-      for (const r of rules) {
-        if (r.re.test(text)) {
-          score += r.pts;
-          findings.push(r.msg);
-        }
-      }
+      bar.style.width = score + "%";
 
-      if (claimedOrg && claimedOrg.trim().length > 0 && text.trim().length > 0) {
-        const knownOrg = findKnownOrg(claimedOrg);
-        const matchesAnyKey = knownOrg
-          ? knownOrg.keys.some(k => text.toLowerCase().includes(k))
-          : text.toLowerCase().includes(claimedOrg.trim().toLowerCase());
-
-        if (!matchesAnyKey) {
-          score += 8;
-          findings.push(`اسم الجهة (${claimedOrg}) لم يظهر صراحة داخل نص الإعلان أو الملف المرفق.`);
-        }
-      }
-
-      return { score, findings };
-    }
-
-    function renderAssessment({ text = "", url = "", email = "", claimedOrg = "", extraNote = "", bonusScore = 0 }) {
-      const urlsFromText = extractUrls(text);
-      const allUrls = [...new Set([...(url ? [url.trim()] : []), ...urlsFromText])];
-
-      const emailsFromText = extractEmails(text);
-      const allEmails = [...new Set([...(email ? [email.trim()] : []), ...emailsFromText])];
-
-      let totalScore = bonusScore;
-      const allFindings = [];
-
-      if (extraNote) allFindings.push(extraNote);
-
-      for (const u of allUrls) {
-        const res = analyzeUrl(u, claimedOrg);
-        totalScore += res.score;
-        allFindings.push(...res.findings);
-      }
-
-      for (const em of allEmails) {
-        const res = analyzeEmail(em, claimedOrg);
-        totalScore += res.score;
-        allFindings.push(...res.findings);
-      }
-
-      if (text.trim().length > 0) {
-        const res = analyzeContent(text, claimedOrg);
-        totalScore += res.score;
-        allFindings.push(...res.findings);
-      }
-
-      if (!text.trim() && allUrls.length === 0 && allEmails.length === 0 && !extraNote) {
-        allFindings.push("لم يتم إدخال نص أو رابط أو بريد إلكتروني واضح لتحليله.");
-      }
-
-      const uniqueFindings = [...new Set(allFindings)];
-      let level = "low";
-      let verdictText = "مؤشرات طبيعية مبدئياً (مع ضرورة التحقق من المصدر الرسمي)";
-      let summaryText = "لم تظهر مؤشرات احتيال بارزة في المعطيات المدخلة، لكن يُنصح دائماً بالتأكد من الموقع الرسمي للجهة قبل مشاركة أي بيانات.";
-
-      if (totalScore >= 35) {
-        level = "high";
-        verdictText = "مؤشرات خطورة عالية — يُنصح بالحذر الشديد";
-        summaryText = "تم رصد عدة علامات تحذيرية شائعة في العروض والروابط الوهمية. لا ترسل أموالاً أو بيانات حساسة قبل التحقق المستقل.";
-      } else if (totalScore >= 15) {
-        level = "med";
-        verdictText = "يحتاج إلى تحقق إضافي قبل الاعتماد عليه";
-        summaryText = "ظهرت بعض الملاحظات أو العناصر التي تتطلب مراجعة المصدر الرسمي للجهة المعلِنة للتأكد من صحة الفرصة.";
-      }
-
-      const box = document.getElementById("result-box");
-      const verdictEl = document.getElementById("result-verdict");
-      const summaryEl = document.getElementById("result-summary");
-      const listEl = document.getElementById("result-findings");
-      const extractedEl = document.getElementById("result-extracted");
-      const emergencyEl = document.getElementById("emergency-box");
-
-      box.style.display = "block";
-      box.className = "status-box " + (level === "high" ? "status-high" : level === "med" ? "status-med" : "status-low");
-      verdictEl.className = "verdict " + level;
-      verdictEl.textContent = verdictText;
-      summaryEl.textContent = summaryText;
-
-      listEl.innerHTML = "";
-      uniqueFindings.forEach(item => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        listEl.appendChild(li);
-      });
-
-      const extractedParts = [];
-      if (allUrls.length) extractedParts.push("الروابط المكتشفة: " + allUrls.join(" | "));
-      if (allEmails.length) extractedParts.push("البريد الإلكتروني المكتشف: " + allEmails.join(" | "));
-      if (text.trim()) extractedParts.push("مقتطف من النص المفحوص: " + text.trim().slice(0, 240) + (text.trim().length > 240 ? "..." : ""));
-
-      if (extractedParts.length > 0) {
-        extractedEl.style.display = "block";
-        extractedEl.innerHTML = extractedParts.map(p => `<div>• ${escapeHtml(p)}</div>`).join("");
+      if (score >= 55) {
+        bar.style.background = "#ef4444";
+        badge.className = "badge b-high";
+        badge.textContent = `مرتفعة (${score}%)`;
+      } else if (score >= 25) {
+        bar.style.background = "#f59e0b";
+        badge.className = "badge b-warn";
+        badge.textContent = `متوسطة (${score}%)`;
       } else {
-        extractedEl.style.display = "none";
+        bar.style.background = "#22c55e";
+        badge.className = "badge b-safe";
+        badge.textContent = `منخفضة (${score}%)`;
       }
 
-      emergencyEl.style.display = level === "high" ? "block" : "none";
-
-      lastReportText =
-        `نتيجة فحص (طموحك مش طُعم): ${verdictText}\n` +
-        `${summaryText}\n` +
-        `الملاحظات:\n- ${uniqueFindings.join("\n- ")}`;
-
-      const waUrl = "https://wa.me/?text=" + encodeURIComponent(lastReportText);
-      document.getElementById("whatsapp-share").href = waUrl;
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function runComprehensiveCheck() {
-      renderAssessment({
-        claimedOrg: document.getElementById("org-name").value,
-        email: document.getElementById("sender-email").value,
-        url: document.getElementById("target-url").value,
-        text: document.getElementById("ad-text").value
-      });
-    }
-
-    function runChatCheck() {
-      const handle = (document.getElementById("contact-handle").value || "").trim();
-      const platform = (document.getElementById("chat-platform").value || "").trim();
-      const chatText = (document.getElementById("chat-text").value || "").trim();
-
-      let bonus = 0;
-      const notes = [];
-
-      if (handle) {
-        const digitsOnly = handle.replace(/[^\d+]/g, "");
-        if (/^\+?\d{7,15}$/.test(digitsOnly)) {
-          notes.push(`تم رصد رقم تواصل (${handle}) عبر ${platform || "المحادثات"}؛ تأكد أنه رقم رسمي معتمد ولا تشارك رموز التحقق أو صور الهوية عبره.`);
-          bonus += 10;
-        } else {
-          notes.push(`تم رصد حساب/معرّف تواصل (${handle})؛ تحقق من الحساب الرسمي للجهة وتجنب التعامل مع حسابات غير موثقة تطلب أموالاً أو بيانات.`);
-          bonus += 10;
-        }
+      if (!text.trim() && !email.trim() && !url.trim()) {
+        hints.textContent = "اكتب نصاً أو رابطاً أو بريداً إلكترونياً لرصد المؤشرات تلقائياً.";
+      } else if (reasons.length === 0) {
+        hints.textContent = "لم تُرصد مؤشرات خطر نصية مباشرة، لكن يُنصح دائماً بالتحقق من المصدر الرسمي.";
+      } else {
+        hints.textContent = "المؤشرات المرصودة: " + reasons.join(" — ");
       }
-
-      renderAssessment({
-        text: chatText,
-        extraNote: notes.join(" | "),
-        bonusScore: bonus
-      });
     }
 
-    function runCompareOffers() {
-      const a = (document.getElementById("offer-a").value || "").trim();
-      const b = (document.getElementById("offer-b").value || "").trim();
-      const out = document.getElementById("compare-output");
+    ["offerText", "senderEmail", "offerUrl"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateLiveMeter);
+    });
 
-      if (!a || !b) {
-        out.style.display = "block";
-        out.innerHTML = "يرجى إدخال تفاصيل العرض الأول والعرض الثاني معاً للمقارنة.";
-        return;
-      }
+    function runFullAnalysis() {
+      const org = document.getElementById("orgName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const url = document.getElementById("offerUrl").value.trim();
+      const text = document.getElementById("offerText").value.trim();
+      const out = document.getElementById("analysisOutput");
 
-      const resA = analyzeContent(a, "");
-      const resB = analyzeContent(b, "");
+      const { score, reasons } = evaluateRisk(text, email, url);
+      const verdict =
+        score >= 55
+          ? `<span class="badge b-high">حذر مرتفع</span> يُنصح بعدم التجاوب أو مشاركة أي بيانات أو أموال قبل التحقق المباشر.`
+          : score >= 25
+          ? `<span class="badge b-warn">تنبيه متوسط</span> توجد مؤشرات تستدعي التثبت من صحة العرض والجهة.`
+          : `<span class="badge b-safe">مؤشرات أولية منخفضة</span> لا يمنع ذلك التأكد من الصفحة الرسمية للجهة.`;
 
       out.style.display = "block";
       out.innerHTML = `
-        <div><strong>نتيجة المقارنة السريعة:</strong></div>
-        <div style="margin-top:6px;">• <strong>العرض الأول:</strong> نقاط مؤشرات التحذير = ${resA.score} (${resA.findings.length ? resA.findings.join(" — ") : "لا توجد مؤشرات نصية بارزة"})</div>
-        <div style="margin-top:6px;">• <strong>العرض الثاني:</strong> نقاط مؤشرات التحذير = ${resB.score} (${resB.findings.length ? resB.findings.join(" — ") : "لا توجد مؤشرات نصية بارزة"})</div>
-        <div style="margin-top:8px; color:#6ee7b7;"><strong>القاعدة:</strong> العرض الأكثر أماناً هو الذي يملك مصدراً رسمياً واضحاً ولا يطلب رسوماً مسبقة أو بيانات حساسة في البداية.</div>
+        <div style="margin-bottom:8px;"><strong>الجهة:</strong> ${org || "غير محددة"} | <strong>نسبة الخطورة:</strong> ${score}%</div>
+        <div style="margin-bottom:8px;">${verdict}</div>
+        <div><strong>التفاصيل:</strong> ${reasons.length ? reasons.join("، ") : "لا توجد مؤشرات بارزة في النص المدخل."}</div>
       `;
     }
 
-    async function extractTextFromFile(file, progressEl) {
-      const name = file.name.toLowerCase();
-
-      if (name.endsWith(".txt")) {
-        return await file.text();
+    function openOfficialCareersSearch() {
+      const org = document.getElementById("orgName").value.trim();
+      if (!org) {
+        alert("يرجى إدخال اسم الشركة أو المؤسسة أولاً.");
+        return;
       }
-
-      if (name.endsWith(".docx") && window.mammoth) {
-        progressEl.textContent = "جاري استخراج النص من ملف DOCX...";
-        const buf = await file.arrayBuffer();
-        const res = await mammoth.extractRawText({ arrayBuffer: buf });
-        return res.value || "";
-      }
-
-      if (name.endsWith(".pdf") && window.pdfjsLib) {
-        progressEl.textContent = "جاري قراءة صفحات ملف PDF...";
-        const buf = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        let fullText = "";
-        const maxPages = Math.min(pdf.numPages, 8);
-        for (let i = 1; i <= maxPages; i++) {
-          const page = await pdf.getPage(i);
-          const content = await page.getTextContent();
-          fullText += " " + content.items.map(it => it.str).join(" ");
-        }
-        return fullText;
-      }
-
-      if (file.type.startsWith("image/") && window.Tesseract) {
-        progressEl.textContent = "جاري قراءة النص من الصورة (قد يستغرق بضع ثوانٍ)...";
-        const { data } = await Tesseract.recognize(file, "ara+eng");
-        return data.text || "";
-      }
-
-      throw new Error("نوع الملف غير مدعوم أو لم يتم تحميل مكتبة القراءة له.");
+      const q = encodeURIComponent(`${org} careers OR jobs OR توظيف الموقع الرسمي`);
+      window.open(`https://www.google.com/search?q=${q}`, "_blank", "noopener,noreferrer");
     }
 
-    async function runFileCheck() {
-      const fileInput = document.getElementById("file-input");
-      const progressEl = document.getElementById("file-progress");
-      const claimedOrg = document.getElementById("org-name-file").value;
+    async function processUploadedFile() {
+      const file = document.getElementById("fileInput").files[0];
+      const statusEl = document.getElementById("fileStatus");
+      const outArea = document.getElementById("extractedText");
 
-      if (!fileInput.files || !fileInput.files[0]) {
-        progressEl.textContent = "يرجى اختيار صورة أو ملف أولاً.";
+      if (!file) {
+        statusEl.textContent = "الحالة: يرجى اختيار ملف أو صورة أولاً.";
         return;
       }
 
+      statusEl.textContent = "الحالة: جاري استخراج النص...";
       try {
-        const file = fileInput.files[0];
-        const extractedText = await extractTextFromFile(file, progressEl);
-        progressEl.textContent = `تمت قراءة الملف (${file.name}) بنجاح.`;
-
-        renderAssessment({
-          text: extractedText,
-          claimedOrg,
-          extraNote: `تم استخراج المحتوى من الملف: ${file.name}`
-        });
+        if (file.type.startsWith("image/")) {
+          const res = await Tesseract.recognize(file, "ara+eng");
+          outArea.value = res.data.text.trim();
+          statusEl.textContent = "الحالة: تم استخراج النص من الصورة بنجاح.";
+        } else if (file.name.toLowerCase().endsWith(".pdf")) {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          let fullText = "";
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            fullText += content.items.map((item) => item.str).join(" ") + "\n";
+          }
+          outArea.value = fullText.trim();
+          statusEl.textContent = `الحالة: تم استخراج النص من ملف PDF (${pdf.numPages} صفحة).`;
+        } else if (file.name.toLowerCase().endsWith(".docx")) {
+          const buf = await file.arrayBuffer();
+          const res = await mammoth.extractRawText({ arrayBuffer: buf });
+          outArea.value = res.value.trim();
+          statusEl.textContent = "الحالة: تم استخراج النص من ملف Word بنجاح.";
+        } else {
+          statusEl.textContent = "الحالة: صيغة الملف غير مدعومة، استخدم صورة أو PDF أو DOCX.";
+        }
       } catch (err) {
-        progressEl.textContent = "تعذرت قراءة الملف: " + err.message;
+        statusEl.textContent = "الحالة: تعذر استخراج النص من الملف، تأكد من وضوحه أو جرب ملفاً آخر.";
       }
     }
 
-    function runQrCheck() {
-      const qrInput = document.getElementById("qr-input");
-      if (!qrInput.files || !qrInput.files[0]) {
-        alert("يرجى اختيار صورة تحتوي على رمز QR أولاً.");
+    function scanQRFromFile() {
+      const file = document.getElementById("fileInput").files[0];
+      const statusEl = document.getElementById("fileStatus");
+      const outArea = document.getElementById("extractedText");
+
+      if (!file || !file.type.startsWith("image/")) {
+        statusEl.textContent = "الحالة: يرجى اختيار صورة تحتوي على رمز QR.";
         return;
       }
 
-      const file = qrInput.files[0];
       const reader = new FileReader();
       reader.onload = function (e) {
         const img = new Image();
         img.onload = function () {
-          const canvas = document.getElementById("qr-canvas");
+          const canvas = document.getElementById("qrCanvas");
           const ctx = canvas.getContext("2d");
           canvas.width = img.width;
           canvas.height = img.height;
           ctx.drawImage(img, 0, 0);
-
           const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
           const code = jsQR(imageData.data, imageData.width, imageData.height);
-
-          if (!code || !code.data) {
-            renderAssessment({
-              extraNote: "لم يتم التعرف على رمز QR واضح داخل الصورة؛ جرّب صورة أوضح أو أعد اقتصاص الرمز."
-            });
-            return;
+          if (code && code.data) {
+            outArea.value = code.data;
+            statusEl.textContent = "الحالة: تم قراءة رمز QR بنجاح.";
+          } else {
+            statusEl.textContent = "الحالة: لم يتم العثور على رمز QR واضح في الصورة.";
           }
-
-          const decoded = code.data.trim();
-          const isUrl = /^https?:\/\//i.test(decoded) || /^www\./i.test(decoded);
-          const normalizedUrl = isUrl
-            ? (decoded.startsWith("http") ? decoded : "https://" + decoded)
-            : "";
-
-          renderAssessment({
-            url: normalizedUrl,
-            text: isUrl ? `محتوى رمز QR: ${decoded}` : decoded,
-            extraNote: `تم فك تشفير رمز QR بنجاح. المحتوى الفعلي هو: ${decoded} (لا تفتح الرابط تلقائياً قبل التأكد).`
-          });
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function copyReport() {
-      if (!lastReportText) return;
-      navigator.clipboard.writeText(lastReportText).then(() => {
-        alert("تم نسخ ملخص الفحص.");
+    function sendExtractedToAnalyzer() {
+      const txt = document.getElementById("extractedText").value.trim();
+      if (!txt) return;
+      document.getElementById("offerText").value = txt;
+      updateLiveMeter();
+      runFullAnalysis();
+      document.getElementById("offerText").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function checkHandleRisk() {
+      const handle = document.getElementById("handleInput").value.trim();
+      const notes = document.getElementById("handleNotes").value.trim();
+      const box = document.getElementById("handleResult");
+
+      if (!handle && !notes) {
+        box.style.display = "block";
+        box.innerHTML = "يرجى إدخال بيانات الحساب أو الملاحظات أولاً.";
+        return;
+      }
+
+      const { score, reasons } = evaluateRisk(notes, "", "");
+      const extra = /جديد|مجهول|بدون صورة|واتساب|تيليجرام|تحويل/i.test(`${handle} ${notes}`) ? 20 : 0;
+      const total = Math.min(100, score + extra);
+
+      box.style.display = "block";
+      box.innerHTML = `
+        <strong>تقييم الحساب:</strong> ${total}% خطورة —
+        ${total >= 50 ? '<span class="badge b-high">حذر عالٍ</span> تجنب إرسال أي بيانات حساسة أو تحويلات مالية.' : '<span class="badge b-warn">تثبّت إضافي</span> قارن الحساب بالقنوات الرسمية للجهة.'}
+        ${reasons.length ? `<div style="margin-top:6px;">الملاحظات: ${reasons.join("، ")}</div>` : ""}
+      `;
+    }
+
+    function compareOffers() {
+      const a = document.getElementById("offerA").value.trim();
+      const b = document.getElementById("offerB").value.trim();
+      const box = document.getElementById("compareResult");
+
+      if (!a || !b) {
+        box.style.display = "block";
+        box.innerHTML = "يرجى تعبئة وصف العرض الأول والعرض الثاني للمقارنة.";
+        return;
+      }
+
+      const riskA = evaluateRisk(a, "", "").score;
+      const riskB = evaluateRisk(b, "", "").score;
+
+      box.style.display = "block";
+      box.innerHTML = `
+        <div><strong>العرض (أ):</strong> نسبة الخطورة المرصودة ${riskA}%</div>
+        <div><strong>العرض (ب):</strong> نسبة الخطورة المرصودة ${riskB}%</div>
+        <div style="margin-top:8px; color:#cbd5e1;">
+          <strong>الخلاصة:</strong> العرض ذو الخطورة الأقل والوضوح الأعلى في الجهة والمهام والالتزامات التعاقدية هو الأجدر بالمتابعة بعد التحقق الرسمي.
+        </div>
+      `;
+    }
+
+    const scenarios = [
+      {
+        title: "رسالة عبر تطبيق مراسلة بفرصة عمل عن بُعد براتب مرتفع",
+        message: "«مرحباً، تم اختيارك مبدئياً لوظيفة منسق مشاريع عن بُعد براتب 1800$ شهرياً دون مقابلة حضورية. لتثبيت المقعد يرجى تحويل 45$ كرسوم فتح ملف وتفعيل الحساب خلال ساعتين».",
+        options: [
+          {
+            text: "أحوّل المبلغ فوراً قبل أن يروح المقعد",
+            feedback: "<span class='badge b-high'>تصرف خطير</span> طلب رسوم مالية مقابل التوظيف أو فتح ملف هو من أبرز فخاخ الاحتيال المهني."
+          },
+          {
+            text: "أتحقق من الجهة عبر موقعها الرسمي وأرفض أي دفع مالي",
+            feedback: "<span class='badge b-safe'>تصرف سليم</span> التحقق من المصدر الرسمي ورفض الدفع المسبق يحميك من الاحتيال المالي وانتحال الصفة."
+          },
+          {
+            text: "أرسل صورة هويتي وجواز السفر فوراً لإثبات جديتي",
+            feedback: "<span class='badge b-warn'>تصرف غير آمن</span> لا ترسل وثائق شخصية حساسة لجهة غير موثقة أو عبر محادثات غير رسمية."
+          }
+        ]
+      },
+      {
+        title: "إعلان منحة تدريبية ممولة بالكامل ينتهي التسجيل فيه اليوم",
+        message: "«منحة تدريبية دولية مجانية بشهادة معتمدة! بقي مقعدان فقط، اضغط على الرابط المختصر وأدخل بياناتك البنكية أو رقم التحقق لتأكيد الهوية».",
+        options: [
+          {
+            text: "أدخل بياناتي البنكية أو رمز التحقق بسرعة بسبب ضيق الوقت",
+            feedback: "<span class='badge b-high'>فخ شائع</span> الاستعجال المفتعل وطلب بيانات مالية أو رموز تحقق مؤشر خطر واضح."
+          },
+          {
+            text: "أبحث عن المنحة في موقع الجهة المعلنة وأتأكد من التفاصيل والشروط",
+            feedback: "<span class='badge b-safe'>تصرف سليم</span> العودة إلى المنصات الرسمية تمنع الوقوع في الروابط الوهمية والصفحات المزيفة."
+          }
+        ]
+      }
+    ];
+
+    let currentScenarioIndex = 0;
+
+    function renderScenario() {
+      const sc = scenarios[currentScenarioIndex];
+      document.getElementById("simTitle").textContent = sc.title;
+      document.getElementById("simMessage").textContent = sc.message;
+      const optsWrap = document.getElementById("simOptions");
+      const fb = document.getElementById("simFeedback");
+      fb.style.display = "none";
+      optsWrap.innerHTML = "";
+
+      sc.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sim-option";
+        btn.textContent = opt.text;
+        btn.onclick = () => {
+          fb.style.display = "block";
+          fb.innerHTML = opt.feedback;
+        };
+        optsWrap.appendChild(btn);
       });
     }
+
+    function nextScenario() {
+      currentScenarioIndex = (currentScenarioIndex + 1) % scenarios.length;
+      renderScenario();
+    }
+
+    renderScenario();
   </script>
 </body>
 </html>
