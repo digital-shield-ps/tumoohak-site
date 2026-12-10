@@ -34,8 +34,8 @@
       --accent: #2dd4bf;
       --accent-2: #34d399;
       --sky: #38bdf8;
+      --brand-blue: #60a5fa;
       --warn: #fbbf24;
-      /* درجة برتقالية متوازنة ومريحة للعين مع الألوان الزرقاء والفيروزية */
       --orange-soft: #f59e0b;
       --orange-accent: #fb923c;
       --radius: 16px;
@@ -88,16 +88,17 @@
       text-decoration: underline;
     }
 
-    /* تمييز عبارة طموحك مش طُعم والنصوص الخطرة أو الجرائم بدرجة برتقالية متناسقة */
-    .tumooh-brand,
+    /* عبارة طموحك مش طُعم باللون الأزرق */
+    .tumooh-brand {
+      color: var(--brand-blue);
+      font-weight: 800;
+    }
+
+    /* الكلمات الخطيرة والجرائم باللون البرتقالي المتناسق */
     .risk-orange,
     .crime-orange {
       color: var(--orange-accent);
       font-weight: 700;
-    }
-
-    .tumooh-brand {
-      font-weight: 800;
     }
 
     .risk-banner-orange {
@@ -508,26 +509,12 @@
     }
 
     .emblem-box img {
-      max-height: 110px;
+      max-height: 115px;
       max-width: 100%;
       object-fit: contain;
       background: rgba(255, 255, 255, 0.96);
       padding: 8px 14px;
       border-radius: 12px;
-    }
-
-    .emblem-placeholder {
-      width: 100%;
-      min-height: 92px;
-      border-radius: 12px;
-      border: 1px dashed var(--accent);
-      background: rgba(11, 26, 46, 0.65);
-      display: grid;
-      place-items: center;
-      padding: 10px;
-      font-size: 0.86rem;
-      color: var(--accent);
-      font-weight: 700;
     }
 
     .chart-row {
@@ -818,24 +805,15 @@
         </div>
 
         <!-- شعار جامعة النجاح الوطنية وشعار ديوان المظالم -->
-        <div class="emblem-box">
-  <img
-    id="najahLogoImg"
-    src="najah-logo.png"
-    alt="شعار جامعة النجاح الوطنية"
-    onload="this.style.display='inline-block'"
-    onerror="this.style.display='none'"
-    style="display:none;"
-  />
-  <strong style="color:#fff; font-size:0.94rem;">جامعة النجاح الوطنية</strong>
-</div>
+        <div class="grid-2" style="margin-bottom:18px;">
           <div class="emblem-box">
-            <img id="ombudsmanLogoImg" src="diwan-al-mathalim-logo.png" alt="شعار ديوان المظالم" onerror="handleEmblemError('ombudsmanLogoImg','ombudsmanLogoFallback')" />
-            <div id="ombudsmanLogoFallback" class="emblem-placeholder" style="display:none;">
-              شعار ديوان المظالم (أرفق ملف diwan-al-mathalim-logo.png أو اختره أدناه)
-            </div>
-            <strong style="color:#fff; font-size:0.94rem;">ديوان المظالم</strong>
-            <input type="file" accept="image/*" style="max-width:260px; font-size:0.8rem;" onchange="previewLocalImage(event, 'ombudsmanLogoImg', 'ombudsmanLogoFallback')" />
+            <img src="najah-logo.png" alt="شعار جامعة النجاح الوطنية" onerror="this.style.display='none'" />
+            <strong style="color:#fff; font-size:0.95rem;">جامعة النجاح الوطنية</strong>
+          </div>
+
+          <div class="emblem-box">
+            <img src="diwan-al-mathalim-logo.png" alt="شعار ديوان المظالم" onerror="this.style.display='none'" />
+            <strong style="color:#fff; font-size:0.95rem;">ديوان المظالم</strong>
           </div>
         </div>
 
@@ -874,11 +852,8 @@
         <div class="card">
           <h3 style="margin-bottom:10px;">صورة التنمية المستدامة وأثرنا المستدام</h3>
           <div class="emblem-box" style="margin-bottom:12px;">
-            <img id="sdgImg" src="sdg-8.png" alt="صورة التنمية المستدامة — الهدف الثامن" onerror="handleEmblemError('sdgImg','sdgFallback')" />
-            <div id="sdgFallback" class="emblem-placeholder" style="display:none;">
-              صورة التنمية المستدامة (أرفق ملف sdg-8.png أو اختر الصورة من جهازك أدناه)
-            </div>
-            <input type="file" accept="image/*" style="max-width:260px; font-size:0.8rem;" onchange="previewLocalImage(event, 'sdgImg', 'sdgFallback')" />
+            <img src="sdg-8.png" alt="صورة التنمية المستدامة — الهدف الثامن" onerror="this.style.display='none'" />
+            <strong style="color:#fff; font-size:0.92rem;">الهدف الثامن: العمل اللائق والنمو الاقتصادي</strong>
           </div>
 
           <div class="result-box" style="margin-top:0;">
@@ -904,39 +879,42 @@
             <li style="margin-bottom:8px;">
               أشارت بيانات الجهاز المركزي للإحصاء الفلسطيني إلى أن فئة الشباب (18–29 سنة) شكّلت نحو <strong>23%</strong> من إجمالي السكان (نحو 1.13 مليون فرد وفق تقدير منشور سابق للجهاز).
             </li>
+            <li style="margin-bottom:8px;">
+              في نشرة الجهاز المركزي للإحصاء (08/12/2026)، انخفضت نسبة الشباب (15–29 سنة) غير الملتحقين بالعمل أو التعليم أو التدريب (NEET) في الضفة الغربية من <strong>39.4%</strong> عام 2024 إلى <strong>37.1%</strong> عام 2025.
+            </li>
             <li>
-              في تقرير «أوضاع الشباب في المجتمع الفلسطيني» (08/12/2026)، أشار الجهاز المركزي للإحصاء إلى انخفاض نسبة الشباب (15–29 سنة) غير الملتحقين بالعمل أو التعليم أو التدريب (NEET) في الضفة الغربية من <strong>39.4%</strong> عام 2024 إلى <strong>37.1%</strong> عام 2025.
+              كما أشار الجهاز المركزي للإحصاء في بيانات الشباب (2025) إلى أن معدل البطالة بين المشاركين في القوى العاملة من الشباب (15–29 سنة) بلغ نحو <strong>85.5%</strong> في قطاع غزة مقابل <strong>37.3%</strong> في الضفة الغربية.
             </li>
           </ul>
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom:10px;">2. مؤشرات البطالة والتعطل</h3>
+          <h3 style="margin-bottom:10px;">2. مؤشرات البطالة وسوق العمل</h3>
           <ul style="padding-right:18px; color:#e2e8f0; font-size:0.92rem;">
             <li style="margin-bottom:8px;">
-              تظهر بيانات الجهاز المركزي للإحصاء الفلسطيني تبايناً حاداً في معدلات البطالة بين الضفة الغربية وقطاع غزة وبين فئات الشباب والخريجين وحسب السنوات المرجعية المنشورة في مسوح القوى العاملة.
+              وفق نتائج مسح القوى العاملة للجهاز المركزي للإحصاء في الضفة الغربية للربع الثالث من عام 2026 (تموز–أيلول 2026)، بلغ معدل البطالة بين المشاركين في القوى العاملة (15 سنة فأكثر) نحو <strong>28.1%</strong> (نحو 291 ألف متعطل).
             </li>
             <li>
-              كما يوثّق الجهاز طول فترة انتظار الخريجين للحصول على أول فرصة عمل، وهو ما يجعل الشباب أكثر عرضة لاستغلال <span class="risk-orange">عروض العمل الوهمية والوعود غير الموثوقة</span>.
+              وبلغ معدل البطالة بين الشباب الخريجين (19–29 سنة) من حملة الدبلوم المتوسط فأعلى في الضفة الغربية في الربع الثالث من عام 2026 نحو <strong>44.0%</strong> (24.1% للذكور مقابل 58.5% للإناث)، وهو ما يزيد من حاجة الباحثين عن عمل للتحقق من <span class="risk-orange">عروض العمل الوهمية</span>.
             </li>
           </ul>
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom:10px;">3. أكثر الجهات والقطاعات توظيفاً</h3>
+          <h3 style="margin-bottom:10px;">3. طبيعة التشغيل وأبرز الجهات والقطاعات</h3>
           <ul style="padding-right:18px; color:#e2e8f0; font-size:0.92rem;">
             <li style="margin-bottom:8px;">
-              بحسب بيانات الجهاز المركزي للإحصاء الفلسطيني، يشكّل <strong>القطاع الخاص</strong> المرجع الأساسي لتشغيل غالبية المستخدمين بأجر في السوق المحلي، بينما تبرز قطاعات الخدمات والتجارة والإنشاءات والزراعة والصحة والتعليم ضمن أبرز مجالات النشاط الاقتصادي والتشغيل.
+              بحسب مسح القوى العاملة للجهاز المركزي للإحصاء (الربع الثالث 2026 في الضفة الغربية)، يعمل نحو <strong>66.2%</strong> من المشتغلين كمستخدمين بأجر، و<strong>23.4%</strong> لحسابهم الخاص، و<strong>6.4%</strong> كأرباب عمل، و<strong>4.0%</strong> كأعضاء أسرة غير مدفوعي الأجر، بينما بلغ عدد المشتغلين في السوق المحلي نحو 691 ألف فرد.
             </li>
             <li>
-              كما أشارت بيانات مسح القوى العاملة إلى أن نسبة كبيرة من العاملين بأجر في القطاع الخاص يعملون دون عقود عمل رسمية، مما يضاعف أهمية التحقق من هوية الجهة وشروط التعاقد.
+              كما تشير تقارير الجهاز المركزي للإحصاء إلى أن <strong>القطاع الخاص</strong> يمثل المرجع الرئيسي لتشغيل المستخدمين بأجر في السوق المحلي (بجانب الخدمات والتجارة والقطاعات الإنتاجية والمهنية)، مع وجود نسبة ملحوظة من التشغيل غير المنظم أو دون عقود عمل رسمية تستدعي الحذر من <span class="risk-orange">الوعود غير الموثقة</span>.
             </li>
           </ul>
         </div>
       </div>
 
       <div class="ref-note">
-        <strong>المرجع الإحصائي الرسمي:</strong> الجهاز المركزي للإحصاء الفلسطيني (PCBS) — تقارير وبيانات «أوضاع الشباب في المجتمع الفلسطيني» ومسوح القوى العاملة ومجالات الدراسة والعلاقة بسوق العمل (تُحدّث الأرقام دورياً وفق أحدث نشرات الجهاز المنشورة على <code>pcbs.gov.ps</code>).
+        <strong>المرجع الإحصائي الموثّق:</strong> الجهاز المركزي للإحصاء الفلسطيني (PCBS) — مسح القوى العاملة في الضفة الغربية (الربع الثالث 2026) وتقارير «أوضاع الشباب في المجتمع الفلسطيني» (<code>pcbs.gov.ps</code>).
       </div>
     </section>
 
@@ -1112,20 +1090,16 @@
       <div class="sec-head">
         <span class="sec-tag">الوسائط والمرفقات وقصة النجاح</span>
         <h2 class="sec-title">الفيديو، المرفقات التوعوية، وقصة النجاح الموثّقة</h2>
-        <p class="sec-desc">مساحات جاهزة لتشغيل الفيديو الخاص بك واستعراض البوستر والكتيب والدليل الإلكتروني وقصة النجاح الموثّقة.</p>
+        <p class="sec-desc">استعراض الفيديو التعريفي والبوستر والكتيب والدليل الإلكتروني وقصة النجاح الموثّقة.</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h3 style="margin-bottom:10px;">الفيديو التعريفي / التوعوي</h3>
-          <video id="campaignVideo" controls style="width:100%; border-radius:12px; background:#0b1a2e; max-height:280px;">
+          <video id="campaignVideo" controls style="width:100%; border-radius:12px; background:#0b1a2e; max-height:290px;">
             <source src="promo-video.mp4" type="video/mp4" />
             متصفحك لا يدعم تشغيل الفيديو المباشر.
           </video>
-          <div class="field" style="margin-top:10px; margin-bottom:0;">
-            <label for="videoUploadInput">أو اختر ملف الفيديو من جهازك للمعاينة الفورية:</label>
-            <input type="file" id="videoUploadInput" accept="video/*" onchange="previewLocalVideo(event)" />
-          </div>
         </div>
 
         <div class="card">
@@ -1146,36 +1120,24 @@
         <div class="card">
           <h3 style="margin-bottom:8px;">البوستر التوعوي</h3>
           <div class="emblem-box">
-            <img id="posterImg" src="poster.png" alt="البوستر التوعوي لمبادرة طموحك مش طُعم" onerror="handleEmblemError('posterImg','posterFallback')" />
-            <div id="posterFallback" class="emblem-placeholder" style="display:none;">
-              بانتظار إرفاق ملف البوستر (poster.png أو صورة/PDF)
-            </div>
-            <input type="file" accept="image/*,.pdf" style="font-size:0.8rem;" onchange="handleAttachmentUpload(event, 'posterImg', 'posterFallback', 'posterLink')" />
-            <a id="posterLink" href="poster.png" download style="font-size:0.84rem;">تحميل / فتح البوستر</a>
+            <img src="poster.png" alt="البوستر التوعوي لمبادرة طموحك مش طُعم" onerror="this.style.display='none'" />
+            <a href="poster.png" download style="font-size:0.86rem;">تحميل / فتح البوستر</a>
           </div>
         </div>
 
         <div class="card">
           <h3 style="margin-bottom:8px;">الكتيب التوعوي</h3>
           <div class="emblem-box">
-            <img id="bookletImg" src="booklet.png" alt="الكتيب التوعوي لمبادرة طموحك مش طُعم" onerror="handleEmblemError('bookletImg','bookletFallback')" />
-            <div id="bookletFallback" class="emblem-placeholder" style="display:none;">
-              بانتظار إرفاق ملف الكتيب (booklet.pdf أو صورة غلاف الكتيب)
-            </div>
-            <input type="file" accept="image/*,.pdf" style="font-size:0.8rem;" onchange="handleAttachmentUpload(event, 'bookletImg', 'bookletFallback', 'bookletLink')" />
-            <a id="bookletLink" href="booklet.pdf" download style="font-size:0.84rem;">تحميل / فتح الكتيب</a>
+            <img src="booklet.png" alt="الكتيب التوعوي لمبادرة طموحك مش طُعم" onerror="this.style.display='none'" />
+            <a href="booklet.pdf" download style="font-size:0.86rem;">تحميل / فتح الكتيب</a>
           </div>
         </div>
 
         <div class="card">
           <h3 style="margin-bottom:8px;">الدليل الإلكتروني</h3>
           <div class="emblem-box">
-            <img id="guideImg" src="guide.png" alt="الدليل الإلكتروني لمبادرة طموحك مش طُعم" onerror="handleEmblemError('guideImg','guideFallback')" />
-            <div id="guideFallback" class="emblem-placeholder" style="display:none;">
-              بانتظار إرفاق ملف الدليل الإلكتروني (guide.pdf أو صورة الدليل)
-            </div>
-            <input type="file" accept="image/*,.pdf" style="font-size:0.8rem;" onchange="handleAttachmentUpload(event, 'guideImg', 'guideFallback', 'guideLink')" />
-            <a id="guideLink" href="guide.pdf" download style="font-size:0.84rem;">تحميل / فتح الدليل الإلكتروني</a>
+            <img src="guide.png" alt="الدليل الإلكتروني لمبادرة طموحك مش طُعم" onerror="this.style.display='none'" />
+            <a href="guide.pdf" download style="font-size:0.86rem;">تحميل / فتح الدليل الإلكتروني</a>
           </div>
         </div>
       </div>
@@ -1455,11 +1417,7 @@
         <p style="color:var(--text-muted); font-size:0.9rem; max-width:540px;">
           امسح الرمز للوصول السريع إلى <span class="tumooh-brand">طموحك مش طُعم</span>.
         </p>
-        <img id="qrDisplayImg" src="qr.png?v=2" alt="رمز QR لمبادرة طموحك مش طُعم" onerror="handleEmblemError('qrDisplayImg','qrFallback')" />
-        <div id="qrFallback" style="display:none; font-size:0.86rem; color:var(--text-muted);">
-          <p style="margin-bottom:8px;">لم يتم العثور على <code>qr.png</code> في مجلد الموقع. يمكنك اختيار صورة الرمز من جهازك لعرضها فوراً:</p>
-          <input type="file" id="manualQrInput" accept="image/*" style="max-width:280px; margin:0 auto;" onchange="previewLocalImage(event, 'qrDisplayImg', 'qrFallback')" />
-        </div>
+        <img src="qr.png?v=2" alt="رمز QR لمبادرة طموحك مش طُعم" onerror="this.style.display='none'" />
       </div>
     </section>
   </main>
@@ -1487,59 +1445,6 @@
       tempLink.click();
       document.body.removeChild(tempLink);
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }
-
-    function handleEmblemError(imgId, fallbackId) {
-      const img = document.getElementById(imgId);
-      const fb = document.getElementById(fallbackId);
-      if (img) img.style.display = "none";
-      if (fb) fb.style.display = "grid";
-    }
-
-    function previewLocalImage(event, imgId, fallbackId) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = document.getElementById(imgId);
-        const fb = document.getElementById(fallbackId);
-        if (img) {
-          img.src = e.target.result;
-          img.style.display = "block";
-        }
-        if (fb) fb.style.display = "none";
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleAttachmentUpload(event, imgId, fallbackId, linkId) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const objectUrl = URL.createObjectURL(file);
-      const link = document.getElementById(linkId);
-      if (link) {
-        link.href = objectUrl;
-        link.download = file.name;
-      }
-      if (file.type.startsWith("image/")) {
-        previewLocalImage(event, imgId, fallbackId);
-      } else {
-        const fb = document.getElementById(fallbackId);
-        if (fb) {
-          fb.style.display = "grid";
-          fb.textContent = "تم إرفاق الملف: " + file.name;
-        }
-      }
-    }
-
-    function previewLocalVideo(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const video = document.getElementById("campaignVideo");
-      if (video) {
-        video.src = URL.createObjectURL(file);
-        video.load();
-      }
     }
 
     function saveVerifiedStory() {
