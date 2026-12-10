@@ -67,7 +67,7 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    h1, h2, h3, h4, .brand-title, .sec-title, .deck-slide-title {
+    h1, h2, h3, h4, .brand-title, .sec-title {
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
       color: #fff;
@@ -353,6 +353,47 @@
       box-shadow: var(--shadow);
     }
 
+    /* بطاقة برزنتيشن مصغرة قابلة للنقر للانتقال إلى العرض الكامل */
+    .mini-deck-card {
+      display: block;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(22, 50, 86, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      color: #fff;
+    }
+
+    .mini-deck-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 36px rgba(14, 165, 233, 0.22);
+      text-decoration: none;
+    }
+
+    .mini-deck-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .mini-deck-screen {
+      background: rgba(11, 26, 46, 0.82);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -626,82 +667,6 @@
       line-height: 1.7;
     }
 
-    .deck-canvas {
-      background: linear-gradient(145deg, #16345c 0%, #0f2542 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 24px;
-      min-height: 290px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .deck-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .deck-slide-num {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .deck-kicker {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--brand-blue);
-      background: rgba(96, 165, 250, 0.14);
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(96, 165, 250, 0.35);
-    }
-
-    .deck-slide-title {
-      font-size: clamp(1.18rem, 2.2vw, 1.5rem);
-      margin-bottom: 14px;
-    }
-
-    .deck-bullets {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 780px) {
-      .deck-bullets {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .deck-bullet-item {
-      background: rgba(11, 26, 46, 0.72);
-      border: 1px solid var(--border);
-      border-right: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      color: #f1f5f9;
-    }
-
-    .deck-footer-highlight {
-      background: rgba(45, 212, 191, 0.1);
-      border: 1px solid rgba(45, 212, 191, 0.32);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      color: #ccfbf1;
-      margin-top: 12px;
-    }
-
     .sim-option {
       width: 100%;
       text-align: right;
@@ -937,8 +902,7 @@
         <div class="hero-actions">
           <a href="#sdg-section" class="btn btn-primary">التنمية المستدامة والأثر</a>
           <a href="#labor-stats" class="btn btn-secondary">الشباب والبطالة والتوظيف</a>
-          <a href="#deck-section" class="btn btn-secondary">العرض التقديمي</a>
-          <a href="deck/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">فتح العرض «فرصة ولا فخ؟»</a>
+          <a href="deck/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">العرض التقديمي «فرصة ولا فخ؟»</a>
           <a href="#verify-center" class="btn btn-secondary">مركز التحقق</a>
         </div>
       </div>
@@ -1186,46 +1150,30 @@
       </div>
     </section>
 
-    <!-- العرض التقديمي (ربط العرض الكامل من مجلد deck/index.html + الشرائح التفاعلية) -->
+    <!-- بطاقة برزنتيشن مصغرة قابلة للنقر للانتقال إلى العرض الكامل -->
     <section id="deck-section" class="block">
       <div class="sec-head">
         <span class="sec-tag">العرض التقديمي «فرصة ولا فخ؟»</span>
-        <h2 class="sec-title">برزنتشن «طموحك مش طُعم» التفاعلي</h2>
-        <p class="sec-desc">يمكنك فتح عرض «فرصة ولا فخ؟» الكامل من مجلد <code>deck/index.html</code> في تبويب جديد أو استعراض الشرائح المبرمجة مباشرة هنا.</p>
+        <h2 class="sec-title">بطاقة العرض التقديمي</h2>
+        <p class="sec-desc">اكبس على البطاقة للانتقال مباشرة إلى موقع العرض التقديمي الكامل في تبويب جديد.</p>
       </div>
 
-      <div class="card" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <div>
-          <strong style="color:#fff; display:block; font-size:1rem;">العرض التقديمي الكامل (مجلد deck)</strong>
-          <span style="color:var(--text-muted); font-size:0.88rem;">يفتح العرض المرفوع في <code>deck/index.html</code> دون قيود أو رسائل اشتراك.</span>
+      <a href="deck/index.html" target="_blank" rel="noopener noreferrer" class="mini-deck-card">
+        <div class="mini-deck-top">
+          <span class="pill">برزنتيشن تفاعلي</span>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--accent);">فتح العرض الكامل ↗</span>
         </div>
-        <a href="deck/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          فتح في تبويب جديد
-        </a>
-      </div>
 
-      <div class="card">
-        <div class="deck-canvas" id="deckStageBox">
+        <div class="mini-deck-screen">
           <div>
-            <div class="deck-topbar">
-              <span class="deck-slide-num" id="slideCounter">شريحة 1 من 6</span>
-              <span class="deck-kicker" id="slideKicker">المحور التعريفي</span>
-            </div>
-            <h3 class="deck-slide-title" id="slideTitle"></h3>
-            <ul class="deck-bullets" id="slideBullets"></ul>
-            <div class="deck-footer-highlight" id="slideTakeaway"></div>
+            <h3 style="font-size:1.25rem; margin-bottom:6px;">فرصة ولا فخ؟</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin:0;">
+              الاحتيال الرقمي باسم فرص العمل والمنح — اضغط هنا للانتقال مباشرة إلى صفحة العرض التقديمي.
+            </p>
           </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-top:14px; border-top:1px solid var(--border);">
-            <button type="button" class="btn btn-secondary" onclick="prevSlide()">← السابقة</button>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="slideDots"></div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-secondary" onclick="toggleDeckFullscreen()">ملء الشاشة</button>
-              <button type="button" class="btn btn-primary" onclick="nextSlide()">التالية →</button>
-            </div>
-          </div>
+          <span class="btn btn-primary">دخول إلى البرزنتيشن</span>
         </div>
-      </div>
+      </a>
     </section>
 
     <section id="media-hub" class="block">
@@ -1704,132 +1652,6 @@
       }
       box.innerHTML = `<strong style="color:var(--accent); display:block; margin-bottom:6px;">قصة نجاح موثّقة:</strong><div>${txt}</div>`;
     }
-
-    const deckSlides = [
-      {
-        kicker: "01 / التعريف بالمبادرة",
-        title: "مبادرة «طموحك مش طُعم» — حماية الطلبة والباحثين عن عمل",
-        bullets: [
-          "أُطلقت على شرف اليوم العالمي لحقوق الإنسان من طلبة جامعة النجاح الوطنية.",
-          "تستهدف طلبة الجامعات والخريجين والباحثين عن فرص عمل أو منح أو تدريب.",
-          "تحذّر من الوظائف الوهمية والمنح المزيفة والاستغلال والابتزاز الرقمي.",
-          "مرجع دائم ومستمر لطلبة الجامعة لحماية حقوقهم الرقمية."
-        ],
-        takeaway: "الرسالة المحورية: التريّث والتحقق قبل أي التزام أو إرسال بيانات أو أموال."
-      },
-      {
-        kicker: "02 / التنمية المستدامة",
-        title: "الهدف الثامن (العمل اللائق) والأهداف المتقاطعة",
-        bullets: [
-          "الهدف 8 (العمل اللائق): حماية المسار المهني للباحثين عن عمل من العروض الوهمية.",
-          "الهدف 4 (التعليم الجيد): تنمية مهارات التفكير النقدي والتحقق الرقمي لدى الطلبة.",
-          "الهدف 5 (المساواة بين الجنسين): الوقاية من الاستغلال والابتزاز الإلكتروني.",
-          "الهدف 16 (العدل والمؤسسات): حفظ الأدلة واللجوء للمسارات القانونية والمؤسسية."
-        ],
-        takeaway: "الأثر المستدام: بناء وعي وقائي طويل الأمد يرافق الطلبة بعد التخرج."
-      },
-      {
-        kicker: "03 / الواقع الإحصائي",
-        title: "الشباب والبطالة وسوق العمل في فلسطين (PCBS)",
-        bullets: [
-          "الشباب (18–29 سنة) يشكلون نحو 23% من السكان وفق تقدير سابق للجهاز المركزي للإحصاء.",
-          "انخفاض نسبة الشباب (15–29) غير الملتحقين بالعمل أو التعليم أو التدريب في الضفة من 39.4% (2024) إلى 37.1% (2025).",
-          "معدل البطالة في الضفة للربع الثالث 2026 بلغ 28.1% عموماً و44.0% بين خريجي الدبلوم المتوسط فأعلى (19–29).",
-          "القطاع الخاص مرجع رئيسي للتشغيل، مع وجود عقود غير رسمية تستدعي التحقق الدقيق."
-        ],
-        takeaway: "ارتفاع التحديات التشغيلية يجعل التحقق من مصداقية الإعلانات ضرورة عملية."
-      },
-      {
-        kicker: "04 / بصمة الاحتيال",
-        title: "مؤشرات الجرائم الإلكترونية وأنماط الاستهداف الخمسة",
-        bullets: [
-          "5,273 جريمة إلكترونية مسجلة خلال عام 2025 مع نسبة إنجاز 79.5% وفق البيانات المنشورة.",
-          "الابتزاز المالي (36%) والابتزاز والتهديد (24%) والتشهير (14.6%) ضمن أبرز القضايا.",
-          "أنماط استهداف الشباب: التوظيف الوهمي، المنح المزيفة، وانتحال المؤسسات.",
-          "الاحتيال عبر واتساب ورسوم التدريب أو التسجيل أو فتح الملفات."
-        ],
-        takeaway: "الجمع بين الأرقام الرسمية ومراقبة الأنماط يكشف أساليب الاستدراج مبكراً."
-      },
-      {
-        kicker: "05 / الأمن والقانون",
-        title: "الأمن الرقمي والسيبراني والإطار القانوني وحفظ الأدلة",
-        bullets: [
-          "الأمن الرقمي: حماية الهوية والبيانات والمصادقة الثنائية وعدم مشاركة رموز التحقق.",
-          "الأمن السيبراني: الحذر من الروابط المزيفة والبرمجيات الضارة وانتحال الصفحات.",
-          "المرجعية القانونية: القانون الأساسي المعدّل، قانون العقوبات، والقرار بقانون الجرائم الإلكترونية.",
-          "عند التعرض لموقف مريب: حفظ الأدلة وعدم حذفها والتواصل مع الجهات المختصة."
-        ],
-        takeaway: "توثيق الدليل الرقمي خطوة حاسمة لحماية الحقوق وتسهيل المتابعة القانونية."
-      },
-      {
-        kicker: "06 / الأدوات التفاعلية",
-        title: "التريّث والتحقق داخل منصة «طموحك مش طُعم»",
-        bullets: [
-          "مركز التحقق الفوري لفحص النصوص والروابط والبريد والصور وملفات PDF/DOCX ورموز QR.",
-          "مختبر تفاعلي يضم 10 سيناريوهات عملية واختبار سريع في 30 ثانية.",
-          "بطاقة فحص ذاتي للحسابات والصفحات ودليل واضح لخطوات التواصل.",
-          "إمكانية مشاركة التحدي مع زملاء الجامعة لنشر الوعي."
-        ],
-        takeaway: "طموحك يستحق طريقاً آمناً — تحقّق أولاً ثم قرّر."
-      }
-    ];
-
-    let slideIdx = 0;
-
-    function renderDeck() {
-      const s = deckSlides[slideIdx];
-      document.getElementById("slideCounter").textContent = `شريحة ${slideIdx + 1} من ${deckSlides.length}`;
-      document.getElementById("slideKicker").textContent = s.kicker;
-      document.getElementById("slideTitle").innerHTML = s.title;
-
-      const ul = document.getElementById("slideBullets");
-      ul.innerHTML = "";
-      s.bullets.forEach((b) => {
-        const li = document.createElement("li");
-        li.className = "deck-bullet-item";
-        li.innerHTML = b;
-        ul.appendChild(li);
-      });
-
-      document.getElementById("slideTakeaway").innerHTML = s.takeaway;
-
-      const dotsWrap = document.getElementById("slideDots");
-      dotsWrap.innerHTML = "";
-      deckSlides.forEach((_, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "pattern-tab" + (i === slideIdx ? " active" : "");
-        dot.style.padding = "4px 10px";
-        dot.textContent = String(i + 1);
-        dot.onclick = () => {
-          slideIdx = i;
-          renderDeck();
-        };
-        dotsWrap.appendChild(dot);
-      });
-    }
-
-    function nextSlide() {
-      slideIdx = (slideIdx + 1) % deckSlides.length;
-      renderDeck();
-    }
-
-    function prevSlide() {
-      slideIdx = (slideIdx - 1 + deckSlides.length) % deckSlides.length;
-      renderDeck();
-    }
-
-    function toggleDeckFullscreen() {
-      const box = document.getElementById("deckStageBox");
-      if (!box) return;
-      if (!document.fullscreenElement && box.requestFullscreen) {
-        box.requestFullscreen().catch(() => {});
-      } else if (document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
-    }
-
-    renderDeck();
 
     const localPatterns = [
       {
