@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>مبادرة الاحتيال الرقمي في الوظائف الوهمية | طموحك مش طُعم</title>
-  <meta name="theme-color" content="#1d3e6b" />
+  <meta name="theme-color" content="#0f294a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -23,25 +23,23 @@
 
   <style>
     :root {
-      /* هوية لونية مستوحاة من ألوان شعار جامعة النجاح الوطنية (#1D3E6B, #BEA23D, #C0A16B) مع لمسات قراءة واضحة */
-      --bg-main: #122947;
-      --bg-card: #18365c;
-      --bg-card-soft: #204574;
-      --bg-input: #0e2038;
-      --border: rgba(192, 161, 107, 0.34);
-      --border-strong: rgba(190, 162, 61, 0.72);
+      --bg-main: #0e223d;
+      --bg-card: #163256;
+      --bg-card-soft: #1e416d;
+      --bg-input: #0b1a2e;
+      --border: rgba(125, 211, 252, 0.24);
+      --border-strong: rgba(45, 212, 191, 0.58);
       --text-main: #f8fafc;
-      --text-muted: #d8e1ec;
-      --gold: #d4b44a;
-      --gold-soft: #e6cf7e;
-      --sand: #c0a16b;
-      --accent: #38bdf8;
+      --text-muted: #cbd5e1;
+      --accent: #2dd4bf;
       --accent-2: #34d399;
-      --danger-orange: #fb923c;
-      --danger-orange-strong: #f97316;
+      --sky: #38bdf8;
       --warn: #fbbf24;
+      /* درجة برتقالية متوازنة ومريحة للعين مع الألوان الزرقاء والفيروزية */
+      --orange-soft: #f59e0b;
+      --orange-accent: #fb923c;
       --radius: 16px;
-      --shadow: 0 14px 34px rgba(8, 20, 38, 0.45);
+      --shadow: 0 14px 34px rgba(6, 17, 34, 0.42);
     }
 
     * {
@@ -53,21 +51,36 @@
 
     html {
       scroll-behavior: smooth;
+      font-size: 16px;
     }
 
     body {
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top right, rgba(190, 162, 61, 0.16), transparent 40%),
-                  radial-gradient(circle at 12% 72%, rgba(29, 62, 107, 0.55), transparent 48%),
-                  linear-gradient(180deg, #163256 0%, #0f223c 100%);
+      font-size: 1rem;
+      font-weight: 400;
+      background: radial-gradient(circle at top right, rgba(45, 212, 191, 0.18), transparent 42%),
+                  radial-gradient(circle at 15% 75%, rgba(56, 189, 248, 0.22), transparent 45%),
+                  linear-gradient(180deg, #112b4d 0%, #0c1d34 100%);
       color: var(--text-main);
-      line-height: 1.78;
+      line-height: 1.75;
       min-height: 100vh;
       padding-bottom: env(safe-area-inset-bottom);
     }
 
+    h1, h2, h3, h4, .brand-title, .sec-title, .deck-slide-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0;
+    }
+
+    p, li, span, div, label, input, textarea, select, button, a {
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 0;
+    }
+
     a {
-      color: var(--gold-soft);
+      color: var(--accent);
       text-decoration: none;
     }
 
@@ -75,29 +88,30 @@
       text-decoration: underline;
     }
 
-    /* تمييز عبارة طموحك مش طُعم والنصوص الخطرة أو الجرائم باللون البرتقالي */
-    .tumooh-brand {
-      color: var(--danger-orange);
-      font-weight: 800;
-    }
-
+    /* تمييز عبارة طموحك مش طُعم والنصوص الخطرة أو الجرائم بدرجة برتقالية متناسقة */
+    .tumooh-brand,
     .risk-orange,
     .crime-orange {
-      color: var(--danger-orange);
+      color: var(--orange-accent);
       font-weight: 700;
     }
 
+    .tumooh-brand {
+      font-weight: 800;
+    }
+
     .risk-banner-orange {
-      background: rgba(249, 115, 22, 0.14);
-      border: 1px solid rgba(251, 146, 60, 0.58);
-      border-right: 4px solid var(--danger-orange-strong);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 146, 60, 0.42);
+      border-right: 4px solid var(--orange-accent);
       border-radius: 12px;
-      padding: 14px 16px;
-      color: #fed7aa;
+      padding: 15px 18px;
+      color: #ffedd5;
+      font-size: 0.96rem;
     }
 
     .container {
-      width: min(1200px, 92%);
+      width: min(1180px, 92%);
       margin: 0 auto;
     }
 
@@ -106,7 +120,7 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(14px);
-      background: rgba(18, 41, 71, 0.94);
+      background: rgba(14, 34, 61, 0.9);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top);
     }
@@ -115,7 +129,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       padding: 12px 0;
       flex-wrap: wrap;
     }
@@ -130,53 +144,51 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #1d3e6b, #bea23d);
-      border: 1px solid var(--gold-soft);
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 1.15rem;
       color: #fff;
-      box-shadow: 0 6px 18px rgba(190, 162, 61, 0.25);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
     }
 
     .brand-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: #fff;
+      font-size: 1.12rem;
       line-height: 1.25;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
-      color: var(--gold-soft);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
     }
 
     nav.top-nav {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     nav.top-nav a {
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 5px 9px;
+      padding: 6px 10px;
       border-radius: 10px;
       transition: 0.2s ease;
     }
 
     nav.top-nav a:hover {
       color: #fff;
-      background: rgba(190, 162, 61, 0.18);
+      background: rgba(45, 212, 191, 0.16);
       text-decoration: none;
     }
 
     .install-banner {
       margin-top: 16px;
-      background: linear-gradient(135deg, rgba(29, 62, 107, 0.85), rgba(190, 162, 61, 0.22));
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(16, 185, 129, 0.24));
       border: 1px solid var(--border-strong);
       border-radius: 16px;
       padding: 14px 18px;
@@ -188,22 +200,23 @@
     }
 
     .install-banner-text {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #f1f5f9;
     }
 
     .install-banner-text strong {
       color: #fff;
       display: block;
-      font-size: 0.98rem;
+      font-size: 1rem;
+      font-weight: 700;
     }
 
     .hero {
-      padding: 32px 0 24px;
+      padding: 34px 0 26px;
     }
 
     .hero-card {
-      background: linear-gradient(145deg, rgba(24, 54, 92, 0.97), rgba(17, 39, 68, 0.96));
+      background: linear-gradient(145deg, rgba(22, 50, 86, 0.96), rgba(17, 40, 70, 0.94));
       border: 1px solid var(--border-strong);
       border-radius: 22px;
       padding: 30px;
@@ -225,44 +238,47 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
-      background: rgba(190, 162, 61, 0.16);
-      color: var(--gold-soft);
-      border: 1px solid rgba(190, 162, 61, 0.42);
+      background: rgba(45, 212, 191, 0.16);
+      color: #99f6e4;
+      border: 1px solid rgba(45, 212, 191, 0.36);
     }
 
-    .pill.rights {
-      background: rgba(249, 115, 22, 0.15);
+    .pill.green {
+      background: rgba(52, 211, 153, 0.16);
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.36);
+    }
+
+    .pill.orange {
+      background: rgba(245, 158, 11, 0.15);
       color: #fed7aa;
-      border-color: rgba(251, 146, 60, 0.48);
+      border-color: rgba(251, 146, 60, 0.42);
     }
 
     .pre-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--gold-soft);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
       margin-bottom: 6px;
-      letter-spacing: 0.2px;
     }
 
     h1.hero-title {
-      font-size: clamp(1.8rem, 4.2vw, 2.7rem);
-      font-weight: 800;
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
       line-height: 1.25;
-      color: #fff;
       margin-bottom: 14px;
     }
 
     .hero-lead {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: #e2e8f0;
-      max-width: 960px;
+      max-width: 940px;
       margin-bottom: 18px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-top: 18px;
     }
 
@@ -271,21 +287,19 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 17px;
+      padding: 11px 18px;
       border-radius: 12px;
-      font-family: inherit;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
       border: 1px solid transparent;
       transition: 0.2s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #1d3e6b, #bea23d);
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
       color: #fff;
-      border-color: var(--gold-soft);
-      box-shadow: 0 6px 16px rgba(190, 162, 61, 0.22);
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
     }
 
     .btn-primary:hover {
@@ -300,7 +314,7 @@
     }
 
     .btn-secondary:hover {
-      border-color: var(--gold-soft);
+      border-color: var(--accent);
       color: #fff;
       text-decoration: none;
     }
@@ -316,15 +330,14 @@
     .sec-tag {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--gold-soft);
+      color: var(--accent);
       display: block;
       margin-bottom: 4px;
     }
 
     .sec-title {
-      font-size: clamp(1.32rem, 2.5vw, 1.82rem);
-      font-weight: 800;
-      color: #fff;
+      font-size: clamp(1.32rem, 2.5vw, 1.78rem);
+      line-height: 1.3;
     }
 
     .sec-desc {
@@ -378,7 +391,6 @@
       color: #fff;
       border-radius: 12px;
       padding: 11px 14px;
-      font-family: inherit;
       font-size: 0.94rem;
       outline: none;
       transition: 0.2s ease;
@@ -387,8 +399,8 @@
     input:focus,
     textarea:focus,
     select:focus {
-      border-color: var(--gold-soft);
-      box-shadow: 0 0 0 3px rgba(190, 162, 61, 0.2);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
     }
 
     textarea {
@@ -410,7 +422,7 @@
 
     .meter-bar-bg {
       height: 12px;
-      background: #0e2038;
+      background: #0b1a2e;
       border-radius: 999px;
       overflow: hidden;
       margin: 10px 0;
@@ -443,7 +455,7 @@
 
     .b-safe { background: rgba(52, 211, 153, 0.2); color: #a7f3d0; }
     .b-warn { background: rgba(251, 191, 36, 0.22); color: #fde68a; }
-    .b-high { background: rgba(249, 115, 22, 0.24); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.5); }
+    .b-high { background: rgba(245, 158, 11, 0.2); color: #fed7aa; border: 1px solid rgba(251, 146, 60, 0.45); }
 
     .trap-card {
       background: var(--bg-card);
@@ -455,13 +467,12 @@
     }
 
     .trap-card:hover {
-      border-color: var(--gold-soft);
+      border-color: var(--accent);
       transform: translateY(-2px);
     }
 
     .trap-card h3 {
       font-size: 1.03rem;
-      color: #fff;
       margin-bottom: 6px;
     }
 
@@ -480,11 +491,10 @@
 
     .trap-toggle-hint {
       font-size: 0.8rem;
-      color: var(--gold-soft);
+      color: var(--accent);
       font-weight: 700;
     }
 
-    /* بطاقات الشعارات والمرفقات والوسائط */
     .emblem-box {
       background: var(--bg-card-soft);
       border: 1px solid var(--border);
@@ -501,7 +511,7 @@
       max-height: 110px;
       max-width: 100%;
       object-fit: contain;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       padding: 8px 14px;
       border-radius: 12px;
     }
@@ -510,17 +520,16 @@
       width: 100%;
       min-height: 92px;
       border-radius: 12px;
-      border: 1px dashed var(--gold-soft);
-      background: rgba(14, 32, 56, 0.65);
+      border: 1px dashed var(--accent);
+      background: rgba(11, 26, 46, 0.65);
       display: grid;
       place-items: center;
       padding: 10px;
       font-size: 0.86rem;
-      color: var(--gold-soft);
+      color: var(--accent);
       font-weight: 700;
     }
 
-    /* الرسم البياني والأنماط */
     .chart-row {
       margin-bottom: 14px;
     }
@@ -537,7 +546,7 @@
     .chart-track {
       width: 100%;
       height: 12px;
-      background: #0e2038;
+      background: #0b1a2e;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -545,7 +554,11 @@
     .chart-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #bea23d, #f97316);
+      background: linear-gradient(90deg, #0ea5e9, #2dd4bf);
+    }
+
+    .chart-fill.orange-bar {
+      background: linear-gradient(90deg, #f59e0b, #fb923c);
     }
 
     .stat-mini-grid {
@@ -570,9 +583,9 @@
     }
 
     .stat-mini-num {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      color: var(--gold-soft);
+      color: var(--accent);
       line-height: 1.2;
     }
 
@@ -595,7 +608,6 @@
       color: #e2e8f0;
       padding: 7px 12px;
       border-radius: 10px;
-      font-family: inherit;
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
@@ -604,8 +616,8 @@
 
     .pattern-tab.active,
     .pattern-tab:hover {
-      border-color: var(--gold-soft);
-      background: rgba(190, 162, 61, 0.22);
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.18);
       color: #fff;
     }
 
@@ -613,20 +625,19 @@
       margin-top: 14px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(14, 32, 56, 0.78);
+      background: rgba(11, 26, 46, 0.78);
       border: 1px solid var(--border);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       line-height: 1.7;
     }
 
-    /* العرض التقديمي المبرمج */
     .deck-stage {
-      background: linear-gradient(145deg, #1d3e6b, #142c4c);
+      background: linear-gradient(145deg, var(--bg-card-soft), var(--bg-card));
       border: 1px solid var(--border-strong);
       border-radius: 16px;
       padding: 24px;
-      min-height: 230px;
+      min-height: 220px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -635,14 +646,12 @@
     .deck-slide-num {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--gold-soft);
+      color: var(--accent);
       margin-bottom: 8px;
     }
 
     .deck-slide-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: #fff;
+      font-size: 1.25rem;
       margin-bottom: 10px;
     }
 
@@ -659,7 +668,6 @@
       color: #f8fafc;
       padding: 12px 15px;
       border-radius: 12px;
-      font-family: inherit;
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
@@ -668,8 +676,8 @@
     }
 
     .sim-option:hover {
-      border-color: var(--gold-soft);
-      background: rgba(190, 162, 61, 0.16);
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.14);
     }
 
     .quick-opt-btn {
@@ -678,7 +686,6 @@
       color: #fff;
       padding: 9px 16px;
       border-radius: 10px;
-      font-family: inherit;
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
@@ -686,8 +693,8 @@
     }
 
     .quick-opt-btn:hover {
-      border-color: var(--gold-soft);
-      background: rgba(190, 162, 61, 0.18);
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.16);
     }
 
     .step-list {
@@ -712,9 +719,9 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(190, 162, 61, 0.2);
-      border: 1px solid var(--gold-soft);
-      color: var(--gold-soft);
+      background: rgba(45, 212, 191, 0.18);
+      border: 1px solid var(--accent);
+      color: var(--accent);
       font-weight: 800;
       font-size: 0.85rem;
       display: grid;
@@ -722,7 +729,7 @@
     }
 
     .closing-message-box {
-      background: linear-gradient(135deg, rgba(29, 62, 107, 0.88), rgba(190, 162, 61, 0.2));
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.16), rgba(14, 165, 233, 0.16));
       border: 1px solid var(--border-strong);
       border-radius: 18px;
       padding: 24px;
@@ -794,30 +801,30 @@
     <section id="about" class="hero">
       <div class="hero-card">
         <div class="pill-row">
-          <span class="pill rights">إطلاق المبادرة على شرف اليوم العالمي لحقوق الإنسان</span>
+          <span class="pill orange">إطلاق المبادرة على شرف اليوم العالمي لحقوق الإنسان</span>
           <span class="pill">جامعة النجاح الوطنية</span>
-          <span class="pill">تناسق لوني مع شعار الجامعة</span>
+          <span class="pill green">مرجع دائم لحماية الحقوق الرقمية</span>
         </div>
 
         <div class="pre-title">مبادرة الاحتيال الرقمي في الوظائف الوهمية</div>
         <h1 class="hero-title"><span class="tumooh-brand">طموحك مش طُعم</span></h1>
 
         <p class="hero-lead">
-          مبادرة طلابية أُطلقت على شرف <strong>اليوم العالمي لحقوق الإنسان</strong> لحماية طلبة الجامعات والخريجين والباحثين عن عمل أو منح أو تدريب من <span class="risk-orange">الاحتيال الرقمي والوظائف الوهمية والاستغلال والابتزاز</span>، وتُعدّ مرجعاً جامعياً لحماية الحقوق الرقمية.
+          مبادرة طلابية أُطلقت على شرف <strong>اليوم العالمي لحقوق الإنسان</strong> لحماية طلبة الجامعات والخريجين والباحثين عن عمل أو منح أو تدريب من <span class="risk-orange">الاحتيال الرقمي والوظائف الوهمية والاستغلال والابتزاز</span>، وتُعدّ مرجعاً دائماً لطلبة الجامعة لحماية حقوقهم الرقمية.
         </p>
 
         <div class="risk-banner-orange" style="margin-bottom:18px;">
           <strong>تنبيه وقائي أساسي:</strong> أي عرض يطلب <span class="risk-orange">رسوماً مالية أو تحويلات أو بيانات حساسة أو رموز تحقق أو وعوداً وهمية</span> يُعد مؤشراً خطيراً؛ ومع <span class="tumooh-brand">طموحك مش طُعم</span> نضع التريّث والتحقق قبل أي خطوة.
         </div>
 
-        <!-- الشعارات: جامعة النجاح الوطنية وديوان المظالم -->
+        <!-- شعار جامعة النجاح الوطنية وشعار ديوان المظالم -->
         <div class="grid-2" style="margin-bottom:18px;">
           <div class="emblem-box">
             <img id="najahLogoImg" src="najah-logo.png" alt="شعار جامعة النجاح الوطنية" onerror="handleEmblemError('najahLogoImg','najahLogoFallback')" />
             <div id="najahLogoFallback" class="emblem-placeholder" style="display:none;">
               شعار جامعة النجاح الوطنية (أرفق ملف najah-logo.png أو اختره أدناه)
             </div>
-            <strong style="color:#fff; font-size:0.92rem;">جامعة النجاح الوطنية</strong>
+            <strong style="color:#fff; font-size:0.94rem;">جامعة النجاح الوطنية</strong>
             <input type="file" accept="image/*" style="max-width:260px; font-size:0.8rem;" onchange="previewLocalImage(event, 'najahLogoImg', 'najahLogoFallback')" />
           </div>
 
@@ -826,7 +833,7 @@
             <div id="ombudsmanLogoFallback" class="emblem-placeholder" style="display:none;">
               شعار ديوان المظالم (أرفق ملف diwan-al-mathalim-logo.png أو اختره أدناه)
             </div>
-            <strong style="color:#fff; font-size:0.92rem;">ديوان المظالم</strong>
+            <strong style="color:#fff; font-size:0.94rem;">ديوان المظالم</strong>
             <input type="file" accept="image/*" style="max-width:260px; font-size:0.8rem;" onchange="previewLocalImage(event, 'ombudsmanLogoImg', 'ombudsmanLogoFallback')" />
           </div>
         </div>
@@ -840,7 +847,7 @@
       </div>
     </section>
 
-    <!-- 8 و 9: التنمية المستدامة في بداية الموقع + الأثر المستدام والمرجع الدائم -->
+    <!-- التنمية المستدامة في بداية الموقع + الأثر المستدام والمرجع الدائم -->
     <section id="sdg-section" class="block">
       <div class="sec-head">
         <span class="sec-tag">التنمية المستدامة والأثر المستدام</span>
@@ -850,12 +857,12 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">المحور المباشر: الهدف الثامن (العمل اللائق والنمو الاقتصادي)</h3>
+          <h3 style="margin-bottom:10px;">المحور المباشر: الهدف الثامن (العمل اللائق والنمو الاقتصادي)</h3>
           <p style="color:#e2e8f0; font-size:0.94rem; margin-bottom:12px;">
             تستهدف المبادرة مباشرة <strong>الهدف الثامن من أهداف التنمية المستدامة (SDG 8)</strong> المتعلق بتعزيز العمل اللائق وحماية الباحثين عن عمل من <span class="risk-orange">العروض الوهمية والاستغلال المالي والمهني</span>، لأن المسار المهني الآمن والموثوق هو أساس العمل اللائق.
           </p>
 
-          <h4 style="color:var(--gold-soft); font-size:0.95rem; margin-bottom:8px;">نقاط تتحدث عن الموضوع بشكل غير مباشر:</h4>
+          <h4 style="color:var(--accent); font-size:0.95rem; margin-bottom:8px;">نقاط تتحدث عن الموضوع بشكل غير مباشر:</h4>
           <ul style="padding-right:18px; color:#e2e8f0; font-size:0.92rem;">
             <li style="margin-bottom:8px;"><strong>الهدف الرابع (التعليم الجيد):</strong> بناء الوعي المعرفي والمهارات التحليلية للطلبة للتمييز بين الفرص الحقيقية و<span class="risk-orange">الفخاخ الرقمية</span>.</li>
             <li style="margin-bottom:8px;"><strong>الهدف الخامس (المساواة بين الجنسين):</strong> دعم الحماية الرقمية والوقاية من <span class="crime-orange">الابتزاز أو الاستغلال الإلكتروني</span> الذي قد يطاول الباحثين عن فرص.</li>
@@ -864,7 +871,7 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">صورة التنمية المستدامة وأثرنا المستدام</h3>
+          <h3 style="margin-bottom:10px;">صورة التنمية المستدامة وأثرنا المستدام</h3>
           <div class="emblem-box" style="margin-bottom:12px;">
             <img id="sdgImg" src="sdg-8.png" alt="صورة التنمية المستدامة — الهدف الثامن" onerror="handleEmblemError('sdgImg','sdgFallback')" />
             <div id="sdgFallback" class="emblem-placeholder" style="display:none;">
@@ -874,14 +881,14 @@
           </div>
 
           <div class="result-box" style="margin-top:0;">
-            <strong style="color:var(--gold-soft); display:block; margin-bottom:6px;">أثرنا المستدام:</strong>
+            <strong style="color:var(--accent); display:block; margin-bottom:6px;">أثرنا المستدام:</strong>
             هذا الموقع صُمّم <strong>ليبقى مرجعاً دائماً لطلبة الجامعة لحماية حقوقهم الرقمية</strong>، وتزويد كل دفعة جديدة بأدوات التحقق والوعي القانوني والرقمي لمواجهة <span class="risk-orange">الاحتيال الرقمي والوظائف الوهمية</span> في <span class="tumooh-brand">طموحك مش طُعم</span>.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2: نسبة الشباب والبطالة وأكثر الجهات توظيفاً في فلسطين (بمرجعية الجهاز المركزي للإحصاء) -->
+    <!-- نسبة الشباب والبطالة وأكثر الجهات توظيفاً في فلسطين -->
     <section id="labor-stats" class="block">
       <div class="sec-head">
         <span class="sec-tag">مؤشرات موثّقة من الجهاز المركزي للإحصاء الفلسطيني (PCBS)</span>
@@ -891,7 +898,7 @@
 
       <div class="grid-3">
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">1. مؤشرات فئة الشباب</h3>
+          <h3 style="margin-bottom:10px;">1. مؤشرات فئة الشباب</h3>
           <ul style="padding-right:18px; color:#e2e8f0; font-size:0.92rem;">
             <li style="margin-bottom:8px;">
               أشارت بيانات الجهاز المركزي للإحصاء الفلسطيني إلى أن فئة الشباب (18–29 سنة) شكّلت نحو <strong>23%</strong> من إجمالي السكان (نحو 1.13 مليون فرد وفق تقدير منشور سابق للجهاز).
@@ -903,7 +910,7 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">2. مؤشرات البطالة والتعطل</h3>
+          <h3 style="margin-bottom:10px;">2. مؤشرات البطالة والتعطل</h3>
           <ul style="padding-right:18px; color:#e2e8f0; font-size:0.92rem;">
             <li style="margin-bottom:8px;">
               تظهر بيانات الجهاز المركزي للإحصاء الفلسطيني تبايناً حاداً في معدلات البطالة بين الضفة الغربية وقطاع غزة وبين فئات الشباب والخريجين وحسب السنوات المرجعية المنشورة في مسوح القوى العاملة.
@@ -915,7 +922,7 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">3. أكثر الجهات والقطاعات توظيفاً</h3>
+          <h3 style="margin-bottom:10px;">3. أكثر الجهات والقطاعات توظيفاً</h3>
           <ul style="padding-right:18px; color:#e2e8f0; font-size:0.92rem;">
             <li style="margin-bottom:8px;">
               بحسب بيانات الجهاز المركزي للإحصاء الفلسطيني، يشكّل <strong>القطاع الخاص</strong> المرجع الأساسي لتشغيل غالبية المستخدمين بأجر في السوق المحلي، بينما تبرز قطاعات الخدمات والتجارة والإنشاءات والزراعة والصحة والتعليم ضمن أبرز مجالات النشاط الاقتصادي والتشغيل.
@@ -942,7 +949,7 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:12px;">1. مؤشرات رسمية منشورة حول الجرائم الإلكترونية في فلسطين</h3>
+          <h3 style="margin-bottom:12px;">1. مؤشرات رسمية منشورة حول الجرائم الإلكترونية في فلسطين</h3>
 
           <div class="stat-mini-grid">
             <div class="stat-mini-box">
@@ -965,7 +972,7 @@
               <strong>36%</strong>
             </div>
             <div class="chart-track">
-              <div class="chart-fill" style="width:36%;"></div>
+              <div class="chart-fill orange-bar" style="width:36%;"></div>
             </div>
           </div>
 
@@ -975,7 +982,7 @@
               <strong>24%</strong>
             </div>
             <div class="chart-track">
-              <div class="chart-fill" style="width:24%;"></div>
+              <div class="chart-fill orange-bar" style="width:24%;"></div>
             </div>
           </div>
 
@@ -985,7 +992,7 @@
               <strong>14.6%</strong>
             </div>
             <div class="chart-track">
-              <div class="chart-fill" style="width:14.6%;"></div>
+              <div class="chart-fill orange-bar" style="width:14.6%;"></div>
             </div>
           </div>
 
@@ -1005,7 +1012,7 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">2. قاعدة أنماط الاحتيال التي تستهدف الشباب في فلسطين</h3>
+          <h3 style="margin-bottom:10px;">2. قاعدة أنماط الاحتيال التي تستهدف الشباب في فلسطين</h3>
           <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:12px;">
             اختر أي نمط لاستعراض أسلوب الاستدراج ومؤشرات كشفه في <span class="tumooh-brand">طموحك مش طُعم</span>:
           </p>
@@ -1027,7 +1034,7 @@
       </div>
     </section>
 
-    <!-- 11 و 12: الأمن الرقمي والأمن السيبراني والمراجع القانونية الدقيقة -->
+    <!-- الأمن الرقمي والأمن السيبراني والمراجع القانونية الدقيقة -->
     <section id="security-law" class="block">
       <div class="sec-head">
         <span class="sec-tag">الحماية التقنية والقانونية</span>
@@ -1037,7 +1044,7 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">الأمن الرقمي والأمن السيبراني وعلاقتهما بالمبادرة</h3>
+          <h3 style="margin-bottom:10px;">الأمن الرقمي والأمن السيبراني وعلاقتهما بالمبادرة</h3>
           <ul style="padding-right:18px; color:#e2e8f0; font-size:0.93rem;">
             <li style="margin-bottom:10px;">
               <strong>الأمن الرقمي:</strong> حماية الهوية الرقمية، والبيانات الشخصية، والوثائق، والصور، وحسابات التواصل والبريد عبر كلمات مرور قوية والمصادقة الثنائية وعدم إفشاء <span class="risk-orange">رموز التحقق أو البيانات الحساسة</span>.
@@ -1052,7 +1059,7 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">المراجع القانونية الدقيقة</h3>
+          <h3 style="margin-bottom:10px;">المراجع القانونية الدقيقة</h3>
           <ul style="padding-right:18px; color:#e2e8f0; font-size:0.92rem;">
             <li style="margin-bottom:10px;">
               <strong>القانون الأساسي الفلسطيني المعدّل لسنة 2003 وتعديلاته:</strong> يكفل الحرية الشخصية وحرمة الحياة الخاصة وحماية حقوق الإنسان الأساسية.
@@ -1074,7 +1081,7 @@
       </div>
     </section>
 
-    <!-- 4: العرض التقديمي المبرمج (Slides) -->
+    <!-- العرض التقديمي المبرمج -->
     <section id="deck-section" class="block">
       <div class="sec-head">
         <span class="sec-tag">عرض تقديمي مبرمج داخل الموقع</span>
@@ -1099,7 +1106,7 @@
       </div>
     </section>
 
-    <!-- 5 و 7 و 10: الفيديو، المرفقات (بوستر، كتيب، دليل إلكتروني)، وقصة النجاح الموثقة -->
+    <!-- الفيديو، المرفقات (بوستر، كتيب، دليل إلكتروني)، وقصة النجاح الموثقة -->
     <section id="media-hub" class="block">
       <div class="sec-head">
         <span class="sec-tag">الوسائط والمرفقات وقصة النجاح</span>
@@ -1109,8 +1116,8 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">الفيديو التعريفي / التوعوي</h3>
-          <video id="campaignVideo" controls style="width:100%; border-radius:12px; background:#0e2038; max-height:280px;">
+          <h3 style="margin-bottom:10px;">الفيديو التعريفي / التوعوي</h3>
+          <video id="campaignVideo" controls style="width:100%; border-radius:12px; background:#0b1a2e; max-height:280px;">
             <source src="promo-video.mp4" type="video/mp4" />
             متصفحك لا يدعم تشغيل الفيديو المباشر.
           </video>
@@ -1121,9 +1128,9 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">قصة نجاح موثّقة</h3>
+          <h3 style="margin-bottom:10px;">قصة نجاح موثّقة</h3>
           <div id="successStoryBox" class="result-box" style="margin-top:0;">
-            <strong style="color:var(--gold-soft); display:block; margin-bottom:6px;">حالة توثيق قصة النجاح:</strong>
+            <strong style="color:var(--accent); display:block; margin-bottom:6px;">حالة توثيق قصة النجاح:</strong>
             لم يتم إرفاق بيانات قصة نجاح موثّقة بعد؛ وللحفاظ على المصداقية، لا يتم إدراج أي قصة غير موثّقة. يمكنك إدخال تفاصيل القصة الموثّقة أدناه لعرضها فور توفرها:
           </div>
           <div class="field" style="margin-top:12px;">
@@ -1136,7 +1143,7 @@
 
       <div class="grid-3" style="margin-top:18px;">
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:8px;">البوستر التوعوي</h3>
+          <h3 style="margin-bottom:8px;">البوستر التوعوي</h3>
           <div class="emblem-box">
             <img id="posterImg" src="poster.png" alt="البوستر التوعوي لمبادرة طموحك مش طُعم" onerror="handleEmblemError('posterImg','posterFallback')" />
             <div id="posterFallback" class="emblem-placeholder" style="display:none;">
@@ -1148,7 +1155,7 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:8px;">الكتيب التوعوي</h3>
+          <h3 style="margin-bottom:8px;">الكتيب التوعوي</h3>
           <div class="emblem-box">
             <img id="bookletImg" src="booklet.png" alt="الكتيب التوعوي لمبادرة طموحك مش طُعم" onerror="handleEmblemError('bookletImg','bookletFallback')" />
             <div id="bookletFallback" class="emblem-placeholder" style="display:none;">
@@ -1160,7 +1167,7 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:8px;">الدليل الإلكتروني</h3>
+          <h3 style="margin-bottom:8px;">الدليل الإلكتروني</h3>
           <div class="emblem-box">
             <img id="guideImg" src="guide.png" alt="الدليل الإلكتروني لمبادرة طموحك مش طُعم" onerror="handleEmblemError('guideImg','guideFallback')" />
             <div id="guideFallback" class="emblem-placeholder" style="display:none;">
@@ -1183,7 +1190,7 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:12px;">1. فحص نص الإعلان أو العرض والجهة</h3>
+          <h3 style="margin-bottom:12px;">1. فحص نص الإعلان أو العرض والجهة</h3>
 
           <div class="field">
             <label for="orgName">اسم الشركة أو المؤسسة المعلِنة</label>
@@ -1228,7 +1235,7 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:12px;">2. قراءة الملفات والصور ورموز QR</h3>
+          <h3 style="margin-bottom:12px;">2. قراءة الملفات والصور ورموز QR</h3>
           <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">
             ارفع صورة إعلان أو لقطة شاشة أو ملف PDF أو Word أو صورة تحتوي رمز QR لاستخراج النص وفحصه.
           </p>
@@ -1256,7 +1263,7 @@
 
       <div class="grid-2" style="margin-top:18px;">
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">3. فحص حسابات ومحادثات التواصل</h3>
+          <h3 style="margin-bottom:10px;">3. فحص حسابات ومحادثات التواصل</h3>
           <div class="field">
             <label for="handleInput">اسم الحساب أو رقم التواصل أو منصة المحادثة</label>
             <input type="text" id="handleInput" placeholder="مثال: حساب جديد يطلب تحويلاً أو مراسلة عبر واتساب فقط..." />
@@ -1270,7 +1277,7 @@
         </div>
 
         <div class="card">
-          <h3 style="color:#fff; margin-bottom:10px;">4. مقارنة عرضين جنباً إلى جنب</h3>
+          <h3 style="margin-bottom:10px;">4. مقارنة عرضين جنباً إلى جنب</h3>
           <div class="grid-2" style="gap:10px;">
             <div class="field">
               <label for="offerA">العرض الأول (أ)</label>
@@ -1299,7 +1306,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="pill" id="simCounter">السيناريو 1 من 10</span>
-            <span class="pill" id="simScoreBadge">نقاطك السليمة: 0</span>
+            <span class="pill green" id="simScoreBadge">نقاطك السليمة: 0</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary" onclick="prevScenario()">السابق</button>
@@ -1307,7 +1314,7 @@
           </div>
         </div>
 
-        <h3 id="simTitle" style="color:#fff; font-size:1.15rem; margin-bottom:8px;"></h3>
+        <h3 id="simTitle" style="font-size:1.15rem; margin-bottom:8px;"></h3>
         <p id="simMessage" style="background:var(--bg-card-soft); padding:14px 16px; border-radius:12px; border:1px solid var(--border); color:#f8fafc; margin-bottom:14px;"></p>
 
         <div id="simOptions"></div>
@@ -1329,7 +1336,7 @@
           <button type="button" class="btn btn-secondary" onclick="nextQuickQuestion()">موقف آخر</button>
         </div>
 
-        <h3 id="quickStatement" style="color:#fff; font-size:1.08rem; margin-bottom:14px;"></h3>
+        <h3 id="quickStatement" style="font-size:1.08rem; margin-bottom:14px;"></h3>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="quick-opt-btn" onclick="answerQuick(true)">صح — تصرف سليم</button>
           <button type="button" class="quick-opt-btn" onclick="answerQuick(false)">خطأ — <span class="risk-orange">فخ أو مخاطرة</span></button>
@@ -1426,7 +1433,7 @@
           <button type="button" class="btn btn-primary" onclick="copyChallengeText()">نسخ نص التحدي</button>
           <button type="button" class="btn btn-secondary" onclick="shareChallengeNative()">مشاركة التحدي</button>
         </div>
-        <div id="challengeStatus" style="margin-top:10px; font-size:0.88rem; color:var(--gold-soft);"></div>
+        <div id="challengeStatus" style="margin-top:10px; font-size:0.88rem; color:var(--accent);"></div>
       </div>
     </section>
 
@@ -1443,7 +1450,7 @@
     <section id="qr-section" class="block">
       <div class="card qr-box">
         <span class="sec-tag">وصول سريع</span>
-        <h3 style="color:#fff;">رمز QR الخاص بالمبادرة</h3>
+        <h3>رمز QR الخاص بالمبادرة</h3>
         <p style="color:var(--text-muted); font-size:0.9rem; max-width:540px;">
           امسح الرمز للوصول السريع إلى <span class="tumooh-brand">طموحك مش طُعم</span>.
         </p>
@@ -1538,13 +1545,12 @@
       const txt = document.getElementById("storyInput").value.trim();
       const box = document.getElementById("successStoryBox");
       if (!txt) {
-        box.innerHTML = "<strong style='color:var(--gold-soft); display:block; margin-bottom:6px;'>تنبيه:</strong> يرجى إدخال نص القصة الموثّقة ومصدر توثيقها أولاً.";
+        box.innerHTML = "<strong style='color:var(--accent); display:block; margin-bottom:6px;'>تنبيه:</strong> يرجى إدخال نص القصة الموثّقة ومصدر توثيقها أولاً.";
         return;
       }
-      box.innerHTML = `<strong style="color:var(--gold-soft); display:block; margin-bottom:6px;">قصة نجاح موثّقة:</strong><div>${txt}</div>`;
+      box.innerHTML = `<strong style="color:var(--accent); display:block; margin-bottom:6px;">قصة نجاح موثّقة:</strong><div>${txt}</div>`;
     }
 
-    // العرض التقديمي المبرمج (6 شرائح)
     const deckSlides = [
       {
         title: "مبادرة الاحتيال الرقمي في الوظائف الوهمية — «طموحك مش طُعم»",
@@ -1608,7 +1614,6 @@
 
     renderDeck();
 
-    // بيانات أنماط بصمة الاحتيال الفلسطينية الخمسة
     const localPatterns = [
       {
         title: "1. عروض التوظيف الوهمية (خصوصاً العمل عن بُعد)",
@@ -1702,7 +1707,7 @@
       bar.style.width = score + "%";
 
       if (score >= 55) {
-        bar.style.background = "#f97316";
+        bar.style.background = "#fb923c";
         badge.className = "badge b-high";
         badge.textContent = `مرتفعة (${score}%)`;
       } else if (score >= 25) {
@@ -1890,7 +1895,6 @@
       `;
     }
 
-    // 10 سيناريوهات متنوعة للمختبر التفاعلي
     const scenarios = [
       {
         title: "1. عرض عمل عن بُعد براتب مرتفع مقابل رسوم فتح ملف",
@@ -2020,7 +2024,6 @@
 
     renderScenario();
 
-    // اختبار الـ 30 ثانية السريع
     const quickItems = [
       {
         q: "جهة تعرض وظيفة عن بُعد وتطلب «رسوم معالجة» قبل المقابلة: هل هذا تصرف طبيعي؟",
@@ -2076,7 +2079,6 @@
 
     renderQuick();
 
-    // تحدي الأصدقاء والزملاء
     function getChallengePayload() {
       return `تحدي «طموحك مش طُعم»: حققت ${safeScore} من ${scenarios.length} في سيناريوهات الحماية من فخاخ التوظيف والمنح الوهمية! جرّب واختبر وعيك الآن: ${window.location.href}`;
     }
