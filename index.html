@@ -88,13 +88,11 @@
       text-decoration: underline;
     }
 
-    /* عبارة طموحك مش طُعم باللون الأزرق */
     .tumooh-brand {
       color: var(--brand-blue);
       font-weight: 800;
     }
 
-    /* الكلمات الخطيرة والجرائم باللون البرتقالي المتناسق */
     .risk-orange,
     .crime-orange {
       color: var(--orange-accent);
@@ -496,6 +494,7 @@
       font-weight: 700;
     }
 
+    /* عرض الشعارات والصور بدون إطار أو خلفية بيضاء مزعجة */
     .emblem-box {
       background: var(--bg-card-soft);
       border: 1px solid var(--border);
@@ -505,16 +504,25 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 10px;
     }
 
-    .emblem-box img {
-      max-height: 115px;
+    .clean-img {
+      max-height: 130px;
       max-width: 100%;
+      width: auto;
+      height: auto;
       object-fit: contain;
-      background: rgba(255, 255, 255, 0.96);
-      padding: 8px 14px;
-      border-radius: 12px;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .clean-img:hover {
+      transform: scale(1.03);
     }
 
     .chart-row {
@@ -619,32 +627,81 @@
       line-height: 1.7;
     }
 
-    .deck-stage {
-      background: linear-gradient(145deg, var(--bg-card-soft), var(--bg-card));
+    /* تصميم البرزنتيشن المبرمج كشرائح عرض بصرية منظمة وليست نصوصاً متلاصقة */
+    .deck-canvas {
+      background: linear-gradient(145deg, #16345c 0%, #0f2542 100%);
       border: 1px solid var(--border-strong);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 24px;
-      min-height: 220px;
+      min-height: 290px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 18px;
+    }
+
+    .deck-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .deck-slide-num {
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       color: var(--accent);
-      margin-bottom: 8px;
+    }
+
+    .deck-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+      background: rgba(96, 165, 250, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.35);
     }
 
     .deck-slide-title {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
+      font-size: clamp(1.18rem, 2.2vw, 1.5rem);
+      margin-bottom: 14px;
     }
 
-    .deck-slide-body {
-      color: #e2e8f0;
-      font-size: 0.96rem;
+    .deck-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .deck-bullets {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .deck-bullet-item {
+      background: rgba(11, 26, 46, 0.72);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: #f1f5f9;
+    }
+
+    .deck-footer-highlight {
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #ccfbf1;
+      margin-top: 12px;
     }
 
     .sim-option {
@@ -735,9 +792,60 @@
       width: 175px;
       height: 175px;
       object-fit: contain;
-      background: #fff;
-      padding: 8px;
-      border-radius: 14px;
+      background: transparent;
+      padding: 0;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+
+    /* نافذة تكبير الصور بدون تحميل */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(6, 15, 30, 0.88);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      position: relative;
+      max-width: min(920px, 95vw);
+      max-height: 88vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .lightbox-panel img {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .lightbox-close {
+      align-self: flex-start;
+      background: var(--bg-card-soft);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     footer.site-footer {
@@ -807,12 +915,26 @@
         <!-- شعار جامعة النجاح الوطنية وشعار ديوان المظالم -->
         <div class="grid-2" style="margin-bottom:18px;">
           <div class="emblem-box">
-            <img src="najah-logo.png" alt="شعار جامعة النجاح الوطنية" onerror="this.style.display='none'" />
+            <img
+              id="najahLogoImg"
+              class="clean-img"
+              src="najah-logo.png"
+              alt="شعار جامعة النجاح الوطنية"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="tryNextImageSource(this, ['najah.png', 'najah-logo.jpg', 'najah.jpg'])"
+            />
             <strong style="color:#fff; font-size:0.95rem;">جامعة النجاح الوطنية</strong>
           </div>
 
           <div class="emblem-box">
-            <img src="diwan-al-mathalim-logo.png" alt="شعار ديوان المظالم" onerror="this.style.display='none'" />
+            <img
+              id="ombudsmanLogoImg"
+              class="clean-img"
+              src="diwan-al-mathalim-logo.png"
+              alt="شعار ديوان المظالم"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="tryNextImageSource(this, ['diwan.png', 'diwan-logo.png', 'ombudsman.png', 'diwan-al-mathalim-logo.jpg', 'diwan.jpg'])"
+            />
             <strong style="color:#fff; font-size:0.95rem;">ديوان المظالم</strong>
           </div>
         </div>
@@ -852,7 +974,13 @@
         <div class="card">
           <h3 style="margin-bottom:10px;">صورة التنمية المستدامة وأثرنا المستدام</h3>
           <div class="emblem-box" style="margin-bottom:12px;">
-            <img src="sdg-8.png" alt="صورة التنمية المستدامة — الهدف الثامن" onerror="this.style.display='none'" />
+            <img
+              class="clean-img"
+              src="sdg-8.png"
+              alt="صورة التنمية المستدامة — الهدف الثامن"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="tryNextImageSource(this, ['sdg.png', 'sdg-8.jpg', 'sdg.jpg'])"
+            />
             <strong style="color:#fff; font-size:0.92rem;">الهدف الثامن: العمل اللائق والنمو الاقتصادي</strong>
           </div>
 
@@ -864,12 +992,12 @@
       </div>
     </section>
 
-    <!-- نسبة الشباب والبطالة وأكثر الجهات توظيفاً في فلسطين -->
+    <!-- نسبة الشباب والبطالة وأكثر الجهات توظيفاً ومثال موثق من الإنترنت -->
     <section id="labor-stats" class="block">
       <div class="sec-head">
-        <span class="sec-tag">مؤشرات موثّقة من الجهاز المركزي للإحصاء الفلسطيني (PCBS)</span>
-        <h2 class="sec-title">نسبة الشباب، البطالة، وأكثر القطاعات توظيفاً في فلسطين</h2>
-        <p class="sec-desc">بيانات وإحصاءات منشورة رسمياً لدى الجهاز المركزي للإحصاء الفلسطيني مع توضيح سنة وسياق كل مؤشر بدقة.</p>
+        <span class="sec-tag">مؤشرات موثّقة من الجهاز المركزي للإحصاء الفلسطيني (PCBS) وحالات منشورة</span>
+        <h2 class="sec-title">نسبة الشباب، البطالة، أكثر القطاعات توظيفاً، وحالة توظيف منشورة</h2>
+        <p class="sec-desc">بيانات وإحصاءات رسمية منشورة لدى الجهاز المركزي للإحصاء الفلسطيني مع حالة موثّقة حول استغلال الباحثين عن عمل.</p>
       </div>
 
       <div class="grid-3">
@@ -913,8 +1041,15 @@
         </div>
       </div>
 
-      <div class="ref-note">
-        <strong>المرجع الإحصائي الموثّق:</strong> الجهاز المركزي للإحصاء الفلسطيني (PCBS) — مسح القوى العاملة في الضفة الغربية (الربع الثالث 2026) وتقارير «أوضاع الشباب في المجتمع الفلسطيني» (<code>pcbs.gov.ps</code>).
+      <!-- مثال منشور وموثّق من الإنترنت حول استغلال إعلانات التوظيف -->
+      <div class="card" style="margin-top:18px;">
+        <h3 style="margin-bottom:8px;">مثال حالة منشورة من الإنترنت: ماذا يحدث بعد التقدم لإعلان وظيفي غير موثّق؟</h3>
+        <p style="color:#e2e8f0; font-size:0.93rem; margin-bottom:10px;">
+          في تحقيق صحفي منشور بعنوان <em>««مطلوب سكرتيرة».. تحقيق لـ «عين» يخترق شبكات التوظيف الوهمي»</em> (نُشر عبر موقع «الدار» في 11 نوفمبر 2026)، جرى تتبع إعلانات توظيف تستهدف الباحثين عن عمل، حيث تبيّن أنه عقب التفاعل الأول مع رقم التواصل بوقت قصير بدأت تصل اتصالات ورسائل من أرقام وأشخاص مجهولين لم يسبق التواصل معهم، مما يطرح تساؤلات خطيرة حول مصير بيانات الباحثين عن عمل و<span class="risk-orange">استغلالها أو تداولها دون موافقة أو تحقق من هوية الجهة</span>. وفي السياق الإقليمي ذاته، توثّق تقارير استخبارات التهديدات السيبرانية (مثل Group-IB) استدراج الباحثين عن عمل عبر إعلانات «العمل السهل» ونقلهم إلى مجموعات مراسلة أو مواقع مزيفة لطلب بيانات أو إيداعات مالية.
+        </p>
+        <div class="ref-note" style="margin-top:8px;">
+          <strong>المراجع الموثّقة:</strong> الجهاز المركزي للإحصاء الفلسطيني (PCBS — <code>pcbs.gov.ps</code>)، تحقيق موقع «الدار» حول إعلانات التوظيف الوهمي (11/11/2026 — <code>aldarnews.net</code>)، وتقرير Group-IB حول احتيال الوظائف الإلكترونية في المنطقة (<code>group-ib.com</code>).
+        </div>
       </div>
     </section>
 
@@ -1060,26 +1195,33 @@
       </div>
     </section>
 
-    <!-- العرض التقديمي المبرمج -->
+    <!-- العرض التقديمي المبرمج (تصميم شرائح عرض حقيقية بنقاط منظمة وليس فقرة نصية) -->
     <section id="deck-section" class="block">
       <div class="sec-head">
         <span class="sec-tag">عرض تقديمي مبرمج داخل الموقع</span>
         <h2 class="sec-title">برزنتشن «طموحك مش طُعم» التفاعلي</h2>
-        <p class="sec-desc">تنقّل بين شرائح العرض المبرمج مباشرة لعرض فكرة المبادرة ومحاورها أمام الزملاء أو اللجان.</p>
+        <p class="sec-desc">شرائح عرض مبرمجة بنقاط مركّزة وتنقل سريع بين الشرائح أو وضع ملء الشاشة للعرض المباشر.</p>
       </div>
 
       <div class="card">
-        <div class="deck-stage">
+        <div class="deck-canvas" id="deckStageBox">
           <div>
-            <div class="deck-slide-num" id="slideCounter">شريحة 1 من 6</div>
+            <div class="deck-topbar">
+              <span class="deck-slide-num" id="slideCounter">شريحة 1 من 6</span>
+              <span class="deck-kicker" id="slideKicker">المحور التعريفي</span>
+            </div>
             <h3 class="deck-slide-title" id="slideTitle"></h3>
-            <p class="deck-slide-body" id="slideBody"></p>
+            <ul class="deck-bullets" id="slideBullets"></ul>
+            <div class="deck-footer-highlight" id="slideTakeaway"></div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
-            <button type="button" class="btn btn-secondary" onclick="prevSlide()">الشريحة السابقة</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-top:14px; border-top:1px solid var(--border);">
+            <button type="button" class="btn btn-secondary" onclick="prevSlide()">← السابقة</button>
             <div style="display:flex; gap:6px; flex-wrap:wrap;" id="slideDots"></div>
-            <button type="button" class="btn btn-primary" onclick="nextSlide()">الشريحة التالية</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" onclick="toggleDeckFullscreen()">ملء الشاشة</button>
+              <button type="button" class="btn btn-primary" onclick="nextSlide()">التالية →</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1090,16 +1232,32 @@
       <div class="sec-head">
         <span class="sec-tag">الوسائط والمرفقات وقصة النجاح</span>
         <h2 class="sec-title">الفيديو، المرفقات التوعوية، وقصة النجاح الموثّقة</h2>
-        <p class="sec-desc">استعراض الفيديو التعريفي والبوستر والكتيب والدليل الإلكتروني وقصة النجاح الموثّقة.</p>
+        <p class="sec-desc">اضغط على أي صورة لتكبيرها فوراً بدون تحميل، وشاهد الفيديو التعريفي أو المرفقات التوعوية.</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h3 style="margin-bottom:10px;">الفيديو التعريفي / التوعوي</h3>
-          <video id="campaignVideo" controls style="width:100%; border-radius:12px; background:#0b1a2e; max-height:290px;">
+          <video
+            id="campaignVideo"
+            controls
+            preload="metadata"
+            playsinline
+            style="width:100%; border-radius:12px; background:#0b1a2e; max-height:290px;"
+          >
             <source src="promo-video.mp4" type="video/mp4" />
             متصفحك لا يدعم تشغيل الفيديو المباشر.
           </video>
+
+          <div id="videoFallbackBox" class="result-box" style="display:none; margin-top:10px;">
+            <div style="margin-bottom:8px;">
+              إذا ظهرت مدة الفيديو أصفاراً أو لم يبدأ التشغيل من المتصفح المدمج، يمكنك فتح ملف <code>promo-video.mp4</code> مباشرة أو اختيار ملف الفيديو من جهازك للمعاينة:
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <a href="promo-video.mp4" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">فتح الفيديو في نافذة جديدة</a>
+              <input type="file" id="videoLocalPicker" accept="video/*" style="max-width:260px; font-size:0.82rem;" onchange="previewLocalVideo(event)" />
+            </div>
+          </div>
         </div>
 
         <div class="card">
@@ -1120,24 +1278,42 @@
         <div class="card">
           <h3 style="margin-bottom:8px;">البوستر التوعوي</h3>
           <div class="emblem-box">
-            <img src="poster.png" alt="البوستر التوعوي لمبادرة طموحك مش طُعم" onerror="this.style.display='none'" />
-            <a href="poster.png" download style="font-size:0.86rem;">تحميل / فتح البوستر</a>
+            <img
+              class="clean-img"
+              src="poster.png"
+              alt="البوستر التوعوي لمبادرة طموحك مش طُعم"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="tryNextImageSource(this, ['poster.jpg', 'poster.webp'])"
+            />
+            <button type="button" class="btn btn-secondary" style="padding:7px 14px; font-size:0.84rem;" onclick="openLightbox('poster.png', 'البوستر التوعوي لمبادرة طموحك مش طُعم')">تكبير البوستر</button>
           </div>
         </div>
 
         <div class="card">
           <h3 style="margin-bottom:8px;">الكتيب التوعوي</h3>
           <div class="emblem-box">
-            <img src="booklet.png" alt="الكتيب التوعوي لمبادرة طموحك مش طُعم" onerror="this.style.display='none'" />
-            <a href="booklet.pdf" download style="font-size:0.86rem;">تحميل / فتح الكتيب</a>
+            <img
+              class="clean-img"
+              src="booklet.png"
+              alt="الكتيب التوعوي لمبادرة طموحك مش طُعم"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="tryNextImageSource(this, ['booklet.jpg', 'booklet.webp'])"
+            />
+            <button type="button" class="btn btn-secondary" style="padding:7px 14px; font-size:0.84rem;" onclick="openLightbox('booklet.png', 'الكتيب التوعوي لمبادرة طموحك مش طُعم')">تكبير الكتيب</button>
           </div>
         </div>
 
         <div class="card">
           <h3 style="margin-bottom:8px;">الدليل الإلكتروني</h3>
           <div class="emblem-box">
-            <img src="guide.png" alt="الدليل الإلكتروني لمبادرة طموحك مش طُعم" onerror="this.style.display='none'" />
-            <a href="guide.pdf" download style="font-size:0.86rem;">تحميل / فتح الدليل الإلكتروني</a>
+            <img
+              class="clean-img"
+              src="guide.png"
+              alt="الدليل الإلكتروني لمبادرة طموحك مش طُعم"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="tryNextImageSource(this, ['guide.jpg', 'guide.webp'])"
+            />
+            <button type="button" class="btn btn-secondary" style="padding:7px 14px; font-size:0.84rem;" onclick="openLightbox('guide.png', 'الدليل الإلكتروني لمبادرة طموحك مش طُعم')">تكبير الدليل الإلكتروني</button>
           </div>
         </div>
       </div>
@@ -1415,12 +1591,26 @@
         <span class="sec-tag">وصول سريع</span>
         <h3>رمز QR الخاص بالمبادرة</h3>
         <p style="color:var(--text-muted); font-size:0.9rem; max-width:540px;">
-          امسح الرمز للوصول السريع إلى <span class="tumooh-brand">طموحك مش طُعم</span>.
+          امسح الرمز أو اضغط عليه لتكبيره للوصول السريع إلى <span class="tumooh-brand">طموحك مش طُعم</span>.
         </p>
-        <img src="qr.png?v=2" alt="رمز QR لمبادرة طموحك مش طُعم" onerror="this.style.display='none'" />
+        <img
+          src="qr.png?v=2"
+          alt="رمز QR لمبادرة طموحك مش طُعم"
+          onclick="openLightbox(this.src, this.alt)"
+          onerror="this.style.display='none'"
+        />
       </div>
     </section>
   </main>
+
+  <!-- نافذة تكبير الصور بدون تحميل -->
+  <div id="imageLightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
+    <div class="lightbox-panel" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()">إغلاق ✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div id="lightboxCaption" style="font-size:0.92rem; color:#e2e8f0; font-weight:700;"></div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
@@ -1434,6 +1624,71 @@
   </footer>
 
   <script>
+    function tryNextImageSource(imgEl, candidates) {
+      if (!imgEl || !Array.isArray(candidates) || candidates.length === 0) {
+        if (imgEl) imgEl.style.display = "none";
+        return;
+      }
+      const nextSrc = candidates.shift();
+      imgEl.onerror = function () {
+        tryNextImageSource(imgEl, candidates);
+      };
+      imgEl.src = nextSrc;
+    }
+
+    function openLightbox(src, caption) {
+      if (!src) return;
+      const overlay = document.getElementById("imageLightbox");
+      const img = document.getElementById("lightboxImg");
+      const cap = document.getElementById("lightboxCaption");
+      img.src = src;
+      img.alt = caption || "";
+      cap.textContent = caption || "";
+      overlay.classList.add("open");
+    }
+
+    function closeLightbox() {
+      const overlay = document.getElementById("imageLightbox");
+      overlay.classList.remove("open");
+      document.getElementById("lightboxImg").src = "";
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    (function initVideoGuard() {
+      const vid = document.getElementById("campaignVideo");
+      const fb = document.getElementById("videoFallbackBox");
+      if (!vid || !fb) return;
+
+      vid.addEventListener("loadedmetadata", function () {
+        if (!vid.duration || Number.isNaN(vid.duration) || vid.duration === 0) {
+          fb.style.display = "block";
+        }
+      });
+
+      vid.addEventListener("error", function () {
+        fb.style.display = "block";
+      });
+
+      setTimeout(function () {
+        if (!vid.duration || Number.isNaN(vid.duration) || vid.duration === 0) {
+          fb.style.display = "block";
+        }
+      }, 2500);
+    })();
+
+    function previewLocalVideo(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const video = document.getElementById("campaignVideo");
+      if (video) {
+        video.src = URL.createObjectURL(file);
+        video.load();
+      }
+    }
+
     function downloadAppNow() {
       const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
@@ -1459,28 +1714,70 @@
 
     const deckSlides = [
       {
-        title: "مبادرة الاحتيال الرقمي في الوظائف الوهمية — «طموحك مش طُعم»",
-        body: "مبادرة أُطلقت على شرف اليوم العالمي لحقوق الإنسان من طلبة جامعة النجاح الوطنية لتبقى مرجعاً دائماً للطلبة لحماية حقوقهم الرقمية والوقاية من عروض العمل والمنح الوهمية."
+        kicker: "01 / التعريف بالمبادرة",
+        title: "مبادرة «طموحك مش طُعم» — حماية الطلبة والباحثين عن عمل",
+        bullets: [
+          "أُطلقت على شرف اليوم العالمي لحقوق الإنسان من طلبة جامعة النجاح الوطنية.",
+          "تستهدف طلبة الجامعات والخريجين والباحثين عن فرص عمل أو منح أو تدريب.",
+          "تحذّر من الوظائف الوهمية والمنح المزيفة والاستغلال والابتزاز الرقمي.",
+          "مرجع دائم ومستمر لطلبة الجامعة لحماية حقوقهم الرقمية."
+        ],
+        takeaway: "الرسالة المحورية: التريّث والتحقق قبل أي التزام أو إرسال بيانات أو أموال."
       },
       {
-        title: "التنمية المستدامة (الهدف الثامن والأهداف المتقاطعة)",
-        body: "ترتبط المبادرة مباشرة بالهدف الثامن (العمل اللائق وحماية الباحثين عن عمل من الاستغلال)، وتتقاطع غير مباشرة مع التعليم الجيد والمساواة والعدل وحماية الحقوق."
+        kicker: "02 / التنمية المستدامة",
+        title: "الهدف الثامن (العمل اللائق) والأهداف المتقاطعة",
+        bullets: [
+          "الهدف 8 (العمل اللائق): حماية المسار المهني للباحثين عن عمل من العروض الوهمية.",
+          "الهدف 4 (التعليم الجيد): تنمية مهارات التفكير النقدي والتحقق الرقمي لدى الطلبة.",
+          "الهدف 5 (المساواة بين الجنسين): الوقاية من الاستغلال والابتزاز الإلكتروني.",
+          "الهدف 16 (العدل والمؤسسات): حفظ الأدلة واللجوء للمسارات القانونية والمؤسسية."
+        ],
+        takeaway: "الأثر المستدام: بناء وعي وقائي طويل الأمد يرافق الطلبة بعد التخرج."
       },
       {
-        title: "واقع الشباب وسوق العمل في فلسطين",
-        body: "تستعرض المبادرة بيانات الجهاز المركزي للإحصاء الفلسطيني (PCBS) حول الشباب، البطالة، والقطاعات الأكثر توظيفاً مع توضيح سياق وتاريخ كل مؤشر موثّق."
+        kicker: "03 / الواقع الإحصائي",
+        title: "الشباب والبطالة وسوق العمل في فلسطين (PCBS)",
+        bullets: [
+          "الشباب (18–29 سنة) يشكلون نحو 23% من السكان وفق تقدير سابق للجهاز المركزي للإحصاء.",
+          "انخفاض نسبة الشباب (15–29) غير الملتحقين بالعمل أو التعليم أو التدريب في الضفة من 39.4% (2024) إلى 37.1% (2025).",
+          "معدل البطالة في الضفة للربع الثالث 2026 بلغ 28.1% عموماً و44.0% بين خريجي الدبلوم المتوسط فأعلى (19–29).",
+          "القطاع الخاص مرجع رئيسي للتشغيل، مع وجود عقود غير رسمية تستدعي التحقق الدقيق."
+        ],
+        takeaway: "ارتفاع التحديات التشغيلية يجعل التحقق من مصداقية الإعلانات ضرورة عملية."
       },
       {
-        title: "«بصمة الاحتيال الفلسطينية» والأنماط الخمسة",
-        body: "الجمع بين الإحصاءات الرسمية المنشورة للجرائم الإلكترونية ورصد الأنماط المستهدفة للشباب: التوظيف الوهمي، المنح المزيفة، انتحال المؤسسات، الاحتيال عبر واتساب، ورسوم التدريب والتسجيل."
+        kicker: "04 / بصمة الاحتيال",
+        title: "مؤشرات الجرائم الإلكترونية وأنماط الاستهداف الخمسة",
+        bullets: [
+          "5,273 جريمة إلكترونية مسجلة خلال عام 2025 مع نسبة إنجاز 79.5% وفق البيانات المنشورة.",
+          "الابتزاز المالي (36%) والابتزاز والتهديد (24%) والتشهير (14.6%) ضمن أبرز القضايا.",
+          "أنماط استهداف الشباب: التوظيف الوهمي، المنح المزيفة، وانتحال المؤسسات.",
+          "الاحتيال عبر واتساب ورسوم التدريب أو التسجيل أو فتح الملفات."
+        ],
+        takeaway: "الجمع بين الأرقام الرسمية ومراقبة الأنماط يكشف أساليب الاستدراج مبكراً."
       },
       {
-        title: "الأمن الرقمي والسيبراني والإطار القانوني",
-        body: "ربط حماية البيانات والحسابات بالوعي السيبراني، وتوضيح الحقوق والأحكام ذات الصلة في القانون الأساسي وقانون العقوبات والقرار بقانون الجرائم الإلكترونية وحفظ الأدلة."
+        kicker: "05 / الأمن والقانون",
+        title: "الأمن الرقمي والسيبراني والإطار القانوني وحفظ الأدلة",
+        bullets: [
+          "الأمن الرقمي: حماية الهوية والبيانات والمصادقة الثنائية وعدم مشاركة رموز التحقق.",
+          "الأمن السيبراني: الحذر من الروابط المزيفة والبرمجيات الضارة وانتحال الصفحات.",
+          "المرجعية القانونية: القانون الأساسي المعدّل، قانون العقوبات، والقرار بقانون الجرائم الإلكترونية.",
+          "عند التعرض لموقف مريب: حفظ الأدلة وعدم حذفها والتواصل مع الجهات المختصة."
+        ],
+        takeaway: "توثيق الدليل الرقمي خطوة حاسمة لحماية الحقوق وتسهيل المتابعة القانونية."
       },
       {
-        title: "التريّث والتحقق والمختبر التفاعلي",
-        body: "أدوات فحص فورية، 10 سيناريوهات، اختبار 30 ثانية، بطاقة فحص الحسابات، ودليل التواصل — لأن الحذر والتريّث يحميان طموحك."
+        kicker: "06 / الأدوات التفاعلية",
+        title: "التريّث والتحقق داخل منصة «طموحك مش طُعم»",
+        bullets: [
+          "مركز التحقق الفوري لفحص النصوص والروابط والبريد والصور وملفات PDF/DOCX ورموز QR.",
+          "مختبر تفاعلي يضم 10 سيناريوهات عملية واختبار سريع في 30 ثانية.",
+          "بطاقة فحص ذاتي للحسابات والصفحات ودليل واضح لخطوات التواصل.",
+          "إمكانية مشاركة التحدي مع زملاء الجامعة لنشر الوعي."
+        ],
+        takeaway: "طموحك يستحق طريقاً آمناً — تحقّق أولاً ثم قرّر."
       }
     ];
 
@@ -1489,8 +1786,19 @@
     function renderDeck() {
       const s = deckSlides[slideIdx];
       document.getElementById("slideCounter").textContent = `شريحة ${slideIdx + 1} من ${deckSlides.length}`;
+      document.getElementById("slideKicker").textContent = s.kicker;
       document.getElementById("slideTitle").innerHTML = s.title;
-      document.getElementById("slideBody").innerHTML = s.body;
+
+      const ul = document.getElementById("slideBullets");
+      ul.innerHTML = "";
+      s.bullets.forEach((b) => {
+        const li = document.createElement("li");
+        li.className = "deck-bullet-item";
+        li.innerHTML = b;
+        ul.appendChild(li);
+      });
+
+      document.getElementById("slideTakeaway").innerHTML = s.takeaway;
 
       const dotsWrap = document.getElementById("slideDots");
       dotsWrap.innerHTML = "";
@@ -1516,6 +1824,16 @@
     function prevSlide() {
       slideIdx = (slideIdx - 1 + deckSlides.length) % deckSlides.length;
       renderDeck();
+    }
+
+    function toggleDeckFullscreen() {
+      const box = document.getElementById("deckStageBox");
+      if (!box) return;
+      if (!document.fullscreenElement && box.requestFullscreen) {
+        box.requestFullscreen().catch(() => {});
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
     }
 
     renderDeck();
