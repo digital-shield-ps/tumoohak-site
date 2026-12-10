@@ -494,7 +494,6 @@
       font-weight: 700;
     }
 
-    /* عرض الشعارات والصور بدون إطار أو خلفية بيضاء مزعجة */
     .emblem-box {
       background: var(--bg-card-soft);
       border: 1px solid var(--border);
@@ -627,7 +626,6 @@
       line-height: 1.7;
     }
 
-    /* تصميم البرزنتيشن المبرمج كشرائح عرض بصرية منظمة وليست نصوصاً متلاصقة */
     .deck-canvas {
       background: linear-gradient(145deg, #16345c 0%, #0f2542 100%);
       border: 1px solid var(--border-strong);
@@ -798,7 +796,6 @@
       cursor: zoom-in;
     }
 
-    /* نافذة تكبير الصور بدون تحميل */
     .lightbox-overlay {
       display: none;
       position: fixed;
@@ -892,7 +889,6 @@
       </div>
     </div>
 
-    <!-- الافتتاحية وإطلاق المبادرة على شرف اليوم العالمي لحقوق الإنسان -->
     <section id="about" class="hero">
       <div class="hero-card">
         <div class="pill-row">
@@ -912,7 +908,6 @@
           <strong>تنبيه وقائي أساسي:</strong> أي عرض يطلب <span class="risk-orange">رسوماً مالية أو تحويلات أو بيانات حساسة أو رموز تحقق أو وعوداً وهمية</span> يُعد مؤشراً خطيراً؛ ومع <span class="tumooh-brand">طموحك مش طُعم</span> نضع التريّث والتحقق قبل أي خطوة.
         </div>
 
-        <!-- شعار جامعة النجاح الوطنية وشعار ديوان المظالم -->
         <div class="grid-2" style="margin-bottom:18px;">
           <div class="emblem-box">
             <img
@@ -942,13 +937,13 @@
         <div class="hero-actions">
           <a href="#sdg-section" class="btn btn-primary">التنمية المستدامة والأثر</a>
           <a href="#labor-stats" class="btn btn-secondary">الشباب والبطالة والتوظيف</a>
-          <a href="#deck-section" class="btn btn-secondary">العرض التقديمي المبرمج</a>
+          <a href="#deck-section" class="btn btn-secondary">العرض التقديمي</a>
+          <a href="deck/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">فتح العرض «فرصة ولا فخ؟»</a>
           <a href="#verify-center" class="btn btn-secondary">مركز التحقق</a>
         </div>
       </div>
     </section>
 
-    <!-- التنمية المستدامة في بداية الموقع + الأثر المستدام والمرجع الدائم -->
     <section id="sdg-section" class="block">
       <div class="sec-head">
         <span class="sec-tag">التنمية المستدامة والأثر المستدام</span>
@@ -992,7 +987,6 @@
       </div>
     </section>
 
-    <!-- نسبة الشباب والبطالة وأكثر الجهات توظيفاً ومثال موثق من الإنترنت -->
     <section id="labor-stats" class="block">
       <div class="sec-head">
         <span class="sec-tag">مؤشرات موثّقة من الجهاز المركزي للإحصاء الفلسطيني (PCBS) وحالات منشورة</span>
@@ -1041,7 +1035,6 @@
         </div>
       </div>
 
-      <!-- مثال منشور وموثّق من الإنترنت حول استغلال إعلانات التوظيف -->
       <div class="card" style="margin-top:18px;">
         <h3 style="margin-bottom:8px;">مثال حالة منشورة من الإنترنت: ماذا يحدث بعد التقدم لإعلان وظيفي غير موثّق؟</h3>
         <p style="color:#e2e8f0; font-size:0.93rem; margin-bottom:10px;">
@@ -1053,7 +1046,6 @@
       </div>
     </section>
 
-    <!-- بصمة الاحتيال الفلسطينية -->
     <section id="palestine-footprint" class="block">
       <div class="sec-head">
         <span class="sec-tag">دراسة حالة ومؤشرات محلية</span>
@@ -1148,7 +1140,6 @@
       </div>
     </section>
 
-    <!-- الأمن الرقمي والأمن السيبراني والمراجع القانونية الدقيقة -->
     <section id="security-law" class="block">
       <div class="sec-head">
         <span class="sec-tag">الحماية التقنية والقانونية</span>
@@ -1195,12 +1186,22 @@
       </div>
     </section>
 
-    <!-- العرض التقديمي المبرمج (تصميم شرائح عرض حقيقية بنقاط منظمة وليس فقرة نصية) -->
+    <!-- العرض التقديمي (ربط العرض الكامل من مجلد deck/index.html + الشرائح التفاعلية) -->
     <section id="deck-section" class="block">
       <div class="sec-head">
-        <span class="sec-tag">عرض تقديمي مبرمج داخل الموقع</span>
+        <span class="sec-tag">العرض التقديمي «فرصة ولا فخ؟»</span>
         <h2 class="sec-title">برزنتشن «طموحك مش طُعم» التفاعلي</h2>
-        <p class="sec-desc">شرائح عرض مبرمجة بنقاط مركّزة وتنقل سريع بين الشرائح أو وضع ملء الشاشة للعرض المباشر.</p>
+        <p class="sec-desc">يمكنك فتح عرض «فرصة ولا فخ؟» الكامل من مجلد <code>deck/index.html</code> في تبويب جديد أو استعراض الشرائح المبرمجة مباشرة هنا.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <strong style="color:#fff; display:block; font-size:1rem;">العرض التقديمي الكامل (مجلد deck)</strong>
+          <span style="color:var(--text-muted); font-size:0.88rem;">يفتح العرض المرفوع في <code>deck/index.html</code> دون قيود أو رسائل اشتراك.</span>
+        </div>
+        <a href="deck/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          فتح في تبويب جديد
+        </a>
       </div>
 
       <div class="card">
@@ -1227,7 +1228,6 @@
       </div>
     </section>
 
-    <!-- الفيديو، المرفقات (بوستر، كتيب، دليل إلكتروني)، وقصة النجاح الموثقة -->
     <section id="media-hub" class="block">
       <div class="sec-head">
         <span class="sec-tag">الوسائط والمرفقات وقصة النجاح</span>
@@ -1319,7 +1319,6 @@
       </div>
     </section>
 
-    <!-- مركز التحقق الفوري -->
     <section id="verify-center" class="block">
       <div class="sec-head">
         <span class="sec-tag">أدوات التحقق الذكية</span>
@@ -1433,7 +1432,6 @@
       </div>
     </section>
 
-    <!-- المختبر التفاعلي (10 سيناريوهات) -->
     <section id="interactive-lab" class="block">
       <div class="sec-head">
         <span class="sec-tag">10 مواقف عملية متنوعة</span>
@@ -1461,7 +1459,6 @@
       </div>
     </section>
 
-    <!-- اختبار الـ 30 ثانية السريع -->
     <section id="quick-30" class="block">
       <div class="sec-head">
         <span class="sec-tag">سريع بين المحاضرات</span>
@@ -1484,7 +1481,6 @@
       </div>
     </section>
 
-    <!-- بطاقة التحقق من الحساب أو الصفحة -->
     <section id="account-check" class="block">
       <div class="sec-head">
         <span class="sec-tag">فحص ذاتي سريع</span>
@@ -1527,7 +1523,6 @@
       </div>
     </section>
 
-    <!-- دليل التواصل وحفظ الأدلة -->
     <section id="contact-guide" class="block">
       <div class="sec-head">
         <span class="sec-tag">خطوات عملية عند التعرض لموقف مريب</span>
@@ -1553,7 +1548,6 @@
       </div>
     </section>
 
-    <!-- تحدي الزملاء والرسالة الختامية ورمز QR -->
     <section id="challenge-box" class="block">
       <div class="sec-head">
         <span class="sec-tag">تفاعل ومشاركة بين الزملاء</span>
@@ -1603,7 +1597,6 @@
     </section>
   </main>
 
-  <!-- نافذة تكبير الصور بدون تحميل -->
   <div id="imageLightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
     <div class="lightbox-panel" onclick="event.stopPropagation()">
       <button type="button" class="lightbox-close" onclick="closeLightbox()">إغلاق ✕</button>
