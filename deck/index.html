@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فرصة ولا فخ؟ — مختبر الحقوق الرقمية</title>
+<meta name="claude:search" content="عرض تقديمي تفاعلي بالعربية من خمسة عشر شريحة عن الاحتيال الرقمي باسم فرص العمل والمنح، يستهدف الطلبة والشباب. تصميم مؤسسي سينمائي بالأزرق البترولي والذهب، مع تنقّل بالأسهم والنقر وقائمة محاور. يشبه عروض التوعية القانونية والأمن الرقمي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#173B50;--p2:#214c66;--g:#D5A64A;--o:#F4F0E7;--s:#77958A;--t:#A95750;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+html,body{height:100%;margin:0;background:var(--p);overflow:hidden;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;overflow:hidden;background:var(--p)}
+.s{position:absolute;inset:0;padding:64px 90px 70px;opacity:0;visibility:hidden;transform:translateX(-70px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1),visibility 0s .9s;overflow:hidden}
+.s.past{transform:translateX(70px)}
+.s.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.d{color:var(--o);background:radial-gradient(900px 500px at 12% 20%,rgba(213,166,74,.13),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='156'%3E%3Cpath d='M45 0l45 26v52l-45 26L0 78V26zM0 104l45 26M90 104l-45 26M45 130v26' fill='none' stroke='%23D5A64A' stroke-opacity='.07'/%3E%3C/svg%3E"),var(--p)}
+.l{color:var(--p);background:var(--o)}
+h1,h2{font-family:Amiri,serif;margin:0;font-weight:700}
+h2{font-size:50px;line-height:1.2}
+.hd{display:flex;align-items:center;gap:22px;margin-bottom:38px}
+.hd:after{content:"";height:2px;width:90px;background:var(--g);transform-origin:right;transform:scaleX(0);transition:transform 1s .5s}
+.on .hd:after{transform:none}
+.r{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.on .r{opacity:1;transform:none;transition-delay:calc(var(--i)*.13s + .4s)}
+.ft{position:absolute;bottom:26px;inset-inline:90px;display:flex;justify-content:space-between;font-size:15px;opacity:.7}
+.chip{position:absolute;top:26px;inset-inline-start:90px;font-size:15px;color:var(--g)}
+.l .chip{color:var(--t)}
+.hx{clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);display:flex;align-items:center;justify-content:center;text-align:center}
+.c{padding:22px 26px;border-radius:14px;border-inline-start:4px solid var(--g);font-size:25px;font-weight:700;line-height:1.5}
+.d .c{background:rgba(244,240,231,.08)}
+.l .c{background:#fffaf0;box-shadow:0 10px 30px rgba(23,59,80,.08)}
+.c small{display:block;font-size:19px;font-weight:400;opacity:.8;margin-top:8px}
+.red{border-color:var(--t)}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.ag{display:flex;align-items:center;gap:20px;padding:26px 8px;border:0;border-bottom:1px solid rgba(23,59,80,.25);background:none;font:inherit;color:var(--p);font-size:27px;font-weight:700;cursor:pointer;text-align:start;transition:padding .4s,color .3s}
+.ag b{font-family:Amiri,serif;font-size:46px;color:var(--g);font-weight:700}
+.ag:hover{padding-inline-start:26px;color:var(--t)}
+.flow{display:flex;gap:0;align-items:stretch;margin-top:40px}
+.st{flex:1;padding:34px 28px;border-radius:16px;min-height:300px;background:#fffaf0;position:relative;box-shadow:0 12px 34px rgba(23,59,80,.1)}
+.st b{font-family:Amiri,serif;font-size:62px;color:var(--g);display:block;line-height:1}
+.st h3{font-size:32px;margin:22px 0 10px}.st p{font-size:21px;margin:0;opacity:.85}
+.st.hot{background:var(--p);color:var(--o)}.st.end{background:var(--t);color:var(--o)}.st.end b{color:var(--o)}
+.ln{width:46px;align-self:center;height:3px;background:var(--g);transform-origin:right;transform:scaleX(0);transition:transform .8s}
+.on .ln{transform:none;transition-delay:calc(var(--i)*.13s + .6s)}
+#ui{position:fixed;inset-inline:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));z-index:5;color:var(--o);font-size:15px}
+#ui button{background:rgba(23,59,80,.85);border:1px solid rgba(213,166,74,.6);color:var(--o);border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer}
+#ui button:hover,#ui button:focus-visible{background:var(--g);color:var(--p);outline:none}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);right:0;height:3px;background:var(--g);transition:width .8s;z-index:6}
+#menu{position:fixed;inset:0;z-index:9;background:rgba(23,59,80,.96);display:none;flex-direction:column;justify-content:center;align-items:center;gap:14px;color:var(--o)}
+#menu.on{display:flex}
+#menu button{width:min(520px,86vw);background:none;border:1px solid rgba(213,166,74,.5);border-radius:12px;color:var(--o);font:700 22px Tajawal,sans-serif;padding:16px;cursor:pointer}
+#menu button:hover{background:var(--g);color:var(--p)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+@keyframes sw{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes drop{from{transform:translateY(-300px)}to{transform:none}}
+.hook{transform-origin:top center;animation:drop 1.6s .5s cubic-bezier(.2,.8,.2,1) both,sw 5s 2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="stage" id="stage">
+
+<!-- 1 -->
+<section class="s d" data-ax="0">
+ <svg class="hook" style="position:absolute;left:150px;top:0" width="120" height="520" viewBox="0 0 120 520"><line x1="60" y1="0" x2="60" y2="380" stroke="#D5A64A" stroke-width="2"/><path d="M60 380v50a34 34 0 1 1-34-34" fill="none" stroke="#D5A64A" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="372" r="7" fill="none" stroke="#D5A64A" stroke-width="3"/></svg>
+ <div class="hx r" style="--i:2;position:absolute;left:330px;top:210px;width:260px;height:300px;background:linear-gradient(160deg,rgba(213,166,74,.9),rgba(213,166,74,.25));color:var(--p);font-size:20px;font-weight:700">فرصة عاجلة<br>اضغط الآن</div>
+ <div class="hx r" style="--i:3;position:absolute;left:520px;top:400px;width:170px;height:196px;background:rgba(119,149,138,.35)"></div>
+ <div style="position:absolute;right:90px;top:190px;width:560px">
+  <h1 class="r" style="--i:1;font-size:132px;line-height:1.05">فرصة ولا فخ؟</h1>
+  <div class="r" style="--i:4;width:120px;height:3px;background:var(--g);margin:26px 0"></div>
+  <div class="r" style="--i:5;font-size:34px;opacity:.92">الاحتيال الرقمي باسم فرص العمل والمنح</div>
+  <div class="r" style="--i:6;font-size:22px;color:var(--g);margin-top:70px;font-weight:700">مختبر الحقوق الرقمية</div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="s l" data-ax="0">
+ <div class="hd"><h2 class="r" style="--i:0">محاور العرض</h2></div>
+ <div class="grid g3 r" style="--i:2;margin-top:50px">
+  <button class="ag" data-go="2"><b>01</b>فهم الاحتيال الرقمي</button>
+  <button class="ag" data-go="5"><b>02</b>تتبّع آلية الخداع</button>
+  <button class="ag" data-go="6"><b>03</b>رصد الإشارات الحمراء</button>
+  <button class="ag" data-go="8"><b>04</b>الحقوق والإطار القانوني</button>
+  <button class="ag" data-go="12"><b>05</b>التحقق والحماية</button>
+ </div>
+ <p class="r" style="--i:4;margin-top:60px;font-size:18px;opacity:.6">انقر على أي محور للانتقال إليه مباشرة</p>
+</section>
+
+<!-- 3 -->
+<section class="s d" data-ax="1">
+ <svg style="position:absolute;left:60px;top:90px" width="520" height="540" viewBox="0 0 520 540"><g class="r" style="--i:1"><rect x="150" y="30" width="230" height="470" rx="34" fill="#173B50" stroke="#D5A64A" stroke-width="3"/><rect x="172" y="70" width="186" height="90" rx="14" fill="#D5A64A"/><circle cx="215" cy="115" r="20" fill="#173B50"/><rect x="245" y="100" width="95" height="9" rx="4" fill="#173B50"/><rect x="245" y="122" width="65" height="9" rx="4" fill="#173B50" opacity=".6"/><g fill="#77958A"><rect x="172" y="190" width="186" height="48" rx="10" opacity=".5"/><rect x="172" y="252" width="186" height="48" rx="10" opacity=".5"/><rect x="172" y="314" width="186" height="48" rx="10" opacity=".5"/></g></g><g stroke="#D5A64A" fill="none" opacity=".6"><polygon points="70,150 110,127 150,150 150,196 110,219 70,196"/><polygon points="400,330 440,307 480,330 480,376 440,399 400,376"/></g></svg>
+ <div style="position:absolute;right:90px;top:150px;width:560px">
+  <h2 class="r" style="--i:1;font-size:56px">الفرصة الرقمية: بابٌ واسع… وممرٌّ للخداع</h2>
+  <p class="r" style="--i:3;font-size:27px;line-height:1.9;margin-top:34px;opacity:.92">صارت المنصات الرقمية من أهم الطرق التي يصل عبرها الشباب إلى العمل والمنح والتدريب. وفي المساحة نفسها، تنتشر إعلانات وهمية تستغل الطموح والحاجة والسرعة.</p>
+  <div class="r" style="--i:5;width:180px;height:3px;background:var(--g);margin-top:40px"></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="s l" data-ax="1">
+ <div class="hd"><h2 class="r" style="--i:0">ما المقصود بالاحتيال الرقمي باسم الفرص؟</h2></div>
+ <div style="display:flex;gap:70px;align-items:center;margin-top:30px">
+  <div class="r" style="--i:2;flex:1;border-inline-start:4px solid var(--g);padding-inline-start:34px;font-size:32px;line-height:2;font-family:Amiri,serif">استخدام الإنترنت والمنصات الرقمية لنشر فرص عمل أو منح أو تدريبات وهمية أو مضللة؛ بهدف خداع الأشخاص واستدراجهم إلى مشاركة بياناتهم، أو دفع مبالغ، أو القيام بإجراءات تضرّ بهم.</div>
+  <svg class="r" style="--i:3" width="330" height="400" viewBox="0 0 330 400"><g class="hook" style="animation-play-state:running"><line x1="165" y1="0" x2="165" y2="150" stroke="#173B50" stroke-width="2"/><path d="M165 150v60a44 44 0 1 1-44-44" fill="none" stroke="#173B50" stroke-width="8" stroke-linecap="round"/></g><polygon points="100,320 165,282 230,320 230,372 165,400 100,372" fill="#D5A64A"/><polygon points="40,270 80,247 120,270 120,316 80,339 40,316" fill="#77958A" opacity=".5"/></svg>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="s d" data-ax="1">
+ <div class="hd"><h2 class="r" style="--i:0">أنواع والمنصات الشائعة</h2></div>
+ <div class="grid g3" style="margin-top:20px">
+  <div class="c r" style="--i:1">وظائف وهمية</div><div class="c r" style="--i:2">منح مزيفة</div><div class="c r" style="--i:3">تدريب مدفوع زائف</div>
+  <div class="c r" style="--i:4">وساطة وانتحال</div><div class="c r" style="--i:5;grid-column:span 2">روابط ونماذج مقلّدة<small>عبر الشبكات الاجتماعية، تطبيقات المحادثة، البريد والمواقع.</small></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="s l" data-ax="2">
+ <div class="hd"><h2 class="r" style="--i:0">كيف يحدث الاحتيال؟</h2></div>
+ <div class="flow">
+  <div class="st hot r" style="--i:1"><b>01</b><h3>الجذب</h3><p>وعد لامع أو فرصة عاجلة</p></div><div class="ln" style="--i:2"></div>
+  <div class="st r" style="--i:3"><b>02</b><h3>الاستدراج</h3><p>نقل المحادثة أو فتح رابط</p></div><div class="ln" style="--i:4"></div>
+  <div class="st r" style="--i:5"><b>03</b><h3>الاستخراج</h3><p>طلب بيانات أو مبلغ</p></div><div class="ln" style="--i:6"></div>
+  <div class="st end r" style="--i:7"><b>04</b><h3>الضرر</h3><p>ابتزاز، سرقة أو اختفاء</p></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="s d" data-ax="3">
+ <div class="hd"><h2 class="r" style="--i:0">مثال: إعلان منحة مشبوه</h2></div>
+ <div style="display:flex;gap:60px;align-items:center">
+  <svg class="r" style="--i:1" width="360" height="470" viewBox="0 0 360 470"><rect x="70" y="10" width="220" height="450" rx="32" fill="#173B50" stroke="#D5A64A" stroke-width="3"/><rect x="90" y="60" width="180" height="70" rx="12" fill="#F4F0E7"/><rect x="104" y="76" width="100" height="9" rx="4" fill="#173B50"/><rect x="104" y="98" width="140" height="8" rx="4" fill="#77958A"/><rect x="90" y="150" width="180" height="40" rx="10" fill="#D5A64A"/><g fill="#77958A" opacity=".5"><rect x="90" y="210" width="180" height="40" rx="8"/><rect x="90" y="270" width="180" height="40" rx="8"/></g><g stroke="#A95750" stroke-width="2"><line x1="10" y1="95" x2="90" y2="95"/><line x1="10" y1="170" x2="90" y2="170"/><line x1="270" y1="230" x2="350" y2="230"/><line x1="270" y1="290" x2="350" y2="290"/></g><g fill="#A95750"><circle cx="10" cy="95" r="6"/><circle cx="10" cy="170" r="6"/><circle cx="350" cy="230" r="6"/><circle cx="350" cy="290" r="6"/></g></svg>
+  <div style="flex:1;display:grid;gap:20px">
+   <div class="c red r" style="--i:2">رسوم تسجيل مسبقة</div><div class="c red r" style="--i:3">طلب صورة الهوية فوراً</div>
+   <div class="c red r" style="--i:4">رابط غير رسمي</div><div class="c red r" style="--i:5">ضغط زمني مبالغ فيه</div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="s l" data-ax="1">
+ <div class="hd"><h2 class="r" style="--i:0">لماذا الطلبة والشباب؟</h2></div>
+ <div style="display:flex;align-items:center;gap:50px;margin-top:10px">
+  <div class="hx r" style="--i:1;width:300px;height:340px;background:var(--p);color:var(--g);font:700 34px Amiri,serif;flex:none">الطلبة<br>والشباب</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;flex:1">
+   <div class="c r" style="--i:2">البحث المستمر عن فرصة</div><div class="c r" style="--i:3">ضغط الحاجة والوقت</div>
+   <div class="c r" style="--i:4">الثقة بالمنصات الرقمية</div><div class="c r" style="--i:5">قلة الخبرة بإشارات الخطر</div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="s d" data-ax="4">
+ <div class="hd"><h2 class="r" style="--i:0">الحقوق التي قد تتأثر</h2></div>
+ <div style="display:flex;justify-content:space-between;margin-top:30px;text-align:center">
+  <div class="r" style="--i:1;width:250px"><div class="hx" style="width:190px;height:220px;margin:auto;background:var(--g);color:var(--p);font-size:30px;font-weight:700">تعليم</div><p style="font-size:24px;font-weight:700">الحق في التعليم والفرص</p></div>
+  <div class="r" style="--i:2;width:250px"><div class="hx" style="width:190px;height:220px;margin:auto;background:var(--s);color:var(--p);font-size:30px;font-weight:700">درع</div><p style="font-size:24px;font-weight:700">الأمان الرقمي</p></div>
+  <div class="r" style="--i:3;width:250px"><div class="hx" style="width:190px;height:220px;margin:auto;background:var(--s);color:var(--p);font-size:30px;font-weight:700">بصمة</div><p style="font-size:24px;font-weight:700">حماية البيانات</p></div>
+  <div class="r" style="--i:4;width:250px"><div class="hx" style="width:190px;height:220px;margin:auto;background:var(--s);color:var(--p);font-size:30px;font-weight:700">قفل</div><p style="font-size:24px;font-weight:700">الخصوصية</p></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="s l" data-ax="4">
+ <div class="hd"><h2 class="r" style="--i:0">الإطار القانوني في فلسطين</h2></div>
+ <div class="r" style="--i:1;background:var(--p);color:var(--o);border-radius:16px;padding:34px 40px;font-family:Amiri,serif;font-size:38px;border-inline-start:6px solid var(--g)">قرار بقانون رقم (10) لسنة 2018 بشأن الجرائم الإلكترونية</div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:30px">
+  <div class="c r" style="--i:2">المادة ذات الصلة<small>تُراجع الوقائع والنصوص النافذة لتحديد الوصف القانوني والمسؤولية.</small></div>
+  <div class="c r" style="--i:3">الحماية والإجراء<small>توثيق الأدلة الرقمية واللجوء إلى الجهات المختصة وفق الحالة.</small></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="s d" data-ax="4" style="display:flex;align-items:center">
+ <div class="r" style="--i:1;background:var(--t);color:var(--o);border-radius:22px;padding:64px 80px;width:100%">
+  <h2 style="font-size:60px">تنبيه قانوني مهم</h2>
+  <p style="font-size:30px;line-height:1.9;margin:26px 0 0">لا يكفي التشابه بين الحالات لإصدار حكم قانوني واحد. التكييف يعتمد على الوقائع، والأدلة، والنصوص النافذة. هذه المادة للتوعية وليست بديلاً عن الاستشارة القانونية المتخصصة.</p>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="s l" data-ax="3">
+ <div class="hd"><h2 class="r" style="--i:0">كيف نميّز الفرصة المشبوهة؟</h2></div>
+ <div class="grid g3">
+  <div class="c red r" style="--i:1">دفع مبلغ مقدماً<small>توقّف، تحقّق، ولا تشارك أي معلومة.</small></div>
+  <div class="c red r" style="--i:2">لغة استعجال وتهديد<small>توقّف، تحقّق، ولا تشارك أي معلومة.</small></div>
+  <div class="c red r" style="--i:3">رابط أو نطاق غريب<small>توقّف، تحقّق، ولا تشارك أي معلومة.</small></div>
+  <div class="c red r" style="--i:4">غياب جهة واضحة<small>توقّف، تحقّق، ولا تشارك أي معلومة.</small></div>
+  <div class="c red r" style="--i:5">طلب بيانات حساسة<small>توقّف، تحقّق، ولا تشارك أي معلومة.</small></div>
+  <div class="c red r" style="--i:6">وعود مضمونة ومبالغ فيها<small>توقّف، تحقّق، ولا تشارك أي معلومة.</small></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="s d" data-ax="5">
+ <div class="hd"><h2 class="r" style="--i:0">خطوات التحقق قبل التقديم</h2></div>
+ <div style="display:grid;gap:16px;max-width:900px">
+  <div class="c r" style="--i:1">ابحث عن الجهة خارج الإعلان</div><div class="c r" style="--i:2">طابق الرابط والبريد الرسمي</div>
+  <div class="c r" style="--i:3">اقرأ الشروط وسياسة الخصوصية</div><div class="c r" style="--i:4">لا تدفع قبل التحقق</div>
+  <div class="c r" style="--i:5">استشر شخصاً موثوقاً ووثّق كل شيء</div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="s l" data-ax="5">
+ <div class="hd"><h2 class="r" style="--i:0">أنشطة المبادرة وأثرها</h2></div>
+ <div class="grid g3">
+  <div class="c r" style="--i:1">جلسات توعية<small>أمثلة واقعية وتمارين رصد</small></div>
+  <div class="c r" style="--i:2">دليل تحقق<small>خطوات مختصرة قابلة للمشاركة</small></div>
+  <div class="c r" style="--i:3">مساحة إحالة<small>توجيه آمن للدعم المختص</small></div>
+ </div>
+ <div class="r" style="--i:5;margin-top:30px;background:var(--p);color:var(--o);border-radius:14px;padding:26px 34px;font-size:25px;font-weight:700;line-height:1.7"><span style="color:var(--g)">الأثر المتوقع:</span> وعي أعلى • قرارات أبطأ وأكثر أماناً • قدرة أفضل على التحقق والإبلاغ</div>
+</section>
+
+<!-- 15 -->
+<section class="s d" data-ax="0" style="text-align:center">
+ <svg class="r" style="--i:0;position:absolute;left:50%;top:40px;transform:translateX(-50%)" width="360" height="400" viewBox="0 0 360 400"><path d="M180 10L330 60v130c0 100-70 170-150 200C100 360 30 290 30 190V60z" fill="rgba(213,166,74,.06)" stroke="#D5A64A" stroke-width="2"/><circle cx="180" cy="180" r="50" fill="none" stroke="#D5A64A" stroke-width="2"/><circle cx="180" cy="180" r="30" fill="none" stroke="#D5A64A" stroke-opacity=".6"/><circle cx="180" cy="180" r="12" fill="none" stroke="#D5A64A" stroke-opacity=".4"/></svg>
+ <div style="position:absolute;inset-inline:90px;top:330px">
+  <h2 class="r" style="--i:2;font-size:56px;color:var(--g)">لا تجعل استعجال الفرصة يسبق حقك في التحقق.</h2>
+  <p class="r" style="--i:3;font-size:28px;margin:26px 0 0">شكراً لكم — نفتح الآن باب الأسئلة</p>
+  <p class="r" style="--i:4;font-size:20px;color:var(--s);font-weight:700;margin-top:40px">مختبر الحقوق الرقمية</p>
+ </div>
+</section>
+</div>
+
+<div id="menu"></div>
+<div id="ui"><button id="pv" aria-label="السابق">السابق</button><span id="ct"></span><button id="mn">المحاور</button><button id="fs">ملء الشاشة</button><button id="nx" aria-label="التالي">التالي</button></div>
+
+<script>
+(function(){
+var AX=["مختبر الحقوق الرقمية","فهم الاحتيال الرقمي","تتبّع آلية الخداع","رصد الإشارات الحمراء","الحقوق والإطار القانوني","التحقق والحماية"];
+var FIRST=[0,2,5,6,8,12];
+var st=document.getElementById("stage"),S=[].slice.call(st.querySelectorAll(".s")),n=S.length,k=0;
+var AXN=[0,1,1,1,1,2,3,1,4,4,4,3,5,5,0];
+S.forEach(function(s,i){
+ var a=AXN[i];
+ if(i>0&&i<n-1){s.insertAdjacentHTML("beforeend",'<div class="chip">'+AX[a]+'</div>')}
+ s.insertAdjacentHTML("beforeend",'<div class="ft"><span>'+(i+1<10?"0":"")+(i+1)+'</span><span>'+(i>0&&i<n-1?"فرصة ولا فخ؟":"")+'</span></div>');
+});
+var menu=document.getElementById("menu");
+menu.innerHTML=AX.slice(1).map(function(t,i){return '<button data-go="'+FIRST[i+1]+'">'+t+'</button>'}).join("")+'<button id="cl" style="border-color:#77958A">إغلاق</button>';
+function go(i){
+ k=Math.max(0,Math.min(n-1,i));
+ S.forEach(function(s,j){s.classList.toggle("on",j===k);s.classList.toggle("past",j<k)});
+ document.getElementById("ct").textContent=(k+1)+" / "+n;
+ document.getElementById("bar").style.width=((k+1)/n*100)+"%";
+ menu.classList.remove("on");
+ try{history.replaceState(null,"","#s"+(k+1))}catch(e){}
+}
+function fit(){var f=Math.min(innerWidth/1280,(innerHeight-52)/720);st.style.transform="translate(-50%,-50%) scale("+f+")";st.style.top="calc(50% - 26px)"}
+addEventListener("resize",fit);fit();
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-go]");if(b){go(+b.dataset.go)}
+});
+document.getElementById("nx").onclick=function(){go(k+1)};
+document.getElementById("pv").onclick=function(){go(k-1)};
+document.getElementById("mn").onclick=function(){menu.classList.add("on")};
+document.getElementById("cl").onclick=function(){menu.classList.remove("on")};
+document.getElementById("fs").onclick=function(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener("keydown",function(e){
+ var c=e.key;
+ if(c==="ArrowLeft"||c===" "||c==="PageDown"||c==="Enter")go(k+1);
+ else if(c==="ArrowRight"||c==="PageUp"||c==="Backspace")go(k-1);
+ else if(c==="Home")go(0);else if(c==="End")go(n-1);
+ else if(c==="m"||c==="M")menu.classList.toggle("on");
+ else if(c==="Escape")menu.classList.remove("on");
+});
+var x0=null;
+st.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+st.addEventListener("touchend",function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?k+1:k-1);x0=null});
+var m=/^#s(\d+)$/.exec(location.hash);
+S.forEach(function(s){s.style.transition="none"});
+go(m?+m[1]-1:0);
+requestAnimationFrame(function(){requestAnimationFrame(function(){S.forEach(function(s){s.style.transition=""})})});
+})();
+</script>j
