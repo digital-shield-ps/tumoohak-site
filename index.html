@@ -818,16 +818,17 @@
         </div>
 
         <!-- شعار جامعة النجاح الوطنية وشعار ديوان المظالم -->
-        <div class="grid-2" style="margin-bottom:18px;">
-          <div class="emblem-box">
-            <img id="najahLogoImg" src="najah-logo.png" alt="شعار جامعة النجاح الوطنية" onerror="handleEmblemError('najahLogoImg','najahLogoFallback')" />
-            <div id="najahLogoFallback" class="emblem-placeholder" style="display:none;">
-              شعار جامعة النجاح الوطنية (أرفق ملف najah-logo.png أو اختره أدناه)
-            </div>
-            <strong style="color:#fff; font-size:0.94rem;">جامعة النجاح الوطنية</strong>
-            <input type="file" accept="image/*" style="max-width:260px; font-size:0.8rem;" onchange="previewLocalImage(event, 'najahLogoImg', 'najahLogoFallback')" />
-          </div>
-
+        <div class="emblem-box">
+  <img
+    id="najahLogoImg"
+    src="najah-logo.png"
+    alt="شعار جامعة النجاح الوطنية"
+    onload="this.style.display='inline-block'"
+    onerror="this.style.display='none'"
+    style="display:none;"
+  />
+  <strong style="color:#fff; font-size:0.94rem;">جامعة النجاح الوطنية</strong>
+</div>
           <div class="emblem-box">
             <img id="ombudsmanLogoImg" src="diwan-al-mathalim-logo.png" alt="شعار ديوان المظالم" onerror="handleEmblemError('ombudsmanLogoImg','ombudsmanLogoFallback')" />
             <div id="ombudsmanLogoFallback" class="emblem-placeholder" style="display:none;">
